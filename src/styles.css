@@ -221,7 +221,7 @@ main:focus { outline: none; }
   display: grid;
   place-items: center;
   isolation: isolate;
-  width: min(100%, 38rem);
+  width: min(100%, 200rem);
   aspect-ratio: 2 / 3;
   background: var(--navy);
   color: var(--ivory);
