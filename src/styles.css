@@ -244,9 +244,9 @@ main:focus { outline: none; }
 }
 
 .announcement-details {
-  width: 100%;
-  padding: 1.25rem .75rem;
-  background: rgb(16 38 63 / 80%);
+  padding: clamp(2.5rem, 7vw, 5rem) 1rem;
+  background: var(--ivory);
+  color: var(--navy);
   overflow-wrap: anywhere;
 }
 
@@ -258,4 +258,29 @@ main:focus { outline: none; }
 .announcement p {
   margin: .9rem 0 0;
   font-size: clamp(1rem, 2vw, 1.125rem);
+}
+
+
+.wedding-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.25rem, 2vw, 1rem);
+  width: min(100%, 30rem);
+  margin: 2rem auto 0;
+}
+
+.wedding-countdown > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: .45rem;
+  padding: .75rem .2rem;
+  border-top: 1px solid var(--teal);
+}
+
+.wedding-countdown dt { font-size: .875rem; }
+
+.wedding-countdown dd {
+  margin: 0;
+  font: 400 clamp(1.5rem, 5vw, 2.5rem)/1 var(--font-heading);
+  font-variant-numeric: tabular-nums;
 }
