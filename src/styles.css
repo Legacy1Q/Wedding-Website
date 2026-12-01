@@ -216,7 +216,7 @@ main:focus { outline: none; }
 .announcement-frame {
   position: relative;
   isolation: isolate;
-  width: min(100%, 200rem);
+  width: min(100%, 38rem);
   aspect-ratio: 2 / 3;
   background: var(--navy);
   color: var(--ivory);
@@ -230,6 +230,17 @@ main:focus { outline: none; }
   height: 100%;
   object-fit: cover;
   object-position: center 43%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .announcement-photo {
+    transition: opacity 350ms ease-out;
+  }
+
+  .announcement-photo-pending {
+    opacity: 0;
+    transition: none;
+  }
 }
 
 .announcement-details {
