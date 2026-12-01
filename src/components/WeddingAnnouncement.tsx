@@ -15,19 +15,19 @@ export function WeddingAnnouncement() {
     const photo = photoRef.current
     if (!photo || !('IntersectionObserver' in window)) return
 
+    photo.classList.add('announcement-photo-pending')
+
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
+      if (entry.intersectionRatio < 0.12) return
       observer.disconnect()
-      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-        photo.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 280,
-          easing: 'ease-out',
-        })
-      }
-    })
+      photo.classList.remove('announcement-photo-pending')
+    }, { threshold: 0.12 })
 
     observer.observe(photo)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      photo.classList.remove('announcement-photo-pending')
+    }
   }, [])
 
   return (
@@ -39,7 +39,6 @@ export function WeddingAnnouncement() {
             className="announcement-photo"
             src={engagementPhoto}
             alt={`Engagement portrait of ${groom} and ${bride}`}
-            loading="lazy"
             decoding="async"
           />
         )}
