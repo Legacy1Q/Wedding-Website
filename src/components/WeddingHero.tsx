@@ -27,9 +27,6 @@ export function WeddingHero() {
           <blockquote>“{scripture.verse}”</blockquote>
           <figcaption>{scripture.reference}</figcaption>
         </figure>
-        <div className="hero-date">
-          <time dateTime={date.iso}>{date.label}</time>
-        </div>
       </div>
     </section>
   )

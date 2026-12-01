@@ -42,12 +42,6 @@ export function WeddingAnnouncement() {
             decoding="async"
           />
         )}
-        <div className="announcement-details">
-          <h2 id="announcement-date">
-            <time dateTime={date.iso}>{date.label}</time>
-          </h2>
-          <p>{venue}</p>
-        </div>
       </div>
     </section>
   )

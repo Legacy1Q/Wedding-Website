@@ -216,7 +216,7 @@ main:focus { outline: none; }
 .announcement-frame {
   position: relative;
   isolation: isolate;
-  width: min(100%, 38rem);
+  width: min(100%, 200rem);
   aspect-ratio: 2 / 3;
   background: var(--navy);
   color: var(--ivory);
