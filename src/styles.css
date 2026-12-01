@@ -210,43 +210,36 @@ main:focus { outline: none; }
 }
 
 .announcement {
-  display: grid;
-  justify-items: center;
-  padding: clamp(3rem, 8vw, 6rem) 1.25rem;
-  background: var(--ivory);
   text-align: center;
 }
 
 .announcement-frame {
-  display: grid;
-  place-items: center;
+  position: relative;
   isolation: isolate;
-  width: min(100%, 38rem);
-  aspect-ratio: 2 / 3;
+  display: grid;
+  align-items: end;
+  width: 100%;
+  min-height: clamp(28rem, 85vw, 52rem);
+  padding-block-end: clamp(1.5rem, 6vw, 5rem);
   background: var(--navy);
   color: var(--ivory);
-  outline: 1px solid var(--gold);
-  outline-offset: .45rem;
-}
-
-.announcement-photo,
-.announcement-details {
-  grid-area: 1 / 1;
 }
 
 .announcement-photo {
-  display: block;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
 }
 
 .announcement-details {
-  z-index: 1;
   width: 100%;
   padding: 1.25rem .75rem;
   background: rgb(16 38 63 / 80%);
   overflow-wrap: anywhere;
-  transform: translateY(-214%);
 }
 
 .announcement h2 {
