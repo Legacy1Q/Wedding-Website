@@ -1,5 +1,5 @@
+import { useEffect, useRef } from 'react'
 import { wedding } from '../content/wedding'
-import engagement from '../assets/engagement.jpg'
 
 const engagementPhotos = import.meta.glob<string>(
   '../assets/engagement.{jpg,jpeg,png,webp}',
@@ -9,12 +9,33 @@ const engagementPhoto = Object.values(engagementPhotos)[0]
 
 export function WeddingAnnouncement() {
   const { groom, bride, date, venue } = wedding
+  const photoRef = useRef<HTMLImageElement>(null)
+
+  useEffect(() => {
+    const photo = photoRef.current
+    if (!photo || !('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        photo.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 280,
+          easing: 'ease-out',
+        })
+      }
+    })
+
+    observer.observe(photo)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <section className="announcement" aria-labelledby="announcement-date">
       <div className="announcement-frame">
         {engagementPhoto && (
           <img
+            ref={photoRef}
             className="announcement-photo"
             src={engagementPhoto}
             alt={`Engagement portrait of ${groom} and ${bride}`}
