@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { useLayoutEffect, useRef } from 'react'
+import { NavLink, Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { guestLinks } from '../content/guestLinks'
 import { wedding } from '../content/wedding'
 import { SiteFooter } from './SiteFooter'
@@ -9,6 +10,16 @@ const links = [
 ] as const
 
 export function SiteLayout() {
+  const { pathname } = useLocation()
+  const navigationType = useNavigationType()
+  const mainRef = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    if (navigationType === 'POP') return
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    mainRef.current?.focus({ preventScroll: true })
+  }, [pathname, navigationType])
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
@@ -22,7 +33,7 @@ export function SiteLayout() {
           ))}
         </nav>
       </header>
-      <main id="main-content" tabIndex={-1}><Outlet /></main>
+      <main ref={mainRef} id="main-content" tabIndex={-1}><Outlet /></main>
       <SiteFooter />
     </>
   )

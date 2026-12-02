@@ -1,0 +1,72 @@
+.our-story {
+  background: var(--white);
+  text-align: center;
+}
+
+.our-story section {
+  padding: clamp(2.75rem, 8vw, 6rem) 1.25rem;
+}
+
+.our-story .story-hero {
+  display: grid;
+  place-content: center;
+  min-height: clamp(18rem, 52vw, 32rem);
+  background: linear-gradient(155deg, var(--navy) 55%, #244a57);
+  color: var(--white);
+}
+
+.our-story h1,
+.our-story h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.our-story h1 { font-size: clamp(3rem, 9vw, 6rem); }
+.our-story h2 { font-size: clamp(1.8rem, 5vw, 3rem); }
+
+.our-story p {
+  max-width: 42rem;
+  margin: .9rem auto 0;
+  line-height: 1.65;
+}
+
+.story-hero p,
+.story-closing time { color: var(--seafoam); }
+
+.story-chapter--relationship-timeline,
+.story-chapter--gallery { background: #e7f3ef; }
+
+.story-chapter--faith,
+.story-closing {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.story-chapter--faith p { color: var(--seafoam); }
+
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+
+.story-actions a {
+  padding: .75rem 1.25rem;
+  border: 1px solid var(--seafoam);
+  border-radius: .5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.story-actions a:first-child,
+.story-actions a:hover {
+  background: var(--seafoam);
+  color: var(--navy);
+}
+
+.story-actions a:focus-visible { outline-color: var(--seafoam); }
