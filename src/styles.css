@@ -433,3 +433,58 @@ main:focus { outline: none; }
   color: #316e6c;
   text-underline-offset: .2em;
 }
+
+.site-footer {
+  padding: 1.25rem 1rem;
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+}
+
+.footer-heart {
+  color: var(--seafoam);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.footer-names {
+  margin: .5rem 0 1rem;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.footer-contacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-block: 1.25rem .5rem;
+  border-top: 1px solid var(--teal);
+}
+
+.footer-contacts h2 {
+  margin: 0 0 .5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.footer-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem .9rem;
+}
+
+.footer-contact-links a {
+  color: var(--seafoam);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+  text-underline-offset: .2em;
+}
+
+.footer-closing {
+  margin: .75rem 0 0;
+  color: var(--seafoam);
+  font-size: .875rem;
+}
