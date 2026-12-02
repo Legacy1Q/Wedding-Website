@@ -1,11 +1,10 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { guestLinks } from '../content/guestLinks'
 import { wedding } from '../content/wedding'
 
 const links = [
   { label: 'Home', to: '/' },
-  { label: 'Our Story', to: '/our-story' },
-  { label: 'RSVP', to: '/rsvp' },
-  { label: 'Registry', to: '/registry' },
+  ...guestLinks,
 ] as const
 
 export function SiteLayout() {
