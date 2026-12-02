@@ -218,8 +218,6 @@ main:focus { outline: none; }
 .announcement-frame {
   position: relative;
   isolation: isolate;
-  display: grid;
-  align-items: end;
   width: min(100%, 68rem);
   aspect-ratio: 4 / 3;
   margin-inline: auto;
@@ -250,11 +248,6 @@ main:focus { outline: none; }
   }
 }
 
-.announcement-countdown {
-  background: linear-gradient(transparent, rgb(8 22 36 / 94%) 75%);
-  padding: clamp(2.5rem, 8vw, 5rem) .75rem clamp(.75rem, 3vw, 1.5rem);
-}
-
 .announcement-details {
   padding: 1rem .75rem .5rem;
   color: var(--navy);
@@ -273,12 +266,58 @@ main:focus { outline: none; }
 }
 
 
+.wedding-welcome {
+  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(.75rem, 2vw, 1.5rem);
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+}
+
+.wedding-welcome-inner {
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.wedding-welcome h2 {
+  margin: 0;
+  color: var(--seafoam);
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.wedding-welcome-photo {
+  aspect-ratio: 16 / 9;
+  margin-block: 1rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #202020;
+}
+
+.wedding-welcome-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wedding-welcome h3 {
+  margin: 0;
+  font: italic 400 clamp(1.25rem, 3vw, 1.65rem)/1.2 var(--font-heading);
+}
+
+.wedding-welcome h3 + p {
+  max-width: 48rem;
+  margin: .75rem auto 0;
+  line-height: 1.6;
+}
+
 .wedding-countdown {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(.25rem, 2vw, 1rem);
-  width: min(100%, 30rem);
-  margin: 0 auto;
+  margin: .5rem 0 0;
 }
 
 .wedding-countdown > div {
@@ -286,7 +325,6 @@ main:focus { outline: none; }
   flex-direction: column-reverse;
   gap: .45rem;
   padding: .75rem .2rem;
-  border-top: 1px solid var(--gold);
 }
 
 .wedding-countdown dt { font-size: .875rem; }
