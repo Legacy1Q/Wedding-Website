@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { WeddingCountdown } from './WeddingCountdown'
 import { wedding } from '../content/wedding'
 
 const engagementPhotos = import.meta.glob<string>(
@@ -43,9 +42,6 @@ export function WeddingAnnouncement() {
             decoding="async"
           />
         )}
-        <div className="announcement-countdown">
-          <WeddingCountdown target={wedding.countdownTarget} />
-        </div>
       </div>
       <div className="announcement-details">
         <h2 id="announcement-date">
