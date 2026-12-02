@@ -210,14 +210,21 @@ main:focus { outline: none; }
 }
 
 .announcement {
+  padding: clamp(1rem, 3vw, 2rem) clamp(.75rem, 2vw, 1.5rem);
+  background: var(--white);
   text-align: center;
 }
 
 .announcement-frame {
   position: relative;
   isolation: isolate;
-  width: min(100%, 200rem);
-  aspect-ratio: 2 / 3;
+  display: grid;
+  align-items: end;
+  width: min(100%, 68rem);
+  aspect-ratio: 4 / 3;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 1rem;
   background: var(--navy);
   color: var(--ivory);
 }
@@ -243,20 +250,25 @@ main:focus { outline: none; }
   }
 }
 
+.announcement-countdown {
+  background: linear-gradient(transparent, rgb(8 22 36 / 94%) 75%);
+  padding: clamp(2.5rem, 8vw, 5rem) .75rem clamp(.75rem, 3vw, 1.5rem);
+}
+
 .announcement-details {
-  padding: clamp(2.5rem, 7vw, 5rem) 1rem;
-  background: var(--ivory);
+  padding: 1rem .75rem .5rem;
   color: var(--navy);
   overflow-wrap: anywhere;
 }
 
 .announcement h2 {
   margin: 0;
-  font: 400 clamp(2rem, 5vw, 3.5rem)/1.15 var(--font-heading);
+  font: 400 clamp(1.5rem, 3vw, 2.15rem)/1.2 var(--font-heading);
 }
 
-.announcement p {
-  margin: .9rem 0 0;
+.announcement-details p {
+  margin: .5rem 0 0;
+  color: #316e6c;
   font-size: clamp(1rem, 2vw, 1.125rem);
 }
 
@@ -266,7 +278,7 @@ main:focus { outline: none; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(.25rem, 2vw, 1rem);
   width: min(100%, 30rem);
-  margin: 2rem auto 0;
+  margin: 0 auto;
 }
 
 .wedding-countdown > div {
@@ -274,7 +286,7 @@ main:focus { outline: none; }
   flex-direction: column-reverse;
   gap: .45rem;
   padding: .75rem .2rem;
-  border-top: 1px solid var(--teal);
+  border-top: 1px solid var(--gold);
 }
 
 .wedding-countdown dt { font-size: .875rem; }
@@ -283,4 +295,9 @@ main:focus { outline: none; }
   margin: 0;
   font: 400 clamp(1.5rem, 5vw, 2.5rem)/1 var(--font-heading);
   font-variant-numeric: tabular-nums;
+}
+
+
+@media (max-width: 34rem) {
+  .announcement-frame { aspect-ratio: 2 / 3; }
 }
