@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { guestLinks } from '../content/guestLinks'
 import { wedding } from '../content/wedding'
+import { SiteFooter } from './SiteFooter'
 
 const links = [
   { label: 'Home', to: '/' },
@@ -22,6 +23,7 @@ export function SiteLayout() {
         </nav>
       </header>
       <main id="main-content" tabIndex={-1}><Outlet /></main>
+      <SiteFooter />
     </>
   )
 }
