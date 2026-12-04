@@ -1,0 +1,85 @@
+.rsvp-page {
+  padding-bottom: clamp(2rem, 8vw, 5rem);
+  background: var(--white);
+  text-align: center;
+}
+
+.rsvp-hero {
+  padding: clamp(2rem, 6vw, 3.75rem) 1rem;
+  background: linear-gradient(155deg, var(--navy) 55%, #244a57);
+  color: var(--white);
+}
+
+.rsvp-wedding-date {
+  color: var(--seafoam);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.rsvp-hero h1,
+.rsvp-invitation h2 {
+  margin: .5rem 0 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.rsvp-hero h1 { font-size: clamp(2.75rem, 8vw, 5rem); }
+.rsvp-invitation h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); }
+
+.rsvp-page p {
+  max-width: 35rem;
+  margin: .65rem auto 0;
+  line-height: 1.55;
+}
+
+.rsvp-hero p time { font-weight: 600; }
+
+.rsvp-panel {
+  width: min(calc(100% - 2rem), 45rem);
+  margin: clamp(1.25rem, 5vw, 2.5rem) auto 0;
+  overflow: hidden;
+  border: 1px solid #d9e6e3;
+  border-radius: .875rem;
+}
+
+.rsvp-progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .875rem 1.25rem;
+  margin: 0;
+  padding: 1.125rem .75rem;
+  list-style: none;
+  background: #e7f3ef;
+}
+
+.rsvp-progress li {
+  display: grid;
+  justify-items: center;
+  gap: .3rem;
+  font-size: .875rem;
+}
+
+.rsvp-progress li span {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--teal);
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+.rsvp-progress [aria-current='step'] { font-weight: 700; }
+
+.rsvp-progress [aria-current='step'] span {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.rsvp-invitation {
+  padding: clamp(1.25rem, 5vw, 2.5rem) 1rem;
+}
