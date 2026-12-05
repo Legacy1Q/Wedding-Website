@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { RsvpProgress } from '../components/RsvpProgress'
 import { rsvpIsClosed, simulateRsvpSubmission } from './submission'
-import type { Adult, RsvpDraft } from './submission'
+import type { Adult, ContactMethod, RsvpDraft } from './submission'
 import { RsvpSummary } from './RsvpSummary'
 
 const emptyAdult: Adult = { firstName: '', lastName: '', attendance: '', dietary: '' }
@@ -17,8 +17,7 @@ export function RsvpForm() {
     invitedChildren: 0,
     attendingChildren: 0,
     childrenDietary: '',
-    email: '',
-    phone: '',
+    contact: { method: '', value: '' },
     message: '',
   })
   const [response, setResponse] = useState<RsvpDraft>()
@@ -79,12 +78,13 @@ export function RsvpForm() {
       setError('Enter a first and last name for each adult.')
       return
     }
-    if (step === 2 && !/^\+?[\d().\s-]+$/.test(draft.phone.trim())) {
-      setError('Enter a phone number using digits, spaces, or standard phone punctuation.')
-      return
-    }
-    if (step === 2) {
-      const digits = draft.phone.replace(/\D/g, '').length
+    if (step === 2 && draft.contact.method === 'phone') {
+      const phone = draft.contact.value.trim()
+      if (!/^\+?[\d().\s-]+$/.test(phone)) {
+        setError('Enter a phone number using digits, spaces, or standard phone punctuation.')
+        return
+      }
+      const digits = phone.replace(/\D/g, '').length
       if (digits < 7 || digits > 15) {
         setError('Enter a phone number with 7 to 15 digits.')
         return
@@ -112,7 +112,8 @@ export function RsvpForm() {
         {step === 4 && response ? (
           <>
             <RsvpSummary response={response} />
-            <p>No confirmation email was sent. You can edit this mock response here before the deadline while this page remains open.</p>
+            {response.contact.method === 'email' && <p>No confirmation email was sent.</p>}
+            <p>You can edit this mock response here before the deadline while this page remains open.</p>
             <div className="rsvp-actions">
               <button type="button" onClick={() => { if (checkOpen()) goTo(0) }}>Modify RSVP</button>
               <Link to="/">Return to Homepage</Link>
@@ -182,16 +183,30 @@ export function RsvpForm() {
 
             {step === 2 && (
               <>
-                <div className="rsvp-field-pair">
-                  <label>Email address
-                    <input type="email" autoComplete="email" required value={draft.email}
-                      onChange={(event) => updateDraft('email', event.target.value)} />
+                <label>Contact method
+                  <select required value={draft.contact.method}
+                    onChange={(event) => {
+                      setError('')
+                      updateDraft('contact', { method: event.target.value as ContactMethod | '', value: '' })
+                    }}>
+                    <option value="">Choose email or phone</option>
+                    <option value="email">Email</option>
+                    <option value="phone">Phone</option>
+                  </select>
+                </label>
+                {draft.contact.method && (
+                  <label>
+                    {draft.contact.method === 'email' ? 'Email address' : 'Phone number'}
+                    <input
+                      key={draft.contact.method}
+                      type={draft.contact.method === 'email' ? 'email' : 'tel'}
+                      autoComplete={draft.contact.method === 'email' ? 'email' : 'tel'}
+                      required
+                      value={draft.contact.value}
+                      onChange={(event) => updateDraft('contact', { ...draft.contact, value: event.target.value })}
+                    />
                   </label>
-                  <label>Phone number
-                    <input type="tel" autoComplete="tel" required value={draft.phone}
-                      onChange={(event) => updateDraft('phone', event.target.value)} />
-                  </label>
-                </div>
+                )}
                 <label>Message for Michael and Larissa (optional)
                   <textarea value={draft.message}
                     onChange={(event) => updateDraft('message', event.target.value)} />
