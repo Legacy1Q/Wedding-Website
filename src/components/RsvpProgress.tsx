@@ -1,6 +1,6 @@
 const steps = [
-  'Invitation',
-  'Attendance',
+  'Guest Information',
+  'Children',
   'Contact',
   'Review',
   'Confirmation',

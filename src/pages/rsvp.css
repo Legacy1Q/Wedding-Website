@@ -83,3 +83,105 @@
 .rsvp-invitation {
   padding: clamp(1.25rem, 5vw, 2.5rem) 1rem;
 }
+
+.rsvp-demo {
+  color: #316e6c;
+  font-size: .9rem;
+}
+
+.rsvp-form,
+.rsvp-summary {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.rsvp-form label,
+.rsvp-form fieldset {
+  display: grid;
+  gap: .45rem;
+}
+
+.rsvp-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  gap: 1rem;
+  border: 1px solid var(--seafoam);
+  border-radius: .6rem;
+}
+
+.rsvp-form legend { padding-inline: .35rem; }
+
+.rsvp-field-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .6rem .7rem;
+  border: 1px solid var(--teal);
+  border-radius: .4rem;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+}
+
+.rsvp-form textarea { resize: vertical; }
+.rsvp-form :focus-visible,
+.rsvp-actions :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+.rsvp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem;
+  margin-top: .75rem;
+}
+
+.rsvp-actions button,
+.rsvp-actions a {
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: .6rem 1rem;
+  border: 1px solid var(--navy);
+  border-radius: .5rem;
+  background: var(--navy);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.rsvp-actions a,
+.rsvp-actions button[type='button']:first-child {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.rsvp-actions button:hover,
+.rsvp-actions a:hover {
+  background: #e7f3ef;
+  color: var(--navy);
+}
+
+.rsvp-summary {
+  gap: .5rem;
+  padding: 1rem;
+  border-radius: .5rem;
+  background: #e7f3ef;
+  overflow-wrap: anywhere;
+}
+
+.rsvp-summary ul { margin: 0; padding-left: 1.15rem; }
+.rsvp-summary li + li { margin-top: .5rem; }
+.rsvp-summary p { margin: 0; }
+.rsvp-error { color: #8e2424; }
