@@ -7,6 +7,7 @@ import '@fontsource-variable/montserrat'
 import { SiteLayout } from './components/SiteLayout'
 import { HomePage } from './pages/HomePage'
 import { OurStoryPage } from './pages/OurStoryPage'
+import { RegistryPage } from './pages/RegistryPage'
 import { RsvpPage } from './pages/RsvpPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import './styles.css'
@@ -19,7 +20,7 @@ createRoot(document.getElementById('root')!).render(
           <Route index element={<HomePage />} />
           <Route path="our-story" element={<OurStoryPage />} />
           <Route path="rsvp" element={<RsvpPage />} />
-          <Route path="registry" element={<PlaceholderPage title="Registry" message="Registry details will be shared here soon." />} />
+          <Route path="registry" element={<RegistryPage />} />
           <Route path="*" element={<PlaceholderPage title="Page unavailable" message="We couldn’t find the page you requested." />} />
         </Route>
       </Routes>
