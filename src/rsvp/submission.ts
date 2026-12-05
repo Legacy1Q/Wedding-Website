@@ -9,13 +9,14 @@ export type Adult = {
   dietary: string
 }
 
+export type ContactMethod = 'email' | 'phone'
+
 export type RsvpDraft = {
   adults: Adult[]
   invitedChildren: number
   attendingChildren: number
   childrenDietary: string
-  email: string
-  phone: string
+  contact: { method: ContactMethod | ''; value: string }
   message: string
 }
 
@@ -33,8 +34,7 @@ export function simulateRsvpSubmission(draft: RsvpDraft) {
       dietary: adult.attendance === 'accepted' ? adult.dietary.trim() : '',
     })),
     childrenDietary: draft.attendingChildren > 0 ? draft.childrenDietary.trim() : '',
-    email: draft.email.trim(),
-    phone: draft.phone.trim(),
+    contact: { ...draft.contact, value: draft.contact.value.trim() },
     message: draft.message.trim(),
   }
 }

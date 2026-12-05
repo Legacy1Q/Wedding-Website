@@ -19,7 +19,7 @@ export function RsvpSummary({ response }: { response: RsvpDraft }) {
       {response.attendingChildren > 0 && response.childrenDietary && (
         <p>Children’s dietary restrictions: {response.childrenDietary}</p>
       )}
-      <p>Email: {response.email}<br />Phone: {response.phone}</p>
+      <p>{response.contact.method === 'email' ? 'Email' : 'Phone'}: {response.contact.value}</p>
       {response.message && <p>Message: {response.message}</p>}
     </div>
   )
