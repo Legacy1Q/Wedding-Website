@@ -1,3 +1,7 @@
+import ikeaPhoto from '../assets/registry/ikea-lifestyle.webp'
+import walmartPhoto from '../assets/registry/walmart-lifestyle.webp'
+import targetPhoto from '../assets/registry/target-lifestyle.webp'
+import amazonPhoto from '../assets/registry/amazon-lifestyle.webp'
 import amazon from '../assets/registry/amazon.svg'
 import ikea from '../assets/registry/ikea.svg'
 import target from '../assets/registry/target.svg'
@@ -8,6 +12,7 @@ export type RegistryRetailer = {
   name: string
   logo: string
   logoAlt: string
+  photo?: string
   description?: string
   registryUrl?: string
   isActive: boolean
@@ -15,10 +20,10 @@ export type RegistryRetailer = {
 }
 
 export const retailers: readonly RegistryRetailer[] = [
-  { id: 'amazon', name: 'Amazon', logo: amazon, logoAlt: '', isActive: true, displayOrder: 1 },
-  { id: 'target', name: 'Target', logo: target, logoAlt: '', isActive: true, displayOrder: 2 },
-  { id: 'walmart', name: 'Walmart', logo: walmart, logoAlt: '', isActive: true, displayOrder: 3 },
-  { id: 'ikea', name: 'IKEA', logo: ikea, logoAlt: '', isActive: true, displayOrder: 4 },
+  { id: 'amazon', name: 'Amazon', logo: amazon, logoAlt: '', photo: amazonPhoto, description: 'Kitchen and household essentials.', isActive: true, displayOrder: 1 },
+  { id: 'target', name: 'Target', logo: target, logoAlt: '', photo: targetPhoto, description: 'Home décor, bedding, and everyday living.', isActive: true, displayOrder: 2 },
+  { id: 'walmart', name: 'Walmart', logo: walmart, logoAlt: '', photo: walmartPhoto, description: 'Practical essentials for the home.', isActive: true, displayOrder: 3 },
+  { id: 'ikea', name: 'IKEA', logo: ikea, logoAlt: '', photo: ikeaPhoto, description: 'Furniture and home furnishings.', isActive: true, displayOrder: 4 },
 ]
 
 // Draft copy and scripture until the couple provides final wording.
