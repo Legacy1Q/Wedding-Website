@@ -7,7 +7,7 @@ import './rsvp.css'
 export function RsvpPage() {
   return (
     <div className="rsvp-page">
-      <section className="rsvp-hero" aria-labelledby="rsvp-title">
+      <section className="rsvp-hero inner-page-hero" aria-labelledby="rsvp-title">
         <img className="rsvp-hero-photo" src={stationery} alt="" fetchPriority="high" />
         <div className="rsvp-hero-copy">
           <span className="rsvp-flourish" aria-hidden="true"><i /><i /></span>

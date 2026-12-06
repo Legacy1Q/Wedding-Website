@@ -32,7 +32,6 @@
   isolation: isolate;
   display: grid;
   place-items: center;
-  min-height: clamp(22rem, 53vw, 39rem);
   padding: 3rem 1.25rem;
   overflow: hidden;
   background: var(--registry-ink);

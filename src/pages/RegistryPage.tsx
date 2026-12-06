@@ -44,7 +44,7 @@ export function RegistryPage() {
 
   return (
     <div className="registry-page" ref={page}>
-      <section className="registry-hero" aria-labelledby="registry-title">
+      <section className="registry-hero inner-page-hero" aria-labelledby="registry-title">
         <img src={heroPhoto} alt="" fetchPriority="high" />
         <div className="registry-hero-copy">
           <span className="registry-divider" aria-hidden="true">◇</span>
