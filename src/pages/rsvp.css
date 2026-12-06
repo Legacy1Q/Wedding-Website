@@ -448,11 +448,6 @@
 
 .rsvp-confirmation-mark--attending { background: var(--rsvp-mist); }
 
-@keyframes rsvp-enter {
-  from { opacity: 0; transform: translateY(.45rem); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .rsvp-wedding-date,
   .rsvp-hero h1,
@@ -461,7 +456,7 @@
   .rsvp-step,
   .rsvp-adult,
   .rsvp-confirmation-mark {
-    animation: rsvp-enter 240ms var(--rsvp-ease) both;
+    animation: invitation-enter 240ms var(--rsvp-ease) both;
   }
 
   .rsvp-wedding-date { display: inline-block; animation-duration: 450ms; }

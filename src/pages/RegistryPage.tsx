@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import sunrise from '../assets/sunrise.jpg'
 import engagement from '../assets/engagement.jpg'
@@ -23,24 +24,51 @@ const registryCards = retailers
   .sort((left, right) => left.retailer.displayOrder - right.retailer.displayOrder)
 
 export function RegistryPage() {
+  const page = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        target.classList.add('registry-revealed')
+        observer.unobserve(target)
+      }
+    }, { threshold: 0.12 })
+
+    page.current?.querySelectorAll('[data-registry-reveal]').forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="registry-page">
+    <div className="registry-page" ref={page}>
       <section className="registry-hero" aria-labelledby="registry-title">
         <img src={heroPhoto} alt="" fetchPriority="high" />
         <div className="registry-hero-copy">
+          <span className="registry-divider" aria-hidden="true">◇</span>
+          <time dateTime={wedding.date.iso}>{wedding.date.label}</time>
           <h1 id="registry-title">Our Wedding Registry</h1>
           <p>{registryCopy.subtitle}</p>
-          <time dateTime={wedding.date.iso}>{wedding.date.label}</time>
         </div>
       </section>
 
       <section className="registry-thanks" aria-labelledby="registry-thanks-title">
-        <h2 id="registry-thanks-title">{registryCopy.thanksHeading}</h2>
-        <p>{registryCopy.thanks}</p>
+        <div className="registry-letter" data-registry-reveal>
+          <span className="registry-monogram" aria-hidden="true">{wedding.groom[0]} &amp; {wedding.bride[0]}</span>
+          <h2 id="registry-thanks-title">{registryCopy.thanksHeading}</h2>
+          <p>{registryCopy.thanks}</p>
+          <span className="registry-divider" aria-hidden="true">◇</span>
+        </div>
       </section>
 
       <section className="registry-retailers" aria-labelledby="registry-retailers-title">
-        <h2 id="registry-retailers-title">Wedding Registries</h2>
+        <div className="registry-section-heading" data-registry-reveal>
+          <p className="registry-eyebrow">Our Wish Lists</p>
+          <h2 id="registry-retailers-title">Blessings for Our New Beginning</h2>
+          <span className="registry-divider" aria-hidden="true">◇</span>
+        </div>
         {registryCards.length > 0 ? (
           <ul className="registry-grid">
             {registryCards.map(({ retailer, link }) => (
@@ -51,14 +79,19 @@ export function RegistryPage() {
       </section>
 
       <section className="registry-closing" aria-labelledby="registry-closing-title">
-        <img src={closingPhoto} alt={`${wedding.groom} and ${wedding.bride} together`} loading="lazy" decoding="async" />
-        <h2 id="registry-closing-title">{registryCopy.closingHeading}</h2>
-        <figure className="registry-scripture">
-          <blockquote>“{registryCopy.verse}”</blockquote>
-          <figcaption>{registryCopy.reference}</figcaption>
-        </figure>
-        <p>{registryCopy.closing}</p>
-        <Link className="registry-button" to="/">Return to Homepage</Link>
+        <div className="registry-closing-inner">
+          <img src={closingPhoto} alt={`${wedding.groom} and ${wedding.bride} together`} loading="lazy" decoding="async" data-registry-reveal />
+          <div className="registry-closing-copy" data-registry-reveal>
+            <span className="registry-divider" aria-hidden="true">◇</span>
+            <h2 id="registry-closing-title">{registryCopy.closingHeading}</h2>
+            <figure className="registry-scripture">
+              <blockquote>“{registryCopy.verse}”</blockquote>
+              <figcaption>{registryCopy.reference}</figcaption>
+            </figure>
+            <p>{registryCopy.closing}</p>
+            <Link className="registry-button" to="/">Return to Homepage</Link>
+          </div>
+        </div>
       </section>
     </div>
   )
