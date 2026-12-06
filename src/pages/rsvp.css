@@ -184,7 +184,9 @@
 
 .rsvp-hero::before {
   z-index: -1;
-  background: linear-gradient(155deg, rgb(11 28 47 / 79%), rgb(16 38 63 / 89%));
+  background:
+    radial-gradient(ellipse at center, rgb(11 28 47 / 65%) 15%, transparent 85%),
+    linear-gradient(rgb(11 28 47 / 30%), rgb(11 28 47 / 50%));
   content: '';
 }
 
