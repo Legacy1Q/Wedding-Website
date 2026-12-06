@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { RsvpProgress } from '../components/RsvpProgress'
 import { rsvpIsClosed, simulateRsvpSubmission } from './submission'
-import type { Adult, ContactMethod, RsvpDraft } from './submission'
+import type { Adult, RsvpDraft } from './submission'
 import { RsvpSummary } from './RsvpSummary'
 
 const emptyAdult: Adult = { firstName: '', lastName: '', attendance: '', dietary: '' }
@@ -164,8 +164,10 @@ export function RsvpForm() {
           {step === 4 && response ? (
             <>
               <RsvpSummary response={response} />
-              {response.contact.method === 'email' && <p>No confirmation email was sent.</p>}
-              <p>You can edit this mock response here before the deadline while this page remains open.</p>
+              <div className="rsvp-detail-card rsvp-confirmation-note">
+                {response.contact.method === 'email' && <p>No confirmation email was sent.</p>}
+                <p>You can edit this mock response here before the deadline while this page remains open.</p>
+              </div>
               <div className="rsvp-actions">
                 <button type="button" onClick={() => { if (checkOpen()) goTo(0) }}>Modify RSVP</button>
                 <Link to="/">Return to Homepage</Link>
@@ -228,18 +230,30 @@ export function RsvpForm() {
               {step === 1 && (
                 <>
                   <div className="rsvp-field-pair">
-                    <label>Invited children (under 18)
-                      <input type="number" min="0" step="1" required value={draft.invitedChildren}
-                        onChange={(event) => updateDraft('invitedChildren', Number(event.target.value))} />
-                    </label>
-                    <label>Children attending
-                      <input type="number" min="0" max={draft.invitedChildren} step="1" required
-                        value={draft.attendingChildren}
-                        onChange={(event) => updateDraft('attendingChildren', Number(event.target.value))} />
-                    </label>
+                    {([
+                      { key: 'invitedChildren', label: 'Invited children (under 18)' },
+                      { key: 'attendingChildren', label: 'Children attending', max: draft.invitedChildren },
+                    ] as const).map(({ key, label, ...limits }) => {
+                      const max = 'max' in limits ? limits.max : undefined
+                      const count = draft[key]
+                      return (
+                        <div className="rsvp-counter rsvp-child-counter" key={key} role="group" aria-labelledby={key}>
+                          <label htmlFor={`${key}-count`} id={key}>{label}</label>
+                          <div className="rsvp-counter-controls">
+                            <button type="button" aria-label={`Decrease ${label.toLowerCase()}`} disabled={count <= 0}
+                              onClick={() => updateDraft(key, Math.max(0, count - 1))}>−</button>
+                            <input id={`${key}-count`} type="number" min="0" max={max} step="1" required
+                              value={count} onChange={(event) => updateDraft(key, Number(event.target.value))} />
+                            <button type="button" aria-label={`Increase ${label.toLowerCase()}`}
+                              disabled={max !== undefined && count >= max}
+                              onClick={() => updateDraft(key, count + 1)}>+</button>
+                          </div>
+                        </div>
+                      )
+                    })}
                   </div>
                   {draft.attendingChildren > 0 && (
-                    <label>Children’s dietary restrictions or allergies (optional)
+                    <label className="rsvp-detail-card">Children’s dietary restrictions or allergies (optional)
                       <textarea value={draft.childrenDietary}
                         onChange={(event) => updateDraft('childrenDietary', event.target.value)} />
                     </label>
@@ -249,31 +263,39 @@ export function RsvpForm() {
 
               {step === 2 && (
                 <>
-                  <label>Contact method
-                    <select required value={draft.contact.method}
-                      onChange={(event) => {
-                        setError('')
-                        updateDraft('contact', { method: event.target.value as ContactMethod | '', value: '' })
-                      }}>
-                      <option value="">Choose email or phone</option>
-                      <option value="email">Email</option>
-                      <option value="phone">Phone</option>
-                    </select>
-                  </label>
-                  {draft.contact.method && (
-                    <label>
-                      {draft.contact.method === 'email' ? 'Email address' : 'Phone number'}
-                      <input
-                        key={draft.contact.method}
-                        type={draft.contact.method === 'email' ? 'email' : 'tel'}
-                        autoComplete={draft.contact.method === 'email' ? 'email' : 'tel'}
-                        required
-                        value={draft.contact.value}
-                        onChange={(event) => updateDraft('contact', { ...draft.contact, value: event.target.value })}
-                      />
-                    </label>
-                  )}
-                  <label>Message for Michael and Larissa (optional)
+                  <fieldset className="rsvp-detail-card">
+                    <legend>Contact method</legend>
+                    <div className="rsvp-field-pair">
+                      {([
+                        { method: 'email', label: 'Email', icon: '✉' },
+                        { method: 'phone', label: 'Phone', icon: '☎' },
+                      ] as const).map(({ method, label, icon }) => (
+                        <label className="rsvp-choice" key={method}>
+                          <input type="radio" name="contact-method" value={method} required
+                            checked={draft.contact.method === method}
+                            onChange={() => {
+                              setError('')
+                              updateDraft('contact', { method, value: '' })
+                            }} />
+                          <span><span aria-hidden="true">{icon}</span>{label}</span>
+                        </label>
+                      ))}
+                    </div>
+                    {draft.contact.method && (
+                      <label>
+                        {draft.contact.method === 'email' ? 'Email address' : 'Phone number'}
+                        <input
+                          key={draft.contact.method}
+                          type={draft.contact.method === 'email' ? 'email' : 'tel'}
+                          autoComplete={draft.contact.method === 'email' ? 'email' : 'tel'}
+                          required
+                          value={draft.contact.value}
+                          onChange={(event) => updateDraft('contact', { ...draft.contact, value: event.target.value })}
+                        />
+                      </label>
+                    )}
+                  </fieldset>
+                  <label className="rsvp-detail-card">Message for Michael and Larissa (optional)
                     <textarea value={draft.message}
                       onChange={(event) => updateDraft('message', event.target.value)} />
                   </label>
