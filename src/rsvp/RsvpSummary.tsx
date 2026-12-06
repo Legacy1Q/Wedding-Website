@@ -5,22 +5,35 @@ export function RsvpSummary({ response }: { response: RsvpDraft }) {
 
   return (
     <div className="rsvp-summary">
-      <ul>
-        {response.adults.map((adult, index) => (
-          <li key={index}>
-            <strong>{adult.firstName} {adult.lastName}</strong>
-            {' · '}{adult.attendance === 'accepted' ? 'Joyfully Accepts' : 'Regretfully Declines'}
-            {adult.attendance === 'accepted' && adult.dietary && <div>Dietary restrictions: {adult.dietary}</div>}
-          </li>
-        ))}
-      </ul>
-      <p>{adultsAttending} adults attending · {response.attendingChildren} children attending</p>
-      <p><strong>{adultsAttending + response.attendingChildren} total attending</strong></p>
-      {response.attendingChildren > 0 && response.childrenDietary && (
-        <p>Children’s dietary restrictions: {response.childrenDietary}</p>
-      )}
-      <p>{response.contact.method === 'email' ? 'Email' : 'Phone'}: {response.contact.value}</p>
-      {response.message && <p>Message: {response.message}</p>}
+      <section className="rsvp-detail-card">
+        <h3>Attendance</h3>
+        <ul>
+          {response.adults.map((adult, index) => (
+            <li key={index}>
+              <div className="rsvp-summary-guest">
+                <strong>{adult.firstName} {adult.lastName}</strong>
+                <span className="rsvp-attendance-status" data-accepted={adult.attendance === 'accepted'}>
+                  {adult.attendance === 'accepted' ? 'Joyfully Accepts' : 'Regretfully Declines'}
+                </span>
+              </div>
+              {adult.attendance === 'accepted' && adult.dietary && <p>Dietary restrictions: {adult.dietary}</p>}
+            </li>
+          ))}
+        </ul>
+        {response.attendingChildren > 0 && response.childrenDietary && (
+          <p>Children’s dietary restrictions: {response.childrenDietary}</p>
+        )}
+        <dl className="rsvp-attendance-totals">
+          <div><dt>Adults attending</dt><dd>{adultsAttending}</dd></div>
+          <div><dt>Children attending</dt><dd>{response.attendingChildren}</dd></div>
+          <div><dt>Total attending</dt><dd>{adultsAttending + response.attendingChildren}</dd></div>
+        </dl>
+      </section>
+      <section className="rsvp-detail-card">
+        <h3>Contact information</h3>
+        <p>{response.contact.method === 'email' ? 'Email' : 'Phone'}: {response.contact.value}</p>
+        {response.message && <p>Message: {response.message}</p>}
+      </section>
     </div>
   )
 }
