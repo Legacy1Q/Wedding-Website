@@ -11,7 +11,6 @@ const headings = ['Guest Information', 'Children', 'Contact Information', 'Revie
 
 export function RsvpForm() {
   const [step, setStep] = useState(0)
-  const [adultCount, setAdultCount] = useState(1)
   const [draft, setDraft] = useState<RsvpDraft>({
     adults: [emptyAdult],
     invitedChildren: 0,
@@ -25,15 +24,44 @@ export function RsvpForm() {
   const [error, setError] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
   const changedStep = useRef(false)
+  const stepContent = useRef<HTMLDivElement>(null)
+  const stepAnimation = useRef<Animation | null>(null)
+  const removingAdult = useRef<Animation | null>(null)
+
+  useLayoutEffect(() => () => {
+    stepAnimation.current?.cancel()
+    removingAdult.current?.cancel()
+  }, [])
 
   useLayoutEffect(() => {
     if (changedStep.current) heading.current?.focus()
   }, [step, closed])
 
   function goTo(nextStep: number) {
-    changedStep.current = true
-    setError('')
-    setStep(nextStep)
+    if (stepAnimation.current || removingAdult.current) return
+
+    function showStep() {
+      changedStep.current = true
+      setError('')
+      setStep(nextStep)
+    }
+
+    const panel = stepContent.current
+    if (!panel?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      showStep()
+      return
+    }
+
+    const animation = panel.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 110,
+      easing: 'ease-in',
+      fill: 'forwards',
+    })
+    stepAnimation.current = animation
+    void animation.finished.then(() => {
+      stepAnimation.current = null
+      showStep()
+    }, () => { stepAnimation.current = null })
   }
 
   function updateDraft<K extends keyof RsvpDraft>(key: K, value: RsvpDraft[K]) {
@@ -50,12 +78,32 @@ export function RsvpForm() {
   }
 
   function changeAdultCount(count: number) {
-    setAdultCount(count)
-    if (!Number.isInteger(count) || count < 1 || count > 50) return
-    setDraft((current) => ({
-      ...current,
-      adults: Array.from({ length: count }, (_, index) => current.adults[index] ?? emptyAdult),
-    }))
+    if (stepAnimation.current || removingAdult.current || count < 1 || count > 50) return
+
+    function resize() {
+      setDraft((current) => ({
+        ...current,
+        adults: Array.from({ length: count }, (_, index) => current.adults[index] ?? emptyAdult),
+      }))
+    }
+
+    const lastCard = stepContent.current?.querySelector<HTMLElement>('.rsvp-adult:last-of-type')
+    if (count >= draft.adults.length || !lastCard?.animate
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      resize()
+      return
+    }
+
+    const animation = lastCard.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)' }], {
+      duration: 130,
+      easing: 'ease-in',
+      fill: 'forwards',
+    })
+    removingAdult.current = animation
+    void animation.finished.then(() => {
+      removingAdult.current = null
+      resize()
+    }, () => { removingAdult.current = null })
   }
 
   function checkOpen() {
@@ -67,7 +115,7 @@ export function RsvpForm() {
 
   function advance(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!checkOpen()) return
+    if (stepAnimation.current || removingAdult.current || !checkOpen()) return
 
     if (step === 3) {
       setResponse(simulateRsvpSubmission(draft))
@@ -106,122 +154,141 @@ export function RsvpForm() {
     <section className="rsvp-panel" aria-labelledby="rsvp-step-title">
       <RsvpProgress currentStep={step} />
       <div className="rsvp-invitation">
-        <h2 id="rsvp-step-title" ref={heading} tabIndex={-1}>{headings[step]}</h2>
-        <p className="rsvp-demo">Preview only. Use sample information. Responses and emails are simulated.</p>
+        <div key={step} className="rsvp-step" ref={stepContent}>
+          {step === 4 && response && (
+            <span className={`rsvp-confirmation-mark${response.adults.some((adult) => adult.attendance === 'accepted') || response.attendingChildren > 0 ? ' rsvp-confirmation-mark--attending' : ''}`} aria-hidden="true">✓</span>
+          )}
+          <h2 id="rsvp-step-title" ref={heading} tabIndex={-1}>{headings[step]}</h2>
+          <p className="rsvp-demo">Preview only. Use sample information. Responses and emails are simulated.</p>
 
-        {step === 4 && response ? (
-          <>
-            <RsvpSummary response={response} />
-            {response.contact.method === 'email' && <p>No confirmation email was sent.</p>}
-            <p>You can edit this mock response here before the deadline while this page remains open.</p>
-            <div className="rsvp-actions">
-              <button type="button" onClick={() => { if (checkOpen()) goTo(0) }}>Modify RSVP</button>
-              <Link to="/">Return to Homepage</Link>
-            </div>
-          </>
-        ) : (
-          <form key={step} className="rsvp-form" onSubmit={advance}>
-            {step === 0 && (
-              <>
-                <label>Number of adults (age 18 or older)
-                  <input type="number" min="1" max="50" step="1" required
-                    value={adultCount || ''} onChange={(event) => changeAdultCount(Number(event.target.value))} />
-                </label>
-                {draft.adults.map((adult, index) => (
-                  <fieldset key={index}>
-                    <legend>Adult {index + 1}</legend>
-                    <div className="rsvp-field-pair">
-                      <label>First name
-                        <input required value={adult.firstName}
-                          onChange={(event) => updateAdult(index, 'firstName', event.target.value)} />
-                      </label>
-                      <label>Last name
-                        <input required value={adult.lastName}
-                          onChange={(event) => updateAdult(index, 'lastName', event.target.value)} />
-                      </label>
+          {step === 4 && response ? (
+            <>
+              <RsvpSummary response={response} />
+              {response.contact.method === 'email' && <p>No confirmation email was sent.</p>}
+              <p>You can edit this mock response here before the deadline while this page remains open.</p>
+              <div className="rsvp-actions">
+                <button type="button" onClick={() => { if (checkOpen()) goTo(0) }}>Modify RSVP</button>
+                <Link to="/">Return to Homepage</Link>
+              </div>
+            </>
+          ) : (
+            <form className="rsvp-form" onSubmit={advance}>
+              {step === 0 && (
+                <>
+                  <div className="rsvp-counter" role="group" aria-labelledby="rsvp-adult-count">
+                    <span id="rsvp-adult-count">Number of adults <small>(age 18 or older)</small></span>
+                    <div className="rsvp-counter-controls">
+                      <button type="button" aria-label="Remove one adult" disabled={draft.adults.length === 1}
+                        onClick={() => changeAdultCount(draft.adults.length - 1)}>−</button>
+                      <output aria-live="polite">{draft.adults.length}</output>
+                      <button type="button" aria-label="Add one adult" disabled={draft.adults.length === 50}
+                        onClick={() => changeAdultCount(draft.adults.length + 1)}>+</button>
                     </div>
-                    <label>Attendance
-                      <select required value={adult.attendance}
-                        onChange={(event) => updateAdult(index, 'attendance', event.target.value as Adult['attendance'])}>
-                        <option value="">Select a response</option>
-                        <option value="accepted">Joyfully Accepts</option>
-                        <option value="declined">Regretfully Declines</option>
-                      </select>
+                  </div>
+                  {draft.adults.map((adult, index) => (
+                    <fieldset key={index} className="rsvp-adult">
+                      <legend><span className="rsvp-person-icon" aria-hidden="true" />Adult {index + 1}</legend>
+                      <div className="rsvp-field-pair">
+                        <label>First name
+                          <input required value={adult.firstName}
+                            onChange={(event) => updateAdult(index, 'firstName', event.target.value)} />
+                        </label>
+                        <label>Last name
+                          <input required value={adult.lastName}
+                            onChange={(event) => updateAdult(index, 'lastName', event.target.value)} />
+                        </label>
+                      </div>
+                      <div className="rsvp-attendance" role="group" aria-labelledby={`attendance-${index}`}>
+                        <span id={`attendance-${index}`}>Attendance</span>
+                        <div className="rsvp-field-pair">
+                          {([
+                            { value: 'accepted', label: 'Joyfully Accepts', icon: '✓' },
+                            { value: 'declined', label: 'Regretfully Declines', icon: '—' },
+                          ] as const).map(({ value, label, icon }) => (
+                            <label className="rsvp-choice" key={value}>
+                              <input type="radio" name={`adult-${index}-attendance`} value={value} required
+                                checked={adult.attendance === value}
+                                onChange={() => updateAdult(index, 'attendance', value)} />
+                              <span><span aria-hidden="true">{icon}</span>{label}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                      {adult.attendance === 'accepted' && (
+                        <label>Dietary restrictions or allergies (optional)
+                          <textarea value={adult.dietary}
+                            onChange={(event) => updateAdult(index, 'dietary', event.target.value)} />
+                        </label>
+                      )}
+                    </fieldset>
+                  ))}
+                </>
+              )}
+
+              {step === 1 && (
+                <>
+                  <div className="rsvp-field-pair">
+                    <label>Invited children (under 18)
+                      <input type="number" min="0" step="1" required value={draft.invitedChildren}
+                        onChange={(event) => updateDraft('invitedChildren', Number(event.target.value))} />
                     </label>
-                    {adult.attendance === 'accepted' && (
-                      <label>Dietary restrictions or allergies (optional)
-                        <textarea value={adult.dietary}
-                          onChange={(event) => updateAdult(index, 'dietary', event.target.value)} />
-                      </label>
-                    )}
-                  </fieldset>
-                ))}
-              </>
-            )}
+                    <label>Children attending
+                      <input type="number" min="0" max={draft.invitedChildren} step="1" required
+                        value={draft.attendingChildren}
+                        onChange={(event) => updateDraft('attendingChildren', Number(event.target.value))} />
+                    </label>
+                  </div>
+                  {draft.attendingChildren > 0 && (
+                    <label>Children’s dietary restrictions or allergies (optional)
+                      <textarea value={draft.childrenDietary}
+                        onChange={(event) => updateDraft('childrenDietary', event.target.value)} />
+                    </label>
+                  )}
+                </>
+              )}
 
-            {step === 1 && (
-              <>
-                <div className="rsvp-field-pair">
-                  <label>Invited children (under 18)
-                    <input type="number" min="0" step="1" required value={draft.invitedChildren}
-                      onChange={(event) => updateDraft('invitedChildren', Number(event.target.value))} />
+              {step === 2 && (
+                <>
+                  <label>Contact method
+                    <select required value={draft.contact.method}
+                      onChange={(event) => {
+                        setError('')
+                        updateDraft('contact', { method: event.target.value as ContactMethod | '', value: '' })
+                      }}>
+                      <option value="">Choose email or phone</option>
+                      <option value="email">Email</option>
+                      <option value="phone">Phone</option>
+                    </select>
                   </label>
-                  <label>Children attending
-                    <input type="number" min="0" max={draft.invitedChildren} step="1" required
-                      value={draft.attendingChildren}
-                      onChange={(event) => updateDraft('attendingChildren', Number(event.target.value))} />
+                  {draft.contact.method && (
+                    <label>
+                      {draft.contact.method === 'email' ? 'Email address' : 'Phone number'}
+                      <input
+                        key={draft.contact.method}
+                        type={draft.contact.method === 'email' ? 'email' : 'tel'}
+                        autoComplete={draft.contact.method === 'email' ? 'email' : 'tel'}
+                        required
+                        value={draft.contact.value}
+                        onChange={(event) => updateDraft('contact', { ...draft.contact, value: event.target.value })}
+                      />
+                    </label>
+                  )}
+                  <label>Message for Michael and Larissa (optional)
+                    <textarea value={draft.message}
+                      onChange={(event) => updateDraft('message', event.target.value)} />
                   </label>
-                </div>
-                {draft.attendingChildren > 0 && (
-                  <label>Children’s dietary restrictions or allergies (optional)
-                    <textarea value={draft.childrenDietary}
-                      onChange={(event) => updateDraft('childrenDietary', event.target.value)} />
-                  </label>
-                )}
-              </>
-            )}
+                </>
+              )}
 
-            {step === 2 && (
-              <>
-                <label>Contact method
-                  <select required value={draft.contact.method}
-                    onChange={(event) => {
-                      setError('')
-                      updateDraft('contact', { method: event.target.value as ContactMethod | '', value: '' })
-                    }}>
-                    <option value="">Choose email or phone</option>
-                    <option value="email">Email</option>
-                    <option value="phone">Phone</option>
-                  </select>
-                </label>
-                {draft.contact.method && (
-                  <label>
-                    {draft.contact.method === 'email' ? 'Email address' : 'Phone number'}
-                    <input
-                      key={draft.contact.method}
-                      type={draft.contact.method === 'email' ? 'email' : 'tel'}
-                      autoComplete={draft.contact.method === 'email' ? 'email' : 'tel'}
-                      required
-                      value={draft.contact.value}
-                      onChange={(event) => updateDraft('contact', { ...draft.contact, value: event.target.value })}
-                    />
-                  </label>
-                )}
-                <label>Message for Michael and Larissa (optional)
-                  <textarea value={draft.message}
-                    onChange={(event) => updateDraft('message', event.target.value)} />
-                </label>
-              </>
-            )}
-
-            {step === 3 && <RsvpSummary response={draft} />}
-            {error && <p className="rsvp-error" role="alert">{error}</p>}
-            <div className="rsvp-actions">
-              {step > 0 && <button type="button" onClick={() => goTo(step - 1)}>Back</button>}
-              <button type="submit">{step === 3 ? 'Submit mock RSVP' : 'Continue'}</button>
-            </div>
-          </form>
-        )}
+              {step === 3 && <RsvpSummary response={draft} />}
+              {error && <p className="rsvp-error" role="alert">{error}</p>}
+              <div className="rsvp-actions">
+                {step > 0 && <button type="button" onClick={() => goTo(step - 1)}>Back</button>}
+                <button type="submit">{step === 3 ? 'Submit mock RSVP' : 'Continue'}</button>
+              </div>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   )
