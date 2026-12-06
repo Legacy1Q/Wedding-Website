@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import sunrise from '../assets/sunrise.jpg'
+import gifts from '../assets/registry/gift-table.webp'
 import engagement from '../assets/engagement.jpg'
 import { RegistryCard } from '../components/RegistryCard'
 import { registryCopy, registryLink, retailers } from '../content/registry'
@@ -12,9 +12,9 @@ const photoFiles = import.meta.glob<string>(
   { eager: true, import: 'default', query: '?url' },
 )
 
-// Existing wedding photos serve as stand-ins until registry photos are added.
+// Registry-specific uploads override the default hero and engagement portrait.
 const photos = Object.entries(photoFiles)
-const heroPhoto = photos.find(([path]) => path.includes('/registry-hero.'))?.[1] ?? sunrise
+const heroPhoto = photos.find(([path]) => path.includes('/registry-hero.'))?.[1] ?? gifts
 const closingPhoto = photos.find(([path]) => path.includes('/registry-closing.'))?.[1] ?? engagement
 const hideUnfinished = import.meta.env.VITE_HIDE_UNCONFIGURED_REGISTRIES === 'true'
 const registryCards = retailers
