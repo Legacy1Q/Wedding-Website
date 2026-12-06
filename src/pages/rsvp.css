@@ -45,41 +45,6 @@
   border-radius: .875rem;
 }
 
-.rsvp-progress {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .875rem 1.25rem;
-  margin: 0;
-  padding: 1.125rem .75rem;
-  list-style: none;
-  background: #e7f3ef;
-}
-
-.rsvp-progress li {
-  display: grid;
-  justify-items: center;
-  gap: .3rem;
-  font-size: .875rem;
-}
-
-.rsvp-progress li span {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 1px solid var(--teal);
-  border-radius: 50%;
-  font-weight: 600;
-}
-
-.rsvp-progress [aria-current='step'] { font-weight: 700; }
-
-.rsvp-progress [aria-current='step'] span {
-  background: var(--navy);
-  color: var(--white);
-}
-
 .rsvp-invitation {
   padding: clamp(1.25rem, 5vw, 2.5rem) 1rem;
 }
@@ -185,3 +150,328 @@
 .rsvp-summary li + li { margin-top: .5rem; }
 .rsvp-summary p { margin: 0; }
 .rsvp-error { color: #8e2424; }
+
+/* RSVP stationery palette and motion shared by the hero and form. */
+.rsvp-page {
+  --rsvp-paper: #fafaf7;
+  --rsvp-mist: #e5f2ed;
+  --rsvp-ink: #0b1c2f;
+  --rsvp-outline: #c7dcd3;
+  --rsvp-ease: cubic-bezier(.2, .7, .25, 1);
+  background: radial-gradient(ellipse at 50% 12rem, var(--rsvp-mist), var(--rsvp-paper) 52rem);
+}
+
+.rsvp-hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(2.75rem, 7vw, 5.25rem) 1rem;
+  background: var(--rsvp-ink);
+}
+
+.rsvp-hero-photo,
+.rsvp-hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rsvp-hero-photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 56%;
+}
+
+.rsvp-hero::before {
+  z-index: -1;
+  background: linear-gradient(155deg, rgb(11 28 47 / 79%), rgb(16 38 63 / 89%));
+  content: '';
+}
+
+.rsvp-flourish {
+  display: flex;
+  justify-content: center;
+  gap: .12rem;
+  margin-bottom: .7rem;
+  color: var(--seafoam);
+}
+
+.rsvp-flourish i {
+  width: .65rem;
+  height: .95rem;
+  border: 1px solid currentColor;
+  border-radius: 85% 0;
+  transform: rotate(-28deg);
+}
+
+.rsvp-flourish i:first-child { transform: scaleX(-1) rotate(-28deg); }
+
+.rsvp-hero .rsvp-deadline {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .4rem .8rem;
+  border: 1px solid rgb(182 222 210 / 58%);
+  border-radius: 2rem;
+  background: rgb(11 28 47 / 35%);
+  color: var(--seafoam);
+  font-size: .9rem;
+}
+
+.rsvp-panel {
+  width: min(calc(100% - 1.5rem), 47rem);
+  border-color: var(--rsvp-outline);
+  border-radius: 1.15rem;
+  background: var(--white);
+  box-shadow: 0 1.2rem 3rem rgb(16 38 63 / 11%);
+}
+
+.rsvp-progress {
+  --marker-size: 1.8rem;
+  --progress-padding: .55rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 1.125rem var(--progress-padding);
+  list-style: none;
+  background: var(--rsvp-mist);
+}
+
+.rsvp-progress li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .4rem;
+  grid-template-rows: var(--marker-size) auto;
+  align-items: start;
+  overflow-wrap: anywhere;
+  padding-inline: .2rem;
+  font-size: clamp(.75rem, 1.8vw, .9rem);
+}
+
+.rsvp-progress li:not(:last-child)::before {
+  position: absolute;
+  top: calc(var(--marker-size) / 2);
+  left: 50%;
+  width: 100%;
+  border-top: 1px solid #9eaeaa;
+  content: '';
+}
+
+.rsvp-progress li[data-complete]::before { border-color: #397e7c; }
+
+.rsvp-progress li .rsvp-progress-marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--teal);
+  border-radius: 50%;
+  font-weight: 600;
+  width: var(--marker-size);
+  height: var(--marker-size);
+  background: var(--rsvp-mist);
+}
+
+.rsvp-progress li[data-complete] .rsvp-progress-marker {
+  background: #285354;
+  color: var(--white);
+}
+
+.rsvp-progress li[aria-current='step'] { font-weight: 700; }
+
+.rsvp-progress li[aria-current='step'] .rsvp-progress-marker {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 0 0 3px var(--seafoam);
+}
+
+.rsvp-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rsvp-invitation { padding-inline: clamp(.9rem, 5vw, 3rem); }
+
+.rsvp-counter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .7rem .85rem;
+  border: 1px solid var(--rsvp-outline);
+  border-radius: .75rem;
+  background: var(--rsvp-paper);
+  font-weight: 600;
+}
+
+.rsvp-counter small {
+  display: block;
+  margin-top: .2rem;
+  font-size: .875rem;
+  font-weight: 400;
+}
+
+.rsvp-counter-controls {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.rsvp-counter-controls output {
+  min-width: 1.6rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.rsvp-counter button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--rsvp-outline);
+  border-radius: .55rem;
+  background: var(--white);
+  color: var(--navy);
+  font: 600 1.3rem var(--font-body);
+  cursor: pointer;
+}
+
+.rsvp-counter button:disabled { opacity: .5; cursor: default; }
+.rsvp-counter button:not(:disabled):hover { background: var(--rsvp-mist); }
+
+.rsvp-form .rsvp-adult {
+  padding: clamp(.75rem, 3vw, 1.25rem);
+  border-color: var(--rsvp-outline);
+  border-radius: .8rem;
+  background: #f5faf7;
+}
+
+.rsvp-adult legend { font-weight: 600; }
+
+.rsvp-person-icon {
+  position: relative;
+  display: inline-block;
+  width: .95rem;
+  height: 1rem;
+  margin-right: .4rem;
+  color: #285354;
+  vertical-align: -.13em;
+}
+
+.rsvp-person-icon::before,
+.rsvp-person-icon::after {
+  position: absolute;
+  border: 1px solid currentColor;
+  content: '';
+}
+
+.rsvp-person-icon::before {
+  top: 0;
+  left: .29rem;
+  width: .38rem;
+  height: .38rem;
+  border-radius: 50%;
+}
+
+.rsvp-person-icon::after {
+  inset: .53rem .04rem 0;
+  border-radius: .5rem .5rem .15rem .15rem;
+}
+
+.rsvp-attendance { display: grid; gap: .45rem; }
+
+.rsvp-form .rsvp-choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.rsvp-form .rsvp-choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rsvp-choice > span {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 3rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--rsvp-outline);
+  border-radius: .55rem;
+  background: var(--white);
+}
+
+.rsvp-choice > span > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--rsvp-mist);
+  color: #285354;
+}
+
+.rsvp-choice:hover > span,
+.rsvp-choice input:checked + span {
+  border-color: #285354;
+  background: var(--rsvp-mist);
+}
+
+.rsvp-choice input:checked + span { box-shadow: inset 0 0 0 1px #285354; }
+.rsvp-choice input:checked + span > span { background: #285354; color: var(--white); }
+.rsvp-choice input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+.rsvp-form input:not([type='radio']),
+.rsvp-form select,
+.rsvp-form textarea { border-color: #87aba1; }
+
+.rsvp-confirmation-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 1px solid var(--rsvp-outline);
+  border-radius: 50%;
+  color: #285354;
+  font-size: 1.3rem;
+}
+
+.rsvp-confirmation-mark--attending { background: var(--rsvp-mist); }
+
+@keyframes rsvp-enter {
+  from { opacity: 0; transform: translateY(.45rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rsvp-wedding-date,
+  .rsvp-hero h1,
+  .rsvp-deadline,
+  .rsvp-panel,
+  .rsvp-step,
+  .rsvp-adult,
+  .rsvp-confirmation-mark {
+    animation: rsvp-enter 240ms var(--rsvp-ease) both;
+  }
+
+  .rsvp-wedding-date { display: inline-block; animation-duration: 450ms; }
+  .rsvp-hero h1 { animation-duration: 550ms; animation-delay: 100ms; }
+  .rsvp-deadline { animation-duration: 400ms; animation-delay: 220ms; }
+  .rsvp-panel { animation-duration: 440ms; }
+
+  .rsvp-progress-marker,
+  .rsvp-progress li::before,
+  .rsvp-choice > span,
+  .rsvp-actions button,
+  .rsvp-actions a {
+    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  }
+}

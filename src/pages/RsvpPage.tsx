@@ -1,3 +1,4 @@
+import sunrise from '../assets/sunrise.jpg'
 import { rsvp } from '../content/rsvp'
 import { wedding } from '../content/wedding'
 import { RsvpForm } from '../rsvp/RsvpForm'
@@ -7,12 +8,16 @@ export function RsvpPage() {
   return (
     <div className="rsvp-page">
       <section className="rsvp-hero" aria-labelledby="rsvp-title">
-        <time className="rsvp-wedding-date" dateTime={wedding.date.iso}>
-          {wedding.date.label}
-        </time>
-        <h1 id="rsvp-title">Kindly RSVP</h1>
-        <p>We look forward to celebrating this special day with you.</p>
-        <p>Please respond by <time dateTime={rsvp.deadline.iso}>{rsvp.deadline.label}</time>.</p>
+        <img className="rsvp-hero-photo" src={sunrise} alt="" fetchPriority="high" />
+        <div className="rsvp-hero-copy">
+          <span className="rsvp-flourish" aria-hidden="true"><i /><i /></span>
+          <time className="rsvp-wedding-date" dateTime={wedding.date.iso}>
+            {wedding.date.label}
+          </time>
+          <h1 id="rsvp-title">Kindly RSVP</h1>
+          <p>We look forward to celebrating this special day with you.</p>
+          <p className="rsvp-deadline">Please respond by <time dateTime={rsvp.deadline.iso}>{rsvp.deadline.label}</time>.</p>
+        </div>
       </section>
 
       <RsvpForm />
