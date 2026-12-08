@@ -1,5 +1,7 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Npgsql;
+using Wedding.Api.Data;
 using Wedding.Api.Health;
 
 const string developmentCors = "DevelopmentFrontend";
@@ -15,6 +17,15 @@ builder.Services.AddHealthChecks().AddCheck<PostgresHealthCheck>(
 var connectionString = builder.Configuration.GetConnectionString("Wedding");
 if (!string.IsNullOrWhiteSpace(connectionString))
     builder.Services.AddSingleton(_ => NpgsqlDataSource.Create(connectionString));
+
+builder.Services.AddDbContext<WeddingDbContext>((services, options) =>
+{
+    var dataSource = services.GetService<NpgsqlDataSource>();
+    if (dataSource is null)
+        options.UseNpgsql(); // Allows design-time model inspection without credentials.
+    else
+        options.UseNpgsql(dataSource);
+});
 
 if (builder.Environment.IsDevelopment())
 {
