@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Wedding.Api/Wedding.Api.csproj" />
+  <Project Path="Wedding.Api.Tests/Wedding.Api.Tests.csproj" />
+</Solution>

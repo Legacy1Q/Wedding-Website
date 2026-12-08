@@ -1,2 +1,9 @@
 node_modules/
 dist/
+
+# .NET backend build outputs and local settings
+backend/**/bin/
+backend/**/obj/
+backend/**/TestResults/
+backend/**/appsettings.Local.json
+backend/**/.env*
