@@ -14,3 +14,7 @@ backend/**/.env*
 !/.env.example
 /supabase/.temp/
 /supabase/.branches/
+
+# Local Excel preview tooling
+/.venv/
+/tools/guest_import/__pycache__/

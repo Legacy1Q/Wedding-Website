@@ -72,3 +72,21 @@ In **Table Editor**, select the `wedding_private` schema. The `categories` table
 The migration adds seven private tables, enables RLS on each table, revokes visitor and service-role grants, and seeds only the three categories. Adult and child invitation limits can remain unknown when the original workbook only gives a total. The schema separates reported attendance from approved counts and reserves a unique request key for safe retries. The RSVP form still uses its in-memory simulation.
 
 To verify permissions and data constraints locally, run `supabase/verification/private_schema.sql` with `psql -v ON_ERROR_STOP=1 -f supabase/verification/private_schema.sql` as the owner of a disposable migrated database that has the Supabase roles. The script rolls back its fictional data. Guest import, server-side matching, and real RSVP submission come in later phases.
+
+## Preview the Excel guest list
+
+The local preview reads the `WeddingGuests` table on the `Guest List` sheet of an `.xlsx` or `.xlsm` workbook. It groups named households, preserves per-row invitation counts and statuses, and flags repeated names, mixed categories, questionable statuses, and ambiguous household totals. The workbook has no adult/child split, so the preview leaves both limits unknown. The tool ignores macros and does not execute spreadsheet formulas.
+
+From the repository root in PowerShell, with Python 3.10 or newer installed:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r tools/guest_import/requirements.txt
+.\.venv\Scripts\python.exe tools/guest_import/preview.py "C:\Path\To\Wedding_Guest_List_Tracker_Test.xlsm"
+```
+
+Replace the example path with your workbook's path. The report stays in your terminal and may contain names. Keep the source workbook and any saved preview private and outside the public repository. The preview creates no database records and changes no workbook cells. Tests use fictional in-memory workbooks:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tools/guest_import -v
+```
