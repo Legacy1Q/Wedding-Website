@@ -32,7 +32,7 @@ supabase link --project-ref YOUR_PROJECT_REF
 
 Linking associates the checkout with the project. Applying migrations and deploying functions are separate operations.
 
-## Proposed database and access model
+## Database and access model
 
 | Data | Purpose |
 | --- | --- |
@@ -42,7 +42,7 @@ Linking associates the checkout with the project. Applying migrations and deploy
 | Administrator memberships | Link Supabase Auth users to server-managed permissions. |
 | Delivery and sync jobs | Track future Resend delivery and approved Excel updates independently of RSVP storage. |
 
-Place private tables in a schema such as `wedding_private`, outside the Data API’s exposed schemas. In the migrations that create those tables, enable row-level security and grant no access to `anon` or ordinary `authenticated` users. Verify those access rules before loading any real data.
+The private tables live in `wedding_private`, outside the Data API’s exposed schemas. The migration enables row-level security with no visitor policies or grants. Verify those access rules in your project before loading any real data.
 
 For RSVP intake, an Edge Function will validate the payload, enforce the wedding deadline, rate-limit requests, and reconcile guest names server-side. A server-only database operation should persist the submission and responses atomically. An idempotency key with a unique constraint should protect retries. Matching a name should never authorize an overwrite. Editing will require a verified ownership flow with expiring, single-use tokens or an equivalent verified mechanism.
 
@@ -54,4 +54,21 @@ Admin functions should verify Supabase Auth identity and administrative membersh
 - `supabase/functions/` holds server-only TypeScript Edge Functions when endpoints are added.
 - `supabase/config.toml` gives the CLI a project layout and lists only the public schema for the local Data API.
 
-Next, add and test the private schema, constraints, and access rules against a disposable local or development Supabase project using fictional data.
+## Apply the private schema to your development project
+
+Use the project where you verified HTTP 200. These commands can run on Windows with Node.js and npm. The hosted project already runs PostgreSQL, so local Docker and PostgreSQL are unnecessary for this step.
+
+```powershell
+npx.cmd --yes supabase login
+npx.cmd --yes supabase link --project-ref YOUR_PROJECT_REF
+npx.cmd --yes supabase db push --dry-run
+npx.cmd --yes supabase db push
+```
+
+Run these from the repository root. Replace `YOUR_PROJECT_REF` with the project reference shown in the dashboard, such as the part before `.supabase.co` in your standard project URL. Confirm the dry run lists `20261211000000_private_guest_and_rsvp_schema.sql` and that the linked project is your intended development project before pushing.
+
+In **Table Editor**, select the `wedding_private` schema. The `categories` table should contain Church, Friends, and Family. Keep `wedding_private` out of the project's Data API exposed schemas.
+
+The migration adds seven private tables, enables RLS on each table, revokes visitor and service-role grants, and seeds only the three categories. Adult and child invitation limits can remain unknown when the original workbook only gives a total. The schema separates reported attendance from approved counts and reserves a unique request key for safe retries. The RSVP form still uses its in-memory simulation.
+
+To verify permissions and data constraints locally, run `supabase/verification/private_schema.sql` with `psql -v ON_ERROR_STOP=1 -f supabase/verification/private_schema.sql` as the owner of a disposable migrated database that has the Supabase roles. The script rolls back its fictional data. Guest import, server-side matching, and real RSVP submission come in later phases.
