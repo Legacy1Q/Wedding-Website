@@ -11,6 +11,7 @@
     "@fontsource-variable/montserrat": "^5.2.0",
     "@fontsource-variable/playfair-display": "^5.2.0",
     "@fontsource/great-vibes": "^5.2.0",
+    "@supabase/supabase-js": "^2.120.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.0.0"
