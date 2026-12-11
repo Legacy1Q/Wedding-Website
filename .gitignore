@@ -7,3 +7,10 @@ backend/**/obj/
 backend/**/TestResults/
 backend/**/appsettings.Local.json
 backend/**/.env*
+
+# Vite environment files and local Supabase CLI state
+.env
+.env.*
+!/.env.example
+/supabase/.temp/
+/supabase/.branches/
