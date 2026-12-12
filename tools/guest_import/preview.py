@@ -80,8 +80,10 @@ def parse_guest(number, cells):
     if invitation.casefold() not in ("", "pending", "not sent", "sent", "cancelled", "canceled"):
         issues.append("Invitation Status needs review; it is distinct from RSVP Status.")
     plus_one = clean(values.get("Plus One?"))
-    if plus_one and plus_one.casefold() != "no":
-        issues.append("Verify the plus-one flag against the existing invitation count.")
+    if plus_one.casefold() not in ("", "yes", "no"):
+        issues.append("Plus One? must be Yes or No when provided.")
+    elif plus_one.casefold() == "yes" and count == 1:
+        issues.append("Plus One? is Yes, but Invited Count is 1. Review the row count.")
 
     return GuestRow(number, first, last, category or category_input,
                     clean(values.get("Subcategory")), clean(values.get("Household / Group")),
@@ -132,7 +134,7 @@ class HouseholdPreview:
     issues: list[str] = field(default_factory=list)
 
     @property
-    def candidate_total(self):
+    def invited_total(self):
         counts = [row.invited_count for row in self.rows]
         return sum(counts) if all(count is not None for count in counts) else None
 
@@ -148,17 +150,18 @@ def group_guests(guests):
         household.rows.append(row)
 
     for household in households.values():
-        if len(household.rows) > 1:
-            household.issues.append(
-                "Confirm whether invitation counts should be summed or represent a shared household total."
-            )
         categories = {(row.category.casefold(), row.subcategory.casefold()) for row in household.rows}
         if len(categories) > 1:
             household.issues.append("Grouped rows disagree on category or subcategory.")
-        total = household.candidate_total
+        total = household.invited_total
         if total is not None and total > 2_147_483_647:
-            household.issues.append("Candidate household total exceeds the database integer range.")
+            household.issues.append("Household invited total exceeds the database integer range.")
     return list(households.values())
+
+
+def total_invited(households):
+    counts = [household.invited_total for household in households]
+    return sum(counts) if all(count is not None for count in counts) else None
 
 
 def print_preview(households, outside_rows):
@@ -166,13 +169,18 @@ def print_preview(households, outside_rows):
     flagged = sum(bool(household.issues or any(row.issues for row in household.rows)) for household in households)
     print("Guest import preview — Guest List / WeddingGuests")
     print(f"{rows} populated rows · {len(households)} household candidates · {flagged} candidates flagged")
+    total = total_invited(households)
+    if total is None:
+        print("Total Invited: unknown until invalid or missing row counts are resolved.")
+    else:
+        print(f"Total Invited: {total}")
     print("Adult and child invitation limits: unknown (no separate counts in the workbook).")
     if outside_rows:
         print("Ignored possible guest data outside WeddingGuests at rows:",
               ", ".join(str(row) for row in outside_rows))
     for household in households:
-        total = household.candidate_total
-        print(f"\n{household.name} — candidate invited total: {total if total is not None else 'unknown'}")
+        total = household.invited_total
+        print(f"\n{household.name} — invited total: {total if total is not None else 'unknown'}")
         for issue in household.issues:
             print(f"  Review: {issue}")
         for row in household.rows:

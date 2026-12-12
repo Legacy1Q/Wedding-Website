@@ -75,7 +75,7 @@ To verify permissions and data constraints locally, run `supabase/verification/p
 
 ## Preview the Excel guest list
 
-The local preview reads the `WeddingGuests` table on the `Guest List` sheet of an `.xlsx` or `.xlsm` workbook. It groups named households, preserves per-row invitation counts and statuses, and flags repeated names, mixed categories, questionable statuses, and ambiguous household totals. The workbook has no adult/child split, so the preview leaves both limits unknown. The tool ignores macros and does not execute spreadsheet formulas.
+The local preview reads the `WeddingGuests` table on the `Guest List` sheet of an `.xlsx` or `.xlsm` workbook. It sums the Invited Count column for Total Invited and sums the same row counts within each named household. Household / Group only groups records. Plus One? describes a person already included in the row count and never adds to the total. A row marked Yes with a count of one is flagged for review with its source count preserved. The preview also flags repeated names, mixed categories, and questionable statuses. The workbook has no adult/child split, so the preview leaves both limits unknown. The tool ignores macros and does not execute spreadsheet formulas.
 
 From the repository root in PowerShell, with Python 3.10 or newer installed:
 
