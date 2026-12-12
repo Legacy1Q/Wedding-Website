@@ -194,21 +194,29 @@ def print_preview(households, outside_rows):
     print("\nPreview only. No records were saved.")
 
 
+def load_guest_workbook(path):
+    if path.suffix.lower() not in (".xlsx", ".xlsm"):
+        raise ValueError("Use an .xlsx or .xlsm workbook.")
+    workbook = load_workbook(path, data_only=False, keep_vba=False, keep_links=False)
+    try:
+        guests, outside_rows = read_guest_table(workbook)
+        return group_guests(guests), outside_rows
+    finally:
+        workbook.close()
+
+
+WORKBOOK_ERRORS = (OSError, ValueError, KeyError, BadZipFile, InvalidFileException)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workbook", type=Path)
     args = parser.parse_args()
-    if args.workbook.suffix.lower() not in (".xlsx", ".xlsm"):
-        parser.error("Use an .xlsx or .xlsm workbook.")
     try:
-        workbook = load_workbook(args.workbook, data_only=False, keep_vba=False, keep_links=False)
-        try:
-            guests, outside_rows = read_guest_table(workbook)
-        finally:
-            workbook.close()
-    except (OSError, ValueError, KeyError, BadZipFile, InvalidFileException) as error:
+        households, outside_rows = load_guest_workbook(args.workbook)
+    except WORKBOOK_ERRORS as error:
         parser.error(str(error))
-    print_preview(group_guests(guests), outside_rows)
+    print_preview(households, outside_rows)
 
 
 if __name__ == "__main__":

@@ -90,3 +90,21 @@ Replace the example path with your workbook's path. The report stays in your ter
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tools/guest_import -v
 ```
+
+## Apply a reviewed guest list
+
+Use a development project where the private schema migration is already applied. Run the import tool from the repository root. The first command shows the Apply plan and the second writes its eligible households:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r tools/guest_import/requirements.txt
+.\.venv\Scripts\python.exe tools/guest_import/apply.py "C:\Path\To\Wedding_Guest_List_Tracker_Test.xlsm"
+.\.venv\Scripts\python.exe tools/guest_import/apply.py "C:\Path\To\Wedding_Guest_List_Tracker_Test.xlsm" --apply --named-rows-are-adults
+```
+
+Use `--named-rows-are-adults` after verifying that the named rows represent adults. The workbook does not contain ages. The importer keeps adult and child invitation limits unknown, preserves the original combined total, and never infers RSVP submissions from the workbook's legacy statuses. Rows flagged for review hold the entire household. Correct them in a private copy and preview again before rerunning Apply.
+
+When prompted, paste the PostgreSQL connection URI for your **development** project from **Supabase → Connect → Session pooler**, with the database password filled in and URL-encoded if needed. The prompt hides the URI. You can also supply it privately as `WEDDING_IMPORT_DATABASE_URL`. This is a database connection URI for the owner, separate from the Vite URL and publishable key. Keep the workbook, connection URI, and preview out of Git.
+
+This first-load tool uses stable IDs for an unchanged master workbook. It applies eligible households in one transaction and reports already-matching households on retries. A later run can add households that were previously held for review. Conflicting existing records and renamed or removed imported households stop the transaction for manual review. Use the same master workbook throughout this process.
+
+In **Table Editor → wedding_private**, check `households` and `invited_adults`. Sum `original_invited_count` for the invited total. Rerun the same Apply command and verify that it reports zero new records.
