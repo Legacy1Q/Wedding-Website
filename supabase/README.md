@@ -129,3 +129,21 @@ Add `VITE_ENABLE_LIVE_RSVP=true` to `.env.local`, then restart Vite with `npm.cm
 This deployment is for development testing. The origin list is a browser CORS setting and does not authenticate callers. Before production, add abuse controls and review the public endpoint. Secure RSVP edits, guest matching, email, and Excel sync are later phases. Leave `VITE_ENABLE_LIVE_RSVP` unset or false to use the existing simulation.
 
 Run local Edge handler tests with `node --test supabase/verification/submit-rsvp.test.mjs`.
+
+## Test household matching and private review
+
+Apply `20261213010000_match_rsvps_to_households.sql` to the linked development project with `npx.cmd --yes supabase db push --remote` after checking the dry run. This is a database-only change and uses the existing deployed `submit-rsvp` Edge Function.
+
+Submit a new fictional RSVP using the exact adult names from one of the imported test households. Submit another with a misspelled or extra name. Open Supabase SQL Editor and run this read-only query as a project administrator:
+
+```sql
+select submission_id, household_name, matching_status, review_status, reasons
+from wedding_private.rsvp_review_queue
+order by submitted_at desc;
+```
+
+A complete exact-name match within the invitation remains `matched` and `pending`. A missing named guest, cancellation, excess count, or repeat submission is flagged for review. A set of names with no common household remains `unmatched`, and a set that can identify more than one household remains `ambiguous`. Both enter review without a household link. The form returns the same receipt-only confirmation for these outcomes.
+
+Matching never approves a response or changes household limits. A new response cannot overwrite an approval. A retry with the original request ID returns the existing receipt. Previously saved RSVPs remain as they were unless the original request is retried. For this phase, review is through the private Supabase dashboard.
+
+The rollback-only fixture test is in `supabase/verification/rsvp_matching.sql`. Run it as the database owner on a disposable migrated database before the RSVP deadline. It covers exact and ambiguous names, over-limit responses, missing household members, repeat submissions, and public-access restrictions.
