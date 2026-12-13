@@ -569,3 +569,10 @@
 }
 
 .rsvp-confirmation-note p { margin: 0 auto; }
+
+.rsvp-actions button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.rsvp-confirmation-note strong { overflow-wrap: anywhere; }

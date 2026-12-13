@@ -24,7 +24,7 @@ export function rsvpIsClosed(now = Date.now()) {
   return now >= Date.parse(rsvp.deadline.cutoff)
 }
 
-export function simulateRsvpSubmission(draft: RsvpDraft) {
+export function prepareRsvpSubmission(draft: RsvpDraft) {
   return {
     ...draft,
     adults: draft.adults.map((adult) => ({

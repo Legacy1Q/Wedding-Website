@@ -2,3 +2,7 @@ project_id = "wedding-website"
 
 [api]
 schemas = ["public"]
+
+# RSVP intake accepts unauthenticated wedding guests. The underlying RPC is server-only.
+[functions.submit-rsvp]
+verify_jwt = false

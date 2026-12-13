@@ -108,3 +108,24 @@ When prompted, paste the PostgreSQL connection URI for your **development** proj
 This first-load tool uses stable IDs for an unchanged master workbook. It applies eligible households in one transaction and reports already-matching households on retries. A later run can add households that were previously held for review. Conflicting existing records and renamed or removed imported households stop the transaction for manual review. Use the same master workbook throughout this process.
 
 In **Table Editor → wedding_private**, check `households` and `invited_adults`. Sum `original_invited_count` for the invited total. Rerun the same Apply command and verify that it reports zero new records.
+
+## Test real RSVP intake in the development project
+
+The next migration adds a server-only database function that stores the submission and its adult responses in one transaction. Retries with the same request ID and payload return the same receipt. A retry with changed details is rejected. New responses stay pending for review and guest matching. The API returns only a receipt, and the database enforces the wedding RSVP deadline in Eastern time.
+
+From the repository root, with your **development** project already linked, review and apply the migration, then deploy the function:
+
+```powershell
+npx.cmd --yes supabase db push --remote --dry-run
+npx.cmd --yes supabase db push --remote
+npx.cmd --yes supabase secrets set "RSVP_ALLOWED_ORIGINS=http://localhost:5173"
+npx.cmd --yes supabase functions deploy submit-rsvp
+```
+
+Confirm that the terminal targets your development project and lists `20261213000000_rsvp_submission_intake.sql`. Set `RSVP_ALLOWED_ORIGINS` to the exact URL the browser uses. For more than one origin, use a comma-separated list. The Edge Function reads Supabase's server-provided service-role key. The website continues using the publishable key.
+
+Add `VITE_ENABLE_LIVE_RSVP=true` to `.env.local`, then restart Vite with `npm.cmd run dev`. Open `/rsvp`, use a fictional name and an address such as `guest@example.test`, and submit. The page should show a receipt. In **Table Editor → wedding_private**, find that receipt in `rsvp_submissions.id` and check the linked `rsvp_adult_responses` rows. For a new response, both matching and review status should be `pending`.
+
+This deployment is for development testing. The origin list is a browser CORS setting and does not authenticate callers. Before production, add abuse controls and review the public endpoint. Secure RSVP edits, guest matching, email, and Excel sync are later phases. Leave `VITE_ENABLE_LIVE_RSVP` unset or false to use the existing simulation.
+
+Run local Edge handler tests with `node --test supabase/verification/submit-rsvp.test.mjs`.

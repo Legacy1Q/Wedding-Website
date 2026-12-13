@@ -2,9 +2,10 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { RsvpProgress } from '../components/RsvpProgress'
-import { rsvpIsClosed, simulateRsvpSubmission } from './submission'
+import { rsvpIsClosed, prepareRsvpSubmission } from './submission'
 import type { Adult, RsvpDraft } from './submission'
 import { RsvpSummary } from './RsvpSummary'
+import { liveRsvpEnabled, submitLiveRsvp } from './liveSubmission'
 
 const emptyAdult: Adult = { firstName: '', lastName: '', attendance: '', dietary: '' }
 const headings = ['Guest Information', 'Children', 'Contact Information', 'Review RSVP', 'Thank you for responding'] as const
@@ -20,6 +21,10 @@ export function RsvpForm() {
     message: '',
   })
   const [response, setResponse] = useState<RsvpDraft>()
+  const [receipt, setReceipt] = useState<string>()
+  const [submitting, setSubmitting] = useState(false)
+  const submissionInFlight = useRef(false)
+  const requestId = useRef<string | null>(null)
   const [closed, setClosed] = useState(rsvpIsClosed)
   const [error, setError] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
@@ -113,12 +118,28 @@ export function RsvpForm() {
     return false
   }
 
-  function advance(event: FormEvent<HTMLFormElement>) {
+  async function advance(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (stepAnimation.current || removingAdult.current || !checkOpen()) return
+    if (submissionInFlight.current || stepAnimation.current || removingAdult.current || !checkOpen()) return
 
     if (step === 3) {
-      setResponse(simulateRsvpSubmission(draft))
+      const reviewed = prepareRsvpSubmission(draft)
+      if (liveRsvpEnabled) {
+        submissionInFlight.current = true
+        setSubmitting(true)
+        setError('')
+        try {
+          requestId.current ??= crypto.randomUUID()
+          setReceipt(await submitLiveRsvp(reviewed, requestId.current))
+        } catch (failure) {
+          setError(failure instanceof Error ? failure.message : 'We couldn’t confirm receipt.')
+          return
+        } finally {
+          submissionInFlight.current = false
+          setSubmitting(false)
+        }
+      }
+      setResponse(reviewed)
       goTo(4)
       return
     }
@@ -159,22 +180,35 @@ export function RsvpForm() {
             <span className={`rsvp-confirmation-mark${response.adults.some((adult) => adult.attendance === 'accepted') || response.attendingChildren > 0 ? ' rsvp-confirmation-mark--attending' : ''}`} aria-hidden="true">✓</span>
           )}
           <h2 id="rsvp-step-title" ref={heading} tabIndex={-1}>{headings[step]}</h2>
-          <p className="rsvp-demo">Preview only. Use sample information. Responses and emails are simulated.</p>
+          <p className="rsvp-demo">
+            {liveRsvpEnabled
+              ? 'Development test. Use fictional guest information.'
+              : 'Preview only. Use sample information. Responses and emails are simulated.'}
+          </p>
 
           {step === 4 && response ? (
             <>
               <RsvpSummary response={response} />
               <div className="rsvp-detail-card rsvp-confirmation-note">
-                {response.contact.method === 'email' && <p>No confirmation email was sent.</p>}
-                <p>You can edit this mock response here before the deadline while this page remains open.</p>
+                {receipt ? (
+                  <>
+                    <p>Your response was received and is pending review. Receipt: <strong>{receipt}</strong></p>
+                    <p>Please contact Michael or Larissa if you need to make a change.</p>
+                  </>
+                ) : (
+                  <>
+                    {response.contact.method === 'email' && <p>No confirmation email was sent.</p>}
+                    <p>You can edit this mock response here before the deadline while this page remains open.</p>
+                  </>
+                )}
               </div>
               <div className="rsvp-actions">
-                <button type="button" onClick={() => { if (checkOpen()) goTo(0) }}>Modify RSVP</button>
+                {!receipt && <button type="button" onClick={() => { if (checkOpen()) goTo(0) }}>Modify RSVP</button>}
                 <Link to="/">Return to Homepage</Link>
               </div>
             </>
           ) : (
-            <form className="rsvp-form" onSubmit={advance}>
+            <form className="rsvp-form" onSubmit={advance} aria-busy={submitting}>
               {step === 0 && (
                 <>
                   <div className="rsvp-counter" role="group" aria-labelledby="rsvp-adult-count">
@@ -303,10 +337,13 @@ export function RsvpForm() {
               )}
 
               {step === 3 && <RsvpSummary response={draft} />}
+              {submitting && <p role="status">Saving your RSVP…</p>}
               {error && <p className="rsvp-error" role="alert">{error}</p>}
               <div className="rsvp-actions">
-                {step > 0 && <button type="button" onClick={() => goTo(step - 1)}>Back</button>}
-                <button type="submit">{step === 3 ? 'Submit mock RSVP' : 'Continue'}</button>
+                {step > 0 && <button type="button" disabled={submitting} onClick={() => goTo(step - 1)}>Back</button>}
+                <button type="submit" disabled={submitting}>
+                  {step !== 3 ? 'Continue' : submitting ? 'Submitting…' : liveRsvpEnabled ? 'Submit RSVP' : 'Submit mock RSVP'}
+                </button>
               </div>
             </form>
           )}
