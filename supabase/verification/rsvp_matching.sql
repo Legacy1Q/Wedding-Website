@@ -1,12 +1,12 @@
 -- Run after the migrations in a disposable development database. Rolls back all fixtures.
 begin;
 
-create function pg_temp.send_rsvp(request_id uuid, adults jsonb, children integer default 0)
+create function pg_temp.send_rsvp(request_id uuid, adults jsonb, children integer default 0, bucket text default null)
 returns uuid language sql as $$
   select public.submit_wedding_rsvp(request_id, jsonb_build_object(
     'adults', adults, 'contact', jsonb_build_object('method', 'email', 'value', 'guest@example.test'),
     'invitedChildren', children, 'attendingChildren', children, 'childrenDietary', '', 'message', ''
-  ));
+  ), coalesce(bucket, encode(sha256(request_id::text::bytea), 'hex')));
 $$;
 
 do $$
@@ -108,9 +108,9 @@ begin
 
   if has_table_privilege('anon', 'wedding_private.rsvp_review_queue', 'select')
     or has_table_privilege('authenticated', 'wedding_private.rsvp_review_queue', 'select')
-    or has_function_privilege('anon', 'public.submit_wedding_rsvp(uuid,jsonb)', 'execute')
-    or has_function_privilege('authenticated', 'public.submit_wedding_rsvp(uuid,jsonb)', 'execute')
-    or not has_function_privilege('service_role', 'public.submit_wedding_rsvp(uuid,jsonb)', 'execute') then
+    or has_function_privilege('anon', 'public.submit_wedding_rsvp(uuid,jsonb,text)', 'execute')
+    or has_function_privilege('authenticated', 'public.submit_wedding_rsvp(uuid,jsonb,text)', 'execute')
+    or not has_function_privilege('service_role', 'public.submit_wedding_rsvp(uuid,jsonb,text)', 'execute') then
     raise exception 'The review queue or intake function has unexpected grants.';
   end if;
 end
@@ -125,5 +125,32 @@ begin
 end
 $$;
 reset role;
+
+
+do $$
+declare
+  bucket text := repeat('b', 64);
+  test_adults jsonb := '[{"firstName":"Rate","lastName":"Fixture","attendance":"declined"}]';
+  original_id uuid := gen_random_uuid();
+  receipt uuid;
+begin
+  receipt := pg_temp.send_rsvp(original_id, test_adults, 0, bucket);
+  for attempt in 2..4 loop
+    perform pg_temp.send_rsvp(gen_random_uuid(), test_adults, 0, bucket);
+  end loop;
+  begin
+    perform pg_temp.send_rsvp(gen_random_uuid(), test_adults, 0, bucket);
+    raise exception 'Fifth submission exceeded the contact quota and should have been rejected';
+  exception when sqlstate 'PT429' then
+    null;
+  end;
+  if pg_temp.send_rsvp(original_id, test_adults, 0, bucket) is distinct from receipt then
+    raise exception 'Retry should return the original receipt after the quota is reached';
+  end if;
+  if has_function_privilege('service_role', 'wedding_private.submit_wedding_rsvp_unthrottled(uuid,jsonb)', 'execute') then
+    raise exception 'The service role must use the protected RPC';
+  end if;
+end;
+$$;
 
 rollback;

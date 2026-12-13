@@ -6,6 +6,7 @@ import { rsvpIsClosed, prepareRsvpSubmission } from './submission'
 import type { Adult, RsvpDraft } from './submission'
 import { RsvpSummary } from './RsvpSummary'
 import { liveRsvpEnabled, submitLiveRsvp } from './liveSubmission'
+import { TurnstileChallenge } from './TurnstileChallenge'
 
 const emptyAdult: Adult = { firstName: '', lastName: '', attendance: '', dietary: '' }
 const headings = ['Guest Information', 'Children', 'Contact Information', 'Review RSVP', 'Thank you for responding'] as const
@@ -23,6 +24,8 @@ export function RsvpForm() {
   const [response, setResponse] = useState<RsvpDraft>()
   const [receipt, setReceipt] = useState<string>()
   const [submitting, setSubmitting] = useState(false)
+  const [challengeToken, setChallengeToken] = useState<string | null>(null)
+  const [challengeAttempt, setChallengeAttempt] = useState(0)
   const submissionInFlight = useRef(false)
   const requestId = useRef<string | null>(null)
   const [closed, setClosed] = useState(rsvpIsClosed)
@@ -48,6 +51,7 @@ export function RsvpForm() {
     function showStep() {
       changedStep.current = true
       setError('')
+      setChallengeToken(null)
       setStep(nextStep)
     }
 
@@ -125,14 +129,17 @@ export function RsvpForm() {
     if (step === 3) {
       const reviewed = prepareRsvpSubmission(draft)
       if (liveRsvpEnabled) {
+        if (!challengeToken) return
         submissionInFlight.current = true
         setSubmitting(true)
         setError('')
         try {
           requestId.current ??= crypto.randomUUID()
-          setReceipt(await submitLiveRsvp(reviewed, requestId.current))
+          setReceipt(await submitLiveRsvp(reviewed, requestId.current, challengeToken))
         } catch (failure) {
           setError(failure instanceof Error ? failure.message : 'We couldn’t confirm receipt.')
+          setChallengeToken(null)
+          setChallengeAttempt((previous) => previous + 1)
           return
         } finally {
           submissionInFlight.current = false
@@ -337,11 +344,14 @@ export function RsvpForm() {
               )}
 
               {step === 3 && <RsvpSummary response={draft} />}
+              {step === 3 && liveRsvpEnabled && (
+                <TurnstileChallenge key={challengeAttempt} onToken={setChallengeToken} />
+              )}
               {submitting && <p role="status">Saving your RSVP…</p>}
               {error && <p className="rsvp-error" role="alert">{error}</p>}
               <div className="rsvp-actions">
                 {step > 0 && <button type="button" disabled={submitting} onClick={() => goTo(step - 1)}>Back</button>}
-                <button type="submit" disabled={submitting}>
+                <button type="submit" disabled={submitting || (step === 3 && liveRsvpEnabled && !challengeToken)}>
                   {step !== 3 ? 'Continue' : submitting ? 'Submitting…' : liveRsvpEnabled ? 'Submit RSVP' : 'Submit mock RSVP'}
                 </button>
               </div>
