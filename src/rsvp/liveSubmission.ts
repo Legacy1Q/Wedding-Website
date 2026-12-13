@@ -4,14 +4,14 @@ import type { RsvpDraft } from './submission'
 
 export const liveRsvpEnabled = import.meta.env.VITE_ENABLE_LIVE_RSVP === 'true'
 
-export async function submitLiveRsvp(response: RsvpDraft, requestId: string): Promise<string> {
+export async function submitLiveRsvp(response: RsvpDraft, requestId: string, challengeToken: string): Promise<string> {
   const client = getSupabaseClient()
   if (!client) throw new Error('RSVP submission is not configured.')
 
   const { data, error } = await client.functions.invoke<{ receipt?: unknown }>('submit-rsvp', {
-    body: { ...response, requestId },
+    body: { ...response, requestId, challengeToken },
   })
-  if (error instanceof FunctionsHttpError && [400, 409, 410, 413].includes(error.context.status)) {
+  if (error instanceof FunctionsHttpError && [400, 409, 410, 413, 429].includes(error.context.status)) {
     const details = await error.context.json().catch(() => null)
     if (typeof details?.error === 'string') throw new Error(details.error)
   }

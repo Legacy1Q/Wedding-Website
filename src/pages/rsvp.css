@@ -576,3 +576,20 @@
 }
 
 .rsvp-confirmation-note strong { overflow-wrap: anywhere; }
+
+.rsvp-bot-check {
+  min-width: 0;
+  text-align: center;
+}
+
+.rsvp-bot-check button {
+  min-height: 2.75rem;
+  margin-top: .5rem;
+  padding: .45rem .75rem;
+  border: 1px solid var(--teal);
+  border-radius: .45rem;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
+}

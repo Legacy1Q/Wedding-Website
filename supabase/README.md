@@ -147,3 +147,20 @@ A complete exact-name match within the invitation remains `matched` and `pending
 Matching never approves a response or changes household limits. A new response cannot overwrite an approval. A retry with the original request ID returns the existing receipt. Previously saved RSVPs remain as they were unless the original request is retried. For this phase, review is through the private Supabase dashboard.
 
 The rollback-only fixture test is in `supabase/verification/rsvp_matching.sql`. Run it as the database owner on a disposable migrated database before the RSVP deadline. It covers exact and ambiguous names, over-limit responses, missing household members, repeat submissions, and public-access restrictions.
+
+## Enable RSVP spam protection in development
+
+1. Create a Cloudflare Turnstile widget in **Managed** mode. Allow `localhost` for development and use a separate widget for your published site.
+2. Put the widget's public site key in `.env.local` as `VITE_TURNSTILE_SITE_KEY`. Keep `VITE_ENABLE_LIVE_RSVP=true` and restart Vite.
+3. In the linked development project's **Edge Functions → Secrets**, add `TURNSTILE_SECRET_KEY` (the widget secret) and `RSVP_RATE_LIMIT_SECRET` (a unique random secret of at least 32 characters). Check that `RSVP_ALLOWED_ORIGINS` contains the exact Vite origin. Keep the two secrets out of Vite and Git.
+4. From the repository root, apply the migration and immediately redeploy the function. The existing live form cannot save during the interval between these two steps.
+
+   ```powershell
+   npx.cmd --yes supabase db push --remote --dry-run
+   npx.cmd --yes supabase db push --remote
+   npx.cmd --yes supabase functions deploy submit-rsvp
+   ```
+
+5. Open `/rsvp`, use a fictional household, and complete the bot check at Review. Verify that the receipt appears in `wedding_private.rsvp_submissions`. Each attempt uses a fresh challenge. Retrying an unchanged request after a lost response keeps its original receipt and does not use another quota slot.
+
+The database allows four new submissions per normalized contact per UTC hour and 120 new submissions sitewide per UTC minute. Quota rows contain keyed contact hashes and counts. A database administrator can periodically purge expired rows with `delete from wedding_private.rsvp_rate_windows where expires_at <= now();`.

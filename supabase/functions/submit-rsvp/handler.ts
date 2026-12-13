@@ -77,7 +77,7 @@ function validate(input: unknown) {
     }
   }
 
-  return { requestId: data.requestId, payload: {
+  return { requestId: data.requestId, challengeToken: text(data.challengeToken, 2048, true), payload: {
     adults, invitedChildren, attendingChildren,
     childrenDietary: attendingChildren ? text(data.childrenDietary, 1000) : '',
     contact: { method, value },
@@ -115,7 +115,26 @@ async function readJson(request: Request): Promise<unknown> {
   }
 }
 
-type Config = { url: string; serviceKey: string; origins: readonly string[] }
+type Config = {
+  url: string
+  serviceKey: string
+  origins: readonly string[]
+  turnstileSecret: string
+  rateLimitSecret: string
+}
+
+async function contactBucket(secret: string, method: string, value: string) {
+  const encoder = new TextEncoder()
+  const key = await crypto.subtle.importKey(
+    'raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
+  )
+  const canonical = method === 'phone'
+    ? value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '')
+    : value.toLowerCase()
+  const encoded = encoder.encode(`wedding-rsvp-v1:${method}:${canonical}`)
+  const digest = await crypto.subtle.sign('HMAC', key, encoded)
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')
+}
 
 export function createRsvpHandler(config: Config, call: typeof fetch = fetch) {
   return async (request: Request) => {
@@ -131,10 +150,26 @@ export function createRsvpHandler(config: Config, call: typeof fetch = fetch) {
       return new Response(null, { status: 204, headers })
     }
     if (request.method !== 'POST') return json(405, { error: 'Use POST to submit an RSVP.' })
-    if (!config.url || !config.serviceKey) return json(503, { error: 'RSVP submission is temporarily unavailable.' })
+    if (!config.url || !config.serviceKey || !config.turnstileSecret || config.rateLimitSecret.length < 32) {
+      return json(503, { error: 'RSVP submission is temporarily unavailable.' })
+    }
 
     try {
-      const { requestId, payload } = validate(await readJson(request))
+      const { requestId, challengeToken, payload } = validate(await readJson(request))
+      const verification = await call(new URL('https://challenges.cloudflare.com/turnstile/v0/siteverify'), {
+        method: 'POST',
+        body: new URLSearchParams({ secret: config.turnstileSecret, response: challengeToken }),
+        signal: AbortSignal.timeout(8000),
+      })
+      if (!verification.ok) return json(503, { error: 'The bot check is temporarily unavailable. Please try again.' })
+      const challenge = object(await verification.json())
+      if (challenge.success !== true || challenge.action !== 'wedding_rsvp'
+        || challenge.hostname !== new URL(origin).hostname) {
+        return json(400, { error: 'Please complete a new bot check and try again.' })
+      }
+
+      const { method, value } = payload.contact
+      const contact_bucket = await contactBucket(config.rateLimitSecret, method, value)
       const rpc = await call(new URL('/rest/v1/rpc/submit_wedding_rsvp', config.url), {
         method: 'POST',
         headers: {
@@ -142,9 +177,10 @@ export function createRsvpHandler(config: Config, call: typeof fetch = fetch) {
           Authorization: `Bearer ${config.serviceKey}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ request_key: requestId, payload }),
+        body: JSON.stringify({ request_key: requestId, payload, contact_bucket }),
         signal: AbortSignal.timeout(12000),
       })
+      if (rpc.status === 429) return json(429, { error: 'Too many RSVP submissions. Please try again later or contact the couple.' })
       if (rpc.status === 410) return json(410, { error: 'RSVPs are closed. Please contact the couple.' })
       if (rpc.status === 409) return json(409, { error: 'This RSVP may already have been received. Please contact the couple before submitting again.' })
       if (!rpc.ok) return json(503, { error: 'We couldn’t confirm receipt. Please retry with the same details.' })
