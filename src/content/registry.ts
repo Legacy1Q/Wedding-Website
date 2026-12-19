@@ -20,8 +20,8 @@ export type RegistryRetailer = {
 }
 
 export const retailers: readonly RegistryRetailer[] = [
-  { id: 'amazon', name: 'Amazon', logo: amazon, logoAlt: '', photo: amazonPhoto, description: 'Kitchen and household essentials.', isActive: true, displayOrder: 1 },
-  { id: 'target', name: 'Target', logo: target, logoAlt: '', photo: targetPhoto, description: 'Home décor, bedding, and everyday living.', isActive: true, displayOrder: 2 },
+  { id: 'amazon', name: 'Amazon', logo: amazon, logoAlt: '', photo: amazonPhoto, description: 'Kitchen and household essentials.', registryUrl: 'https://www.amazon.com/wedding/guest-view/1MNYTJAXW2I6M', isActive: true, displayOrder: 1 },
+  { id: 'target', name: 'Target', logo: target, logoAlt: '', photo: targetPhoto, description: 'Home décor, bedding, and everyday living.', registryUrl: 'https://www.target.com/gift-registry/gift/mike-and-larissa-registry', isActive: true, displayOrder: 2 },
   { id: 'walmart', name: 'Walmart', logo: walmart, logoAlt: '', photo: walmartPhoto, description: 'Practical essentials for the home.', isActive: true, displayOrder: 3 },
   { id: 'ikea', name: 'IKEA', logo: ikea, logoAlt: '', photo: ikeaPhoto, description: 'Furniture and home furnishings.', isActive: true, displayOrder: 4 },
 ]
