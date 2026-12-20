@@ -1,23 +1,23 @@
-import type { RegistryRetailer } from '../content/registry'
+import { giftLink, type FeaturedGift } from '../content/registry'
 
-export function RegistryCard({ retailer, link }: { retailer: RegistryRetailer; link?: string }) {
+export function RegistryCard({ gift, registryUrl }: { gift: FeaturedGift; registryUrl: string }) {
   return (
     <li className="registry-card" data-registry-reveal>
-      <div className="registry-card-photo" aria-hidden="true">
-        {retailer.photo && <img src={retailer.photo} alt="" width="640" height="400" loading="lazy" decoding="async" />}
+      <div className="registry-card-photo">
+        <img src={gift.image} alt={gift.imageAlt} loading="lazy" decoding="async" />
       </div>
       <div className="registry-card-body">
-        <img className="registry-logo" src={retailer.logo} alt={retailer.logoAlt} width="64" height="48" loading="lazy" />
-        <h3>{retailer.name}</h3>
-        {retailer.description && <p>{retailer.description}</p>}
-        {link ? (
-          <a className="registry-button" href={link} target="_blank" rel="noopener noreferrer"
-            aria-label={`View ${retailer.name} registry (opens in a new tab)`}>
-            View Registry <span className="registry-link-arrow" aria-hidden="true">↗</span>
-          </a>
-        ) : (
-          <button className="registry-button" type="button" disabled>Coming Soon</button>
-        )}
+        {gift.isMostWanted && <span className="registry-gift-label">Most Wanted</span>}
+        <h4>{gift.name}</h4>
+        {gift.category && <p className="registry-gift-detail">{gift.category}</p>}
+        {gift.description && <p>{gift.description}</p>}
+        {gift.personalNote && <p className="registry-gift-note">“{gift.personalNote}”</p>}
+        {gift.price && <p className="registry-gift-detail">Reference price {gift.price}</p>}
+        {gift.purchaseStatus === 'purchased' && <p className="registry-gift-detail">Marked purchased</p>}
+        <a className="registry-button" href={giftLink(gift, registryUrl)} target="_blank"
+          rel="noopener noreferrer" aria-label={`View Gift: ${gift.name} (opens in a new tab)`}>
+          View Gift <span className="registry-link-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </li>
   )

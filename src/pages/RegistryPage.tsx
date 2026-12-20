@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gifts from '../assets/registry/gift-table.webp'
 import engagement from '../assets/engagement.jpg'
-import { RegistryCard } from '../components/RegistryCard'
+import { RegistrySection, retailerAnchor } from '../components/RegistrySection'
 import { registryCopy, registryLink, retailers } from '../content/registry'
 import { wedding } from '../content/wedding'
 import './registry.css'
@@ -16,11 +16,12 @@ const photoFiles = import.meta.glob<string>(
 const photos = Object.entries(photoFiles)
 const heroPhoto = photos.find(([path]) => path.includes('/registry-hero.'))?.[1] ?? gifts
 const closingPhoto = photos.find(([path]) => path.includes('/registry-closing.'))?.[1] ?? engagement
-const hideUnfinished = import.meta.env.VITE_HIDE_UNCONFIGURED_REGISTRIES === 'true'
-const registryCards = retailers
+const activeRetailers = retailers
   .filter(({ isActive }) => isActive)
-  .map((retailer) => ({ retailer, link: registryLink(retailer.registryUrl) }))
-  .filter(({ link }) => link || !hideUnfinished)
+  .flatMap((retailer) => {
+    const link = registryLink(retailer.registryUrl)
+    return link ? [{ retailer, link }] : []
+  })
   .sort((left, right) => left.retailer.displayOrder - right.retailer.displayOrder)
 
 export function RegistryPage() {
@@ -63,20 +64,23 @@ export function RegistryPage() {
         </div>
       </section>
 
-      <section className="registry-retailers" aria-labelledby="registry-retailers-title">
-        <div className="registry-section-heading" data-registry-reveal>
-          <p className="registry-eyebrow">Our Wish Lists</p>
-          <h2 id="registry-retailers-title">Blessings for Our New Beginning</h2>
-          <span className="registry-divider" aria-hidden="true">◇</span>
-        </div>
-        {registryCards.length > 0 ? (
-          <ul className="registry-grid">
-            {registryCards.map(({ retailer, link }) => (
-              <RegistryCard key={retailer.id} retailer={retailer} link={link} />
+      {activeRetailers.length > 0 && (
+        <nav className="registry-quick-nav" aria-label="Jump to a retailer">
+          <ul>
+            {activeRetailers.map(({ retailer }) => (
+              <li key={retailer.id}>
+                <a href={`#${retailerAnchor(retailer.id)}`}>{retailer.name}</a>
+              </li>
             ))}
           </ul>
-        ) : <p>Registry links are coming soon.</p>}
-      </section>
+        </nav>
+      )}
+
+      <div className="registry-retailer-list">
+        {activeRetailers.map(({ retailer, link }) => (
+          <RegistrySection key={retailer.id} retailer={retailer} link={link} />
+        ))}
+      </div>
 
       <section className="registry-closing" aria-labelledby="registry-closing-title">
         <div className="registry-closing-inner">
