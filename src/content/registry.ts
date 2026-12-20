@@ -1,5 +1,3 @@
-import ikeaPhoto from '../assets/registry/ikea-lifestyle.webp'
-import walmartPhoto from '../assets/registry/walmart-lifestyle.webp'
 import targetPhoto from '../assets/registry/target-lifestyle.webp'
 import amazonPhoto from '../assets/registry/amazon-lifestyle.webp'
 import amazon from '../assets/registry/amazon.svg'
@@ -7,23 +5,40 @@ import ikea from '../assets/registry/ikea.svg'
 import target from '../assets/registry/target.svg'
 import walmart from '../assets/registry/walmart.svg'
 
+export type FeaturedGift = {
+  id: string
+  name: string
+  image: string
+  imageAlt: string
+  description?: string
+  category?: string
+  price?: string
+  personalNote?: string
+  isMostWanted: boolean
+  purchaseStatus?: 'purchased'
+  registryItemUrl?: string
+  productUrl?: string
+  displayOrder: number
+  isActive: boolean
+}
+
 export type RegistryRetailer = {
   id: string
   name: string
   logo: string
   logoAlt: string
-  photo?: string
   description?: string
   registryUrl?: string
+  featuredItems: readonly FeaturedGift[]
   isActive: boolean
   displayOrder: number
 }
 
 export const retailers: readonly RegistryRetailer[] = [
-  { id: 'amazon', name: 'Amazon', logo: amazon, logoAlt: '', photo: amazonPhoto, description: 'Kitchen and household essentials.', registryUrl: 'https://www.amazon.com/wedding/guest-view/1MNYTJAXW2I6M', isActive: true, displayOrder: 1 },
-  { id: 'target', name: 'Target', logo: target, logoAlt: '', photo: targetPhoto, description: 'Home décor, bedding, and everyday living.', registryUrl: 'https://www.target.com/gift-registry/gift/mike-and-larissa-registry', isActive: true, displayOrder: 2 },
-  { id: 'walmart', name: 'Walmart', logo: walmart, logoAlt: '', photo: walmartPhoto, description: 'Practical essentials for the home.', isActive: true, displayOrder: 3 },
-  { id: 'ikea', name: 'IKEA', logo: ikea, logoAlt: '', photo: ikeaPhoto, description: 'Furniture and home furnishings.', isActive: true, displayOrder: 4 },
+  { id: 'amazon', name: 'Amazon', logo: amazon, logoAlt: '', description: 'Kitchen and household essentials.', registryUrl: 'https://www.amazon.com/wedding/guest-view/1MNYTJAXW2I6M', featuredItems: [], isActive: true, displayOrder: 1 },
+  { id: 'target', name: 'Target', logo: target, logoAlt: '', description: 'Home décor, bedding, and everyday living.', registryUrl: 'https://www.target.com/gift-registry/gift/mike-and-larissa-registry', featuredItems: [], isActive: true, displayOrder: 2 },
+  { id: 'walmart', name: 'Walmart', logo: walmart, logoAlt: '', description: 'Practical essentials for the home.', featuredItems: [], isActive: false, displayOrder: 3 },
+  { id: 'ikea', name: 'IKEA', logo: ikea, logoAlt: '', description: 'Furniture and home furnishings.', featuredItems: [], isActive: false, displayOrder: 4 },
 ]
 
 // Draft copy and scripture until the couple provides final wording.
@@ -44,5 +59,33 @@ export function registryLink(url?: string) {
     if (parsed.protocol === 'https:' && !parsed.username && !parsed.password) return parsed.href
   } catch {
     return undefined
+  }
+}
+
+export function giftLink(gift: FeaturedGift, fullRegistry: string) {
+  return registryLink(gift.registryItemUrl) ?? registryLink(gift.productUrl) ?? fullRegistry
+}
+
+export function featuredGifts(retailer: RegistryRetailer) {
+  const items = retailer.featuredItems
+    .filter(({ isActive }) => isActive)
+    .sort((left, right) => left.displayOrder - right.displayOrder)
+    .slice(0, 4)
+
+  const sampleImage = retailer.id === 'amazon' ? amazonPhoto
+    : retailer.id === 'target' ? targetPhoto : undefined
+  if (!import.meta.env.DEV || items.length || !sampleImage) return { items, isPreview: false }
+
+  return {
+    isPreview: true,
+    items: Array.from({ length: 4 }, (_, index): FeaturedGift => ({
+      id: `sample-${index + 1}`,
+      name: `Sample gift ${index + 1}`,
+      image: sampleImage,
+      imageAlt: '',
+      isMostWanted: index === 0,
+      isActive: true,
+      displayOrder: index,
+    })),
   }
 }
