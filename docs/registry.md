@@ -27,3 +27,7 @@ Set `registryItemUrl` to a verified HTTPS guest link for this item within your w
 ## Enable a retailer
 
 Set `isActive: true` and add the store's full HTTPS wedding registry URL as `registryUrl`. The section and its quick-navigation link appear together, in `displayOrder`. A retailer can appear before its featured gifts are ready.
+
+## Add the four Amazon photos
+
+Save the four photos in `src/assets/registry` as `amazon-gift-1.jpg` through `amazon-gift-4.jpg`, in the same order as the Amazon gifts. The Registry page loads each photo above its View Gift button. Use JPEG files with those names.

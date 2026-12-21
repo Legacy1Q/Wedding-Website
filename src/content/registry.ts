@@ -34,10 +34,18 @@ export type RegistryRetailer = {
   displayOrder: number
 }
 
+const amazonGiftPhotos = import.meta.glob<string>('../assets/registry/amazon-gift-*.jpg', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
+
 const amazonFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'amazon-b0b6gzgj2j',
     name: 'Exclusivo Mezcla 3-Piece Soft Quilts Queen Size Bedding Set, White',
+    image: amazonGiftPhotos['../assets/registry/amazon-gift-1.jpg'],
+    imageAlt: 'White quilt and matching pillow shams on a bed',
     productUrl: 'https://www.amazon.com/dp/B0B6GZGJ2J?lv=shuf&social_share=cm_sw_r_cp_ud_dp_ACCZKBHQ7D075XNFK6QP&channelId=751&ref_=cm_sw_r_cp_ud_dp_ACCZKBHQ7D075XNFK6QP&plpRedirect=mhFallback&th=1',
     isMostWanted: true,
     displayOrder: 1,
@@ -46,6 +54,8 @@ const amazonFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'amazon-b0cztvwghy',
     name: '4 Tier Floor Standing Corner Shower Caddy Organizer Shelf with Hooks, Bathroom Shelves Stand Rack, Black',
+    image: amazonGiftPhotos['../assets/registry/amazon-gift-2.jpg'],
+    imageAlt: 'Black four-tier corner shower shelf with hooks',
     productUrl: 'https://www.amazon.com/dp/B0CZTVWGHY?lv=shuf&social_share=cm_sw_r_cp_ud_dp_A6EMAVN5XYV69SA617WG&channelId=751&ref_=cm_sw_r_cp_ud_dp_A6EMAVN5XYV69SA617WG&plpRedirect=mhFallback&th=1',
     isMostWanted: true,
     displayOrder: 2,
@@ -54,6 +64,8 @@ const amazonFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'amazon-b08x6p2fyn',
     name: 'M MCIRCO 10 Pack, 22 oz Glass Food Storage Containers with Lids, White',
+    image: amazonGiftPhotos['../assets/registry/amazon-gift-3.jpg'],
+    imageAlt: 'Stacked glass food storage containers with white lids',
     productUrl: 'https://www.amazon.com/dp/B08X6P2FYN?lv=shuf&social_share=cm_sw_r_cp_ud_dp_JGZEB2JY20JEWDECG76T&channelId=751&ref_=cm_sw_r_cp_ud_dp_JGZEB2JY20JEWDECG76T&plpRedirect=mhFallback&th=1',
     isMostWanted: true,
     displayOrder: 3,
@@ -62,6 +74,8 @@ const amazonFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'amazon-b0hgb76kjv',
     name: 'Vintage Cow Farmhouse Heat Resistant Pot Holder',
+    image: amazonGiftPhotos['../assets/registry/amazon-gift-4.jpg'],
+    imageAlt: 'Farmhouse pot holders with a vintage cow print',
     productUrl: 'https://www.amazon.com/dp/B0HGB76KJV?lv=shuf&social_share=cm_sw_r_cp_ud_dp_786W5KW9971S9RV5Y89Z&channelId=751&ref_=cm_sw_r_cp_ud_dp_786W5KW9971S9RV5Y89Z&plpRedirect=mhFallback&th=1',
     isMostWanted: true,
     displayOrder: 4,
