@@ -3,9 +3,11 @@ import { giftLink, type FeaturedGift } from '../content/registry'
 export function RegistryCard({ gift, registryUrl }: { gift: FeaturedGift; registryUrl: string }) {
   return (
     <li className="registry-card" data-registry-reveal>
-      <div className="registry-card-photo">
-        <img src={gift.image} alt={gift.imageAlt} loading="lazy" decoding="async" />
-      </div>
+      {gift.image && (
+        <div className="registry-card-photo">
+          <img src={gift.image} alt={gift.imageAlt ?? ''} loading="lazy" decoding="async" />
+        </div>
+      )}
       <div className="registry-card-body">
         {gift.isMostWanted && <span className="registry-gift-label">Most Wanted</span>}
         <h4>{gift.name}</h4>

@@ -8,8 +8,8 @@ import walmart from '../assets/registry/walmart.svg'
 export type FeaturedGift = {
   id: string
   name: string
-  image: string
-  imageAlt: string
+  image?: string
+  imageAlt?: string
   description?: string
   category?: string
   price?: string
@@ -34,9 +34,48 @@ export type RegistryRetailer = {
   displayOrder: number
 }
 
+const targetFeaturedItems: readonly FeaturedGift[] = [
+  {
+    id: 'target-95045321',
+    name: 'Figmint Glass Mixing Bowls with Lids',
+    description: '8-piece set with four bowls and four lids.',
+    registryItemUrl: 'https://www.target.com/p/8pc-set-of-4-glass-mixing-bowls-with-lids-figmint-8482/-/A-95045321?regMode=REGST&registryId=98f53fa0-f116-11f1-a328-41e5a8cf2f4b&lnk=reg_items_view&pageFrom=myitems&backLinkUrl=%2Fgift-registry%2Fmy-registry%3FregistryType%3DWEDDING%26type%3DWEDDING%26registryId%3D98f53fa0-f116-11f1-a328-41e5a8cf2f4b%26lnk%3Dreg_mode_plp&backLinkName=my+registry&registryTitle=Mike+%26+Larissa%27s+Wedding+Registry&reg_type=wedding&registryType=wedding&itemLineNum=e0284180-fd58-11f1-8b03-4f87799027ed',
+    isMostWanted: true,
+    displayOrder: 1,
+    isActive: true,
+  },
+  {
+    id: 'target-79991380',
+    name: 'Ninja Foodi DualZone Air Fryer',
+    description: '8-quart model with two baskets.',
+    registryItemUrl: 'https://www.target.com/p/ninja-foodi-8qt-original-dualzone-2-basket-air-fryer-with-6-functions-dz201/-/A-79991380?regMode=REGST&registryId=98f53fa0-f116-11f1-a328-41e5a8cf2f4b&lnk=reg_items_view&pageFrom=myitems&backLinkUrl=%2Fgift-registry%2Fmy-registry%3FregistryType%3DWEDDING%26type%3DWEDDING%26registryId%3D98f53fa0-f116-11f1-a328-41e5a8cf2f4b%26lnk%3Dreg_mode_plp&backLinkName=my+registry&registryTitle=Mike+%26+Larissa%27s+Wedding+Registry&reg_type=wedding&registryType=wedding&itemLineNum=e4d8aa30-fd58-11f1-a726-8f85d83ee8ad',
+    isMostWanted: true,
+    displayOrder: 2,
+    isActive: true,
+  },
+  {
+    id: 'target-82174242',
+    name: 'Levoit Core 200S Smart Air Purifier',
+    description: 'Gray finish.',
+    registryItemUrl: 'https://www.target.com/p/levoit-core-200s-smart-air-purifier-gray-1-year-warranty-4-settings-etl-38-carb-certified-energy-star-100-300-sq-ft/-/A-82174242?regMode=REGST&registryId=98f53fa0-f116-11f1-a328-41e5a8cf2f4b&lnk=reg_items_view&pageFrom=myitems&backLinkUrl=%2Fgift-registry%2Fmy-registry%3FregistryType%3DWEDDING%26type%3DWEDDING%26registryId%3D98f53fa0-f116-11f1-a328-41e5a8cf2f4b%26lnk%3Dreg_mode_plp&backLinkName=my+registry&registryTitle=Mike+%26+Larissa%27s+Wedding+Registry&reg_type=wedding&registryType=wedding&itemLineNum=ca815920-fd58-11f1-a726-8f85d83ee8ad',
+    isMostWanted: true,
+    displayOrder: 3,
+    isActive: true,
+  },
+  {
+    id: 'target-82362980',
+    name: 'Cuisinart Classic Knife Block Set',
+    description: '15-piece set with white triple-rivet handles.',
+    registryItemUrl: 'https://www.target.com/p/cuisinart-classic-15pc-white-triple-rivet-knife-block-set-c77wtr-15p2/-/A-82362980?regMode=REGST&registryId=98f53fa0-f116-11f1-a328-41e5a8cf2f4b&lnk=reg_items_view&pageFrom=myitems&backLinkUrl=%2Fgift-registry%2Fmy-registry%3FregistryType%3DWEDDING%26type%3DWEDDING%26registryId%3D98f53fa0-f116-11f1-a328-41e5a8cf2f4b%26lnk%3Dreg_mode_plp&backLinkName=my+registry&registryTitle=Mike+%26+Larissa%27s+Wedding+Registry&reg_type=wedding&registryType=wedding&itemLineNum=fb622a60-fd58-11f1-8b03-4f87799027ed',
+    isMostWanted: true,
+    displayOrder: 4,
+    isActive: true,
+  },
+]
+
 export const retailers: readonly RegistryRetailer[] = [
   { id: 'amazon', name: 'Amazon', logo: amazon, logoAlt: '', description: 'Kitchen and household essentials.', registryUrl: 'https://www.amazon.com/wedding/guest-view/1MNYTJAXW2I6M', featuredItems: [], isActive: true, displayOrder: 1 },
-  { id: 'target', name: 'Target', logo: target, logoAlt: '', description: 'Home décor, bedding, and everyday living.', registryUrl: 'https://www.target.com/gift-registry/gift/mike-and-larissa-registry', featuredItems: [], isActive: true, displayOrder: 2 },
+  { id: 'target', name: 'Target', logo: target, logoAlt: '', description: 'Home décor, bedding, and everyday living.', registryUrl: 'https://www.target.com/gift-registry/gift/mike-and-larissa-registry', featuredItems: targetFeaturedItems, isActive: true, displayOrder: 2 },
   { id: 'walmart', name: 'Walmart', logo: walmart, logoAlt: '', description: 'Practical essentials for the home.', featuredItems: [], isActive: false, displayOrder: 3 },
   { id: 'ikea', name: 'IKEA', logo: ikea, logoAlt: '', description: 'Furniture and home furnishings.', featuredItems: [], isActive: false, displayOrder: 4 },
 ]
