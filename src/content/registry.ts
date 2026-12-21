@@ -34,6 +34,42 @@ export type RegistryRetailer = {
   displayOrder: number
 }
 
+// Replace the numbered labels once the product names are confirmed.
+const amazonFeaturedItems: readonly FeaturedGift[] = [
+  {
+    id: 'amazon-b0b6gzgj2j',
+    name: 'Amazon Gift 1',
+    productUrl: 'https://www.amazon.com/dp/B0B6GZGJ2J?lv=shuf&social_share=cm_sw_r_cp_ud_dp_ACCZKBHQ7D075XNFK6QP&channelId=751&ref_=cm_sw_r_cp_ud_dp_ACCZKBHQ7D075XNFK6QP&plpRedirect=mhFallback&th=1',
+    isMostWanted: true,
+    displayOrder: 1,
+    isActive: true,
+  },
+  {
+    id: 'amazon-b0cztvwghy',
+    name: 'Amazon Gift 2',
+    productUrl: 'https://www.amazon.com/dp/B0CZTVWGHY?lv=shuf&social_share=cm_sw_r_cp_ud_dp_A6EMAVN5XYV69SA617WG&channelId=751&ref_=cm_sw_r_cp_ud_dp_A6EMAVN5XYV69SA617WG&plpRedirect=mhFallback&th=1',
+    isMostWanted: true,
+    displayOrder: 2,
+    isActive: true,
+  },
+  {
+    id: 'amazon-b08x6p2fyn',
+    name: 'Amazon Gift 3',
+    productUrl: 'https://www.amazon.com/dp/B08X6P2FYN?lv=shuf&social_share=cm_sw_r_cp_ud_dp_JGZEB2JY20JEWDECG76T&channelId=751&ref_=cm_sw_r_cp_ud_dp_JGZEB2JY20JEWDECG76T&plpRedirect=mhFallback&th=1',
+    isMostWanted: true,
+    displayOrder: 3,
+    isActive: true,
+  },
+  {
+    id: 'amazon-b0hgb76kjv',
+    name: 'Amazon Gift 4',
+    productUrl: 'https://www.amazon.com/dp/B0HGB76KJV?lv=shuf&social_share=cm_sw_r_cp_ud_dp_786W5KW9971S9RV5Y89Z&channelId=751&ref_=cm_sw_r_cp_ud_dp_786W5KW9971S9RV5Y89Z&plpRedirect=mhFallback&th=1',
+    isMostWanted: true,
+    displayOrder: 4,
+    isActive: true,
+  },
+]
+
 const targetFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'target-95045321',
@@ -74,7 +110,7 @@ const targetFeaturedItems: readonly FeaturedGift[] = [
 ]
 
 export const retailers: readonly RegistryRetailer[] = [
-  { id: 'amazon', name: 'Amazon', logo: amazon, logoAlt: '', description: 'Kitchen and household essentials.', registryUrl: 'https://www.amazon.com/wedding/guest-view/1MNYTJAXW2I6M', featuredItems: [], isActive: true, displayOrder: 1 },
+  { id: 'amazon', name: 'Amazon', logo: amazon, logoAlt: '', description: 'Kitchen and household essentials.', registryUrl: 'https://www.amazon.com/wedding/guest-view/1MNYTJAXW2I6M', featuredItems: amazonFeaturedItems, isActive: true, displayOrder: 1 },
   { id: 'target', name: 'Target', logo: target, logoAlt: '', description: 'Home décor, bedding, and everyday living.', registryUrl: 'https://www.target.com/gift-registry/gift/mike-and-larissa-registry', featuredItems: targetFeaturedItems, isActive: true, displayOrder: 2 },
   { id: 'walmart', name: 'Walmart', logo: walmart, logoAlt: '', description: 'Practical essentials for the home.', featuredItems: [], isActive: false, displayOrder: 3 },
   { id: 'ikea', name: 'IKEA', logo: ikea, logoAlt: '', description: 'Furniture and home furnishings.', featuredItems: [], isActive: false, displayOrder: 4 },
