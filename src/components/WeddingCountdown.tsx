@@ -38,7 +38,7 @@ export function WeddingCountdown({ target }: { target: string }) {
         return (
           <div key={label}>
             <dt>{label}</dt>
-            <dd>{String(value).padStart(2, '0')}</dd>
+            <dd><span key={value}>{String(value).padStart(2, '0')}</span></dd>
           </div>
         )
       })}

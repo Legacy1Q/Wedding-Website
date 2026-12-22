@@ -1,0 +1,20 @@
+import storyPhoto from '../assets/engagement.jpg'
+import rsvpPhoto from '../assets/rsvp-stationery.webp'
+import registryPhoto from '../assets/registry/gift-table.webp'
+import waterfront from '../assets/sunrise.jpg'
+
+const photos = import.meta.glob<string>(
+  '../assets/{countdown-photo,journey-story,journey-rsvp,journey-registry}.{jpg,jpeg,png,webp}',
+  { eager: true, import: 'default', query: '?url' },
+)
+
+function photoFor(name: string, fallback: string) {
+  return Object.entries(photos).find(([path]) => path.startsWith(`../assets/${name}.`))?.[1] ?? fallback
+}
+
+export const homePhotos = {
+  countdown: photoFor('countdown-photo', waterfront),
+  '/our-story': photoFor('journey-story', storyPhoto),
+  '/rsvp': photoFor('journey-rsvp', rsvpPhoto),
+  '/registry': photoFor('journey-registry', registryPhoto),
+}

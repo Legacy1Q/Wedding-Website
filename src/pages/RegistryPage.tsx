@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gifts from '../assets/registry/gift-table.webp'
 import engagement from '../assets/engagement.jpg'
 import { RegistrySection, retailerAnchor } from '../components/RegistrySection'
 import { registryCopy, registryLink, retailers } from '../content/registry'
 import { wedding } from '../content/wedding'
+import { useScrollReveal } from '../lib/useScrollReveal'
 import './registry.css'
 
 const photoFiles = import.meta.glob<string>(
@@ -25,23 +25,7 @@ const activeRetailers = retailers
   .sort((left, right) => left.retailer.displayOrder - right.retailer.displayOrder)
 
 export function RegistryPage() {
-  const page = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!('IntersectionObserver' in window)
-      || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue
-        target.classList.add('registry-revealed')
-        observer.unobserve(target)
-      }
-    }, { threshold: 0.12 })
-
-    page.current?.querySelectorAll('[data-registry-reveal]').forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [])
+  const page = useScrollReveal('[data-registry-reveal]', 'registry-revealed')
 
   return (
     <div className="registry-page" ref={page}>

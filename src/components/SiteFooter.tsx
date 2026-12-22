@@ -11,7 +11,10 @@ export function SiteFooter() {
             <h2>Contact the {role}</h2>
             <div className="footer-contact-links">
               <a href={`tel:+1${phone.replaceAll('-', '')}`}>{phone}</a>
-              <a href={`mailto:${email}`}>{email}</a>
+              <span className="footer-email">
+                <span aria-hidden="true">|</span>
+                <a href={`mailto:${email}`}>{email}</a>
+              </span>
             </div>
           </div>
         ))}
