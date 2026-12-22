@@ -1,28 +1,15 @@
+import { homePhotos } from '../content/homePhotos'
 import { wedding } from '../content/wedding'
 import { WeddingCountdown } from './WeddingCountdown'
-
-const photos = import.meta.glob<string>(
-  '../assets/countdown-photo.{jpg,jpeg,png,webp}',
-  { eager: true, import: 'default', query: '?url' },
-)
-const countdownPhoto = Object.values(photos)[0]
 
 export function WeddingWelcome() {
   return (
     <section className="wedding-welcome" aria-labelledby="countdown-heading">
-      <div className="wedding-welcome-inner">
+      <img className="wedding-welcome-background" src={homePhotos.countdown} alt="" loading="lazy" decoding="async" />
+      <div className="wedding-welcome-inner" data-home-reveal>
         <h2 id="countdown-heading">Until we say I do</h2>
         <WeddingCountdown target={wedding.countdownTarget} />
-        <div className="wedding-welcome-photo" aria-hidden={!countdownPhoto}>
-          {countdownPhoto && (
-            <img
-              src={countdownPhoto}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-        </div>
+        <span className="home-divider" aria-hidden="true">◇</span>
         <h3>Welcome to Our Wedding</h3>
         <p>
           With grateful hearts, we invite you to celebrate the beginning of our marriage.

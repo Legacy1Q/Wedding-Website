@@ -70,7 +70,7 @@ main:focus { outline: none; }
   text-decoration: none;
 }
 
-.site-header nav a:hover,
+.site-header nav a:is(:hover, :focus-visible),
 .site-header nav a[aria-current='page'] {
   border-color: var(--gold);
   color: var(--gold);
@@ -219,6 +219,7 @@ main:focus { outline: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .site-header nav a { transition: color 180ms ease, border-color 180ms ease; }
 
   .hero h1,
   .hero .scripture {
@@ -288,172 +289,8 @@ main:focus { outline: none; }
 }
 
 
-.wedding-welcome {
-  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(.75rem, 2vw, 1.5rem);
-  background: var(--navy);
-  color: var(--white);
-  text-align: center;
-}
-
-.wedding-welcome-inner {
-  max-width: 68rem;
-  margin-inline: auto;
-}
-
-.wedding-welcome h2 {
-  margin: 0;
-  color: var(--seafoam);
-  font-size: .875rem;
-  font-weight: 500;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.wedding-welcome-photo {
-  aspect-ratio: 16 / 9;
-  margin-block: 1rem;
-  overflow: hidden;
-  border-radius: 1rem;
-  background: #202020;
-}
-
-.wedding-welcome-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.wedding-welcome h3 {
-  margin: 0;
-  font: italic 400 clamp(1.25rem, 3vw, 1.65rem)/1.2 var(--font-heading);
-}
-
-.wedding-welcome h3 + p {
-  max-width: 48rem;
-  margin: .75rem auto 0;
-  line-height: 1.6;
-}
-
-.wedding-countdown {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(.25rem, 2vw, 1rem);
-  margin: .5rem 0 0;
-}
-
-.wedding-countdown > div {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: .45rem;
-  padding: .75rem .2rem;
-}
-
-.wedding-countdown dt { font-size: .875rem; }
-
-.wedding-countdown dd {
-  margin: 0;
-  font: 400 clamp(1.5rem, 5vw, 2.5rem)/1 var(--font-heading);
-  font-variant-numeric: tabular-nums;
-}
-
-
 @media (max-width: 34rem) {
   .announcement-frame { aspect-ratio: 2 / 3; }
-}
-
-.guest-links,
-.travel {
-  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(.75rem, 2vw, 1.5rem);
-  text-align: center;
-}
-
-.guest-links {
-  background: #e7f3ef;
-}
-
-.guest-links h2,
-.travel h2 {
-  margin: 0 0 1rem;
-  font: italic 500 clamp(1.25rem, 3vw, 1.6rem)/1.25 var(--font-heading);
-}
-
-.guest-links nav,
-.hotel-list,
-.hotel-status {
-  width: min(100%, 68rem);
-  margin-inline: auto;
-}
-
-.guest-links nav {
-  display: grid;
-  gap: .75rem;
-}
-
-.guest-links nav a {
-  display: grid;
-  place-items: center;
-  min-height: 3.125rem;
-  padding: .75rem 1rem;
-  border-radius: .5rem;
-  background: var(--navy);
-  color: var(--white);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.guest-links nav a:hover {
-  background: #1d4259;
-}
-
-.guest-links nav a:focus-visible {
-  outline-color: var(--navy);
-}
-
-.travel {
-  background: var(--white);
-}
-
-.travel > p {
-  margin-block: 0 1rem;
-  line-height: 1.5;
-}
-
-.hotel-status {
-  padding: 1rem;
-  border: 1px solid #d9e6e3;
-  border-radius: .75rem;
-}
-
-.hotel-list {
-  margin-block: 0;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
-
-.hotel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .75rem;
-  padding-block: 1rem;
-  border-bottom: 1px solid #d9e6e3;
-}
-
-.hotel img {
-  border-radius: .75rem;
-  object-fit: cover;
-}
-
-.hotel h3,
-.hotel p {
-  margin: 0 0 .375rem;
-}
-
-.hotel a {
-  color: #316e6c;
-  text-underline-offset: .2em;
 }
 
 .site-footer {
@@ -491,16 +328,19 @@ main:focus { outline: none; }
   font-weight: 600;
 }
 
-.footer-contact-links {
+.footer-contact-links,
+.footer-email {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: .25rem .9rem;
+  gap: .25rem .5rem;
+  font-size: .875rem;
 }
+
+.footer-contact-links { flex-wrap: wrap; }
+.footer-email { min-width: 0; align-items: baseline; color: var(--seafoam); }
 
 .footer-contact-links a {
   color: var(--seafoam);
-  font-size: .875rem;
   overflow-wrap: anywhere;
   text-underline-offset: .2em;
 }
