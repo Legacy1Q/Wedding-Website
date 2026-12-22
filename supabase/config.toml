@@ -6,3 +6,10 @@ schemas = ["public"]
 # RSVP intake accepts unauthenticated wedding guests. The underlying RPC is server-only.
 [functions.submit-rsvp]
 verify_jwt = false
+
+# These routes authenticate the dedicated integration credential inside the handler.
+[functions.sheet-guest-import]
+verify_jwt = false
+
+[functions.sheet-rsvp-export]
+verify_jwt = false
