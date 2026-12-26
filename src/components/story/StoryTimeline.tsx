@@ -1,39 +1,28 @@
 import { useEffect, useRef } from 'react'
-import type { StoryMilestone } from '../../content/ourStory'
-import { StoryPicture, StoryDate } from './StoryPicture'
+import type { TimelineChapter } from '../../content/ourStory'
+import { StoryChapterHeading } from './StoryChapterHeading'
+import { StoryMemoryCard } from './StoryMemoryCard'
 
-function Milestone({ event }: { event: StoryMilestone }) {
-  return (
-    <li className="story-milestone" data-story-reveal>
-      <article className="story-milestone-card">
-        {event.photo && <StoryPicture photo={event.photo} />}
-        {event.date && <p className="story-kicker"><StoryDate date={event.date} /></p>}
-        <h3>{event.title}</h3>
-        {event.location && <p className="story-location">{event.location}</p>}
-        <p>{event.description}</p>
-      </article>
-    </li>
-  )
-}
+export type NumberedTimelineChapter = TimelineChapter & { number: string }
 
-export function StoryTimeline({ milestones }: { milestones: readonly StoryMilestone[] }) {
-  const timeline = useRef<HTMLOListElement>(null)
+export function StoryTimeline({ chapters }: { chapters: readonly NumberedTimelineChapter[] }) {
+  const timeline = useRef<HTMLDivElement>(null)
+  const memoryPositions = new Map(chapters.flatMap(({ id, memories }) =>
+    memories.map((memory) => `${id}:${memory.id}`)).map((key, index) => [key, index]))
 
   useEffect(() => {
-    const list = timeline.current
-    if (!list || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const journey = timeline.current
+    if (!journey || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     let frame = 0
-    function update() {
-      frame = 0
-      if (!list) return
-      const bounds = list.getBoundingClientRect()
-      const progress = Math.min(1, Math.max(0, (window.innerHeight * .72 - bounds.top) / bounds.height))
-      list.style.setProperty('--timeline-progress', String(progress))
-    }
-
-    function schedule() {
-      if (!frame) frame = window.requestAnimationFrame(update)
+    const schedule = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        const bounds = journey.getBoundingClientRect()
+        const progress = Math.min(1, Math.max(0, (window.innerHeight * .72 - bounds.top) / bounds.height))
+        journey.style.setProperty('--timeline-progress', String(progress))
+      })
     }
 
     window.addEventListener('scroll', schedule, { passive: true })
@@ -46,11 +35,22 @@ export function StoryTimeline({ milestones }: { milestones: readonly StoryMilest
     }
   }, [])
 
-  if (!milestones.length) return <p>Relationship milestones are coming soon.</p>
-
   return (
-    <ol className="story-timeline" ref={timeline}>
-      {milestones.map((event) => <Milestone key={event.id} event={event} />)}
-    </ol>
+    <div className="story-timeline" ref={timeline}>
+      {chapters.map(({ id, number, title, background, introduction, memories, status }, index) => (
+        <section key={id} className="story-timeline-chapter story-section"
+          data-surface={background ?? (index % 2 === 0 ? 'ivory' : 'seafoam')} aria-labelledby={id}>
+          <StoryChapterHeading id={id} number={number} title={title} introduction={introduction} draft={status === 'draft'} />
+          <ol className="story-memories" role="list">
+            {memories.map((memory) => (
+              <li className="story-milestone" data-side={(memoryPositions.get(`${id}:${memory.id}`) ?? 0) % 2 ? 'right' : 'left'}
+                key={memory.id} data-story-reveal>
+                <StoryMemoryCard memory={memory} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
   )
 }

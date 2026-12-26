@@ -1,128 +1,136 @@
-import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { StoryChapterHeading } from '../components/story/StoryChapterHeading'
 import { StoryGallery } from '../components/story/StoryGallery'
+import { StoryQuotation } from '../components/story/StoryMemoryCard'
 import { StoryDate, StoryPicture } from '../components/story/StoryPicture'
 import { StoryTimeline } from '../components/story/StoryTimeline'
-import { ourStory } from '../content/ourStory'
+import type { NumberedTimelineChapter } from '../components/story/StoryTimeline'
+import { ourStory, showPerspective, storySections } from '../content/ourStory'
 import { wedding } from '../content/wedding'
+import { useScrollReveal } from '../lib/useScrollReveal'
 import './ourStory.css'
 
-function ChapterHeading({ id, number, title }: { id: string; number?: string; title: string }) {
-  return (
-    <div className="story-heading">
-      {number && <p className="story-kicker">Chapter {number}</p>}
-      <h2 id={id}>{title}</h2>
-      <span className="story-divider" aria-hidden="true">◇</span>
-    </div>
-  )
+type NumberedSection = ReturnType<typeof storySections>[number]
+type FeatureSection = Exclude<NumberedSection, { type: 'timeline' }>
+
+function storyBlocks(sections: readonly NumberedSection[]) {
+  const blocks: (NumberedTimelineChapter[] | FeatureSection)[] = []
+  for (const section of sections) {
+    if (section.type === 'timeline') {
+      const last = blocks.at(-1)
+      if (Array.isArray(last)) last.push(section)
+      else blocks.push([section])
+    } else {
+      blocks.push(section)
+    }
+  }
+  return blocks
 }
 
-function Paragraphs({ paragraphs }: { paragraphs: readonly string[] }) {
-  return <>{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</>
+function StoryFeature({ section, preview }: { section: FeatureSection; preview: boolean }) {
+  const { id, number, title, introduction, status, background } = section
+  const heading = <StoryChapterHeading id={id} number={number || undefined} title={title}
+    introduction={introduction} draft={status === 'draft'} />
+  const surface = background === 'seafoam' ? ' story-seafoam' : ''
+
+  switch (section.type) {
+    case 'faith':
+      return (
+        <section className="story-section story-dark" aria-labelledby={id}>
+          {section.backdrop && <img className="story-background" src={section.backdrop.src} alt="" loading="lazy" decoding="async" />}
+          <div className="story-centered">
+            {heading}
+            <div data-story-reveal>
+              {section.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              {section.scriptures?.map((quote, index) => <StoryQuotation className="story-scripture" quote={quote} key={index} />)}
+            </div>
+            {!!section.photos?.length && (
+              <div className="story-feature-photos" data-story-reveal>
+                {section.photos.map((photo, index) => <StoryPicture photo={photo} key={index} />)}
+              </div>
+            )}
+          </div>
+        </section>
+      )
+    case 'proposal':
+      return (
+        <section className={`story-section${surface}`} aria-labelledby={id}>
+          {heading}
+          {(section.date || section.location) && (
+            <p className="story-location">
+              {section.date && <StoryDate date={section.date} />}
+              {section.date && section.location && ' · '}{section.location}
+            </p>
+          )}
+          {!!section.photos?.length && (
+            <div className="story-proposal-photo story-feature-photos" data-story-reveal>
+              {section.photos.map((photo, index) => <StoryPicture photo={photo} key={index} />)}
+            </div>
+          )}
+          <div className="story-perspectives">
+            {(['his', 'her'] as const).map((side) => {
+              const perspective = section.perspectives[side]
+              if (!perspective || !showPerspective(perspective, preview)) return null
+              return (
+                <article key={side} data-perspective={side} data-story-reveal>
+                  <h3>{perspective.title}</h3>
+                  {perspective.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                  {perspective.photos?.map((photo, index) => <StoryPicture photo={photo} key={index} />)}
+                  {perspective.signature && <p className="story-signature">{perspective.signature}</p>}
+                </article>
+              )
+            })}
+          </div>
+        </section>
+      )
+    case 'gallery':
+      return (
+        <section className={`story-section${surface}`} aria-labelledby={id}>
+          {heading}
+          <StoryGallery photos={section.photos} />
+        </section>
+      )
+    case 'closing':
+      return (
+        <section className="story-section story-closing" aria-labelledby={id}>
+          <img className="story-background" src={section.photo.src} alt="" loading="lazy" decoding="async" data-story-reveal />
+          <div className="story-centered">
+            {heading}
+            <div className="story-closing-copy" data-story-reveal>
+              <p><time dateTime={wedding.date.iso}>{wedding.date.label}</time></p>
+              <p>{section.message}</p>
+              <div className="story-actions">
+                <Link to="/rsvp">RSVP</Link>
+                <Link to="/">Return to Homepage</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )
+  }
 }
 
 export function OurStoryPage() {
-  const page = useRef<HTMLDivElement>(null)
-  const { hero, meeting, timeline, faith, proposal, gallery, closing } = ourStory
-
-  useEffect(() => {
-    if (!('IntersectionObserver' in window)) return
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue
-        target.classList.add('story-revealed')
-        observer.unobserve(target)
-      }
-    }, { threshold: 0.1 })
-
-    page.current?.querySelectorAll('[data-story-reveal]').forEach((item) => observer.observe(item))
-    return () => observer.disconnect()
-  }, [])
+  const page = useScrollReveal('[data-story-reveal]', 'story-revealed')
+  const preview = import.meta.env.DEV && new URLSearchParams(window.location.search).has('preview')
+  const blocks = storyBlocks(storySections(ourStory.sections, preview))
+  const { hero } = ourStory
 
   return (
     <div className="our-story" ref={page}>
       <section className="story-hero inner-page-hero" aria-labelledby="our-story-title">
         <img className="story-background" src={hero.photo.src} alt="" fetchPriority="high" />
         <div className="story-hero-copy">
-          <span className="story-monogram" aria-hidden="true">{wedding.groom[0]} &amp; {wedding.bride[0]}</span>
+          <p className="story-monogram">{hero.names}</p>
           <h1 id="our-story-title">Our Story</h1>
           <p>{hero.subtitle}</p>
+          <span className="story-divider" aria-hidden="true">◇</span>
         </div>
       </section>
 
-      {meeting.enabled && (
-        <section className="story-section story-meeting" aria-labelledby="how-we-met">
-          <div className="story-split">
-            <div className="story-meeting-photo" data-story-reveal><StoryPicture photo={meeting.photo} /></div>
-            <div className="story-meeting-copy" data-story-reveal>
-              <ChapterHeading id="how-we-met" number="I" title={meeting.title} />
-              <Paragraphs paragraphs={meeting.paragraphs} />
-            </div>
-          </div>
-        </section>
-      )}
-
-      {timeline.enabled && (
-        <section className="story-section story-seafoam" aria-labelledby="relationship-timeline">
-          <ChapterHeading id="relationship-timeline" number="II" title={timeline.title} />
-          <StoryTimeline milestones={timeline.milestones} />
-        </section>
-      )}
-
-      {faith.enabled && (
-        <section className="story-section story-dark" aria-labelledby="faith">
-          <div className="story-centered" data-story-reveal>
-            <ChapterHeading id="faith" number="III" title={faith.title} />
-            <figure className="story-scripture">
-              <blockquote>“{faith.verse}”</blockquote>
-              <figcaption>{faith.reference}</figcaption>
-            </figure>
-            <Paragraphs paragraphs={faith.paragraphs} />
-          </div>
-        </section>
-      )}
-
-      {proposal.enabled && (
-        <section className="story-section" aria-labelledby="proposal">
-          <ChapterHeading id="proposal" number="IV" title={proposal.title} />
-          {(proposal.date || proposal.location) && (
-            <p className="story-location">
-              {proposal.date && <StoryDate date={proposal.date} />}
-              {proposal.date && proposal.location && ' · '}{proposal.location}
-            </p>
-          )}
-          <div className="story-proposal-photo" data-story-reveal><StoryPicture photo={proposal.photo} /></div>
-          <div className="story-perspectives">
-            {proposal.perspectives.map((perspective) => (
-              <article key={perspective.title} data-story-reveal>
-                {perspective.photo && <StoryPicture photo={perspective.photo} />}
-                <h3>{perspective.title}</h3>
-                <Paragraphs paragraphs={perspective.paragraphs} />
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {gallery.enabled && (
-        <section className="story-section story-seafoam" aria-labelledby="gallery">
-          <ChapterHeading id="gallery" title={gallery.title} />
-          <StoryGallery photos={gallery.photos} />
-        </section>
-      )}
-
-      <section className="story-section story-closing" aria-labelledby="next-chapter">
-        <img className="story-background" src={closing.photo.src} alt="" loading="lazy" decoding="async" data-story-reveal />
-        <div className="story-centered" data-story-reveal>
-          <ChapterHeading id="next-chapter" number="V" title="Our Next Chapter" />
-          <p><time dateTime={wedding.date.iso}>{wedding.date.label}</time></p>
-          <p>{closing.message}</p>
-          <div className="story-actions">
-            <Link to="/rsvp">RSVP</Link>
-            <Link to="/">Return to Homepage</Link>
-          </div>
-        </div>
-      </section>
+      {blocks.map((block) => Array.isArray(block)
+        ? <StoryTimeline key={block[0].id} chapters={block} />
+        : <StoryFeature key={block.id} section={block} preview={preview} />)}
     </div>
   )
 }
