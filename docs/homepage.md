@@ -4,7 +4,7 @@ Add one JPG, JPEG, PNG, or WebP file per name in `src/assets`. The homepage disc
 
 | File name without extension | Placement | Current fallback |
 | --- | --- | --- |
-| `countdown-photo` | Full-width countdown background | Waterfront image |
+| `countdown-photo` | Full-width countdown background | Church placeholder (2000 × 900) |
 | `journey-story` | Our Story card | Engagement portrait |
 | `journey-rsvp` | RSVP card | RSVP stationery photograph |
 | `journey-registry` | Registry card | Gift-table photograph |
