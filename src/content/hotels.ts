@@ -1,5 +1,5 @@
 import comfortInnPhoto from '../assets/hotels/comfort-inn.webp'
-import super8Photo from '../assets/hotels/super-8.webp'
+import cobblestonePhoto from '../assets/hotels/cobblestone-indian-lake.webp'
 
 type Hotel = {
   name: string
@@ -20,10 +20,10 @@ export const recommendedHotels: readonly Hotel[] = [
     website: 'https://www.choicehotels.com/ohio/bellefontaine/comfort-inn-hotels/oh087',
   },
   {
-    name: 'Super 8 by Wyndham Bellefontaine',
-    address: '1117 North Main Street, Bellefontaine, OH 43311',
-    photo: super8Photo,
-    directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=1117+North+Main+Street%2C+Bellefontaine%2C+OH+43311',
-    website: 'https://www.wyndhamhotels.com/super-8/bellefontaine-ohio/super-8-bellefontaine',
+    name: 'Cobblestone Hotel & Suites - Russells Point at Indian Lake',
+    address: '211 Lincoln Blvd, Russells Point, OH 43348',
+    photo: cobblestonePhoto,
+    directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=211+Lincoln+Blvd%2C+Russells+Point%2C+OH+43348',
+    website: 'https://staycobblestone.com/oh/indian-lake/',
   },
 ]
