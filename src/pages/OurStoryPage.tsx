@@ -13,13 +13,18 @@ import './ourStory.css'
 type NumberedSection = ReturnType<typeof storySections>[number]
 type FeatureSection = Exclude<NumberedSection, { type: 'timeline' }>
 
+type TimelineBlock = { chapters: NumberedTimelineChapter[]; startIndex: number }
+
 function storyBlocks(sections: readonly NumberedSection[]) {
-  const blocks: (NumberedTimelineChapter[] | FeatureSection)[] = []
+  const blocks: (TimelineBlock | FeatureSection)[] = []
+  let memoryCount = 0
+
   for (const section of sections) {
     if (section.type === 'timeline') {
       const last = blocks.at(-1)
-      if (Array.isArray(last)) last.push(section)
-      else blocks.push([section])
+      if (last && 'chapters' in last) last.chapters.push(section)
+      else blocks.push({ chapters: [section], startIndex: memoryCount })
+      memoryCount += section.memories.length
     } else {
       blocks.push(section)
     }
@@ -128,8 +133,8 @@ export function OurStoryPage() {
         </div>
       </section>
 
-      {blocks.map((block) => Array.isArray(block)
-        ? <StoryTimeline key={block[0].id} chapters={block} />
+      {blocks.map((block) => 'chapters' in block
+        ? <StoryTimeline key={block.chapters[0].id} chapters={block.chapters} startIndex={block.startIndex} />
         : <StoryFeature key={block.id} section={block} preview={preview} />)}
     </div>
   )

@@ -5,10 +5,10 @@ import { StoryMemoryCard } from './StoryMemoryCard'
 
 export type NumberedTimelineChapter = TimelineChapter & { number: string }
 
-export function StoryTimeline({ chapters }: { chapters: readonly NumberedTimelineChapter[] }) {
+export function StoryTimeline({ chapters, startIndex }: { chapters: readonly NumberedTimelineChapter[]; startIndex: number }) {
   const timeline = useRef<HTMLDivElement>(null)
   const memoryPositions = new Map(chapters.flatMap(({ id, memories }) =>
-    memories.map((memory) => `${id}:${memory.id}`)).map((key, index) => [key, index]))
+    memories.map((memory) => `${id}:${memory.id}`)).map((key, index) => [key, startIndex + index]))
 
   useEffect(() => {
     const journey = timeline.current
