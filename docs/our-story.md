@@ -1,0 +1,37 @@
+# Editing Our Story
+
+Edit `src/content/ourStory.ts` and run `npm run dev`. Open `/our-story` to see the public layout, or `/our-story?preview` in Vite development to view draft chapters and memories.
+
+## Add a memory
+
+Find the timeline chapter's `memories` array and add one entry. Use a new stable ID and assign an `order` between the surrounding entries. Ordering follows the numbers, and dates are displayed as written.
+
+```ts
+{
+  id: 'unique-memory-id',
+  title: 'Your memory title',
+  order: 25,
+  status: 'draft',
+  type: 'standard',
+  date: { label: 'October 2024', iso: '2024-10' },
+  paragraphs: ['Your approved text goes here.'],
+}
+```
+
+Use an ISO date such as `2025-03-21` for an exact date. The `label` can stand on its own for a partial date or phrase. Optional fields include `location`, `quotes` and `photos`. A quote has `text` and can include `speaker` and `reference`. Choose `standard`, `prayer`, `photo`, `letter`, or `dialogue` for the card's treatment. Change `status` to `published` once it is ready. The timeline extends, places the milestone, and alternates the card automatically.
+
+## Add a photograph
+
+Place a JPG or WebP in `src/assets` and import it at the top of `src/content/ourStory.ts`. Add it to a `photos` array on a memory, the gallery, the faith section, the proposal, or an individual proposal perspective:
+
+```ts
+photos: [{ src: firstVisitPhoto, alt: 'Describe what is in the photo', caption: 'Optional caption', shape: 'landscape' }]
+```
+
+Choose `portrait`, `landscape`, or `square`. Gallery photos also support optional `date` and `location`. Set a photo as the faith chapter's `backdrop` when you want it behind the testimony. A letter photo is fitted inside its frame to keep the whole page visible.
+
+## Add or publish a chapter
+
+Add a section with its own `id`, `title`, `order`, `status`, and `type`. Use `type: 'timeline'` with a `memories` array to extend the neighboring timeline. An optional `introduction` holds paragraphs, and `background` can set ivory or seafoam. The page generates Roman numerals by sorted order, skips the gallery, and reserves chapter numbers for drafts so the closing keeps its intended place.
+
+For the faith chapter, add approved `paragraphs`, `scriptures` (quotes with references), and any photos. The proposal chapter supports its own `date`, `location` and `photos`. Update `perspectives.his` and `perspectives.her` independently with paragraphs, photos, an optional signature, and a publication status. Publish the proposal chapter when it is ready. The production page hides drafts and empty entries. Content in this file is repository content, so keep private working drafts in a separate private document.
