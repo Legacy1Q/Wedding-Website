@@ -18,7 +18,7 @@ Find the timeline chapter's `memories` array and add one entry. Use a new stable
 }
 ```
 
-Use an ISO date such as `2025-03-21` for an exact date. The `label` can stand on its own for a partial date or phrase. Optional fields include `location`, `quotes` and `photos`. A quote has `text` and can include `speaker` and `reference`. Choose `standard`, `prayer`, `photo`, `letter`, or `dialogue` for the card's treatment. Change `status` to `published` once it is ready. The timeline extends, places the milestone, and alternates the card automatically.
+Use an ISO date such as `2025-03-21` for an exact date. The `label` can stand on its own for a partial date or phrase. For a date range, add `end: { label, iso }` to the date object. Optional fields include `location`, `quotes` and `photos`. A quote has `text` and can include `speaker` and `reference`. Choose `standard`, `prayer`, `photo`, `letter`, or `dialogue` for the card's treatment. Change `status` to `published` once it is ready. The timeline extends, places the milestone, and alternates the card automatically.
 
 ## Add a photograph
 
@@ -32,6 +32,6 @@ Choose `portrait`, `landscape`, or `square`. Gallery photos also support optiona
 
 ## Add or publish a chapter
 
-Add a section with its own `id`, `title`, `order`, `status`, and `type`. Use `type: 'timeline'` with a `memories` array to extend the neighboring timeline. An optional `introduction` holds paragraphs, and `background` can set ivory or seafoam. The page generates Roman numerals by sorted order, skips the gallery, and reserves chapter numbers for drafts so the closing keeps its intended place.
+Add a section with its own `id`, `title`, `order`, `status`, and `type`. Use `type: 'timeline'` with a `memories` array to extend the neighboring timeline. An optional `introduction` holds paragraphs, and `background` can set ivory or seafoam. The page generates Roman numerals by sorted order, skips the gallery, and reserves chapter numbers for drafts. The first gallery follows Chapter V. The second gallery slot follows Chapter VI and is a draft until more photos are available.
 
-For the faith chapter, add approved `paragraphs`, `scriptures` (quotes with references), and any photos. The proposal chapter supports its own `date`, `location` and `photos`. Update `perspectives.his` and `perspectives.her` independently with paragraphs, photos, an optional signature, and a publication status. Publish the proposal chapter when it is ready. The production page hides drafts and empty entries. Content in this file is repository content, so keep private working drafts in a separate private document.
+For the faith chapter, add approved `paragraphs`, `scriptures` (quotes with references), and any photos. The proposal chapter supports its own `date`, `location` and `photos`. The first proposal photo leads the section above both perspectives. Edit Michael’s and Larissa’s paragraphs separately in `src/content/proposalStory.ts`. Their individual photos, optional signatures, and publication statuses are in `perspectives.his` and `perspectives.her`. Publish the proposal chapter when it is ready. The production page hides drafts and empty entries. Content in this file is repository content, so keep private working drafts in a separate private document.

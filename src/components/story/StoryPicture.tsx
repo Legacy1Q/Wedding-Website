@@ -1,7 +1,16 @@
-import type { StoryPhoto } from '../../content/ourStory'
+import type { StoryDateValue, StoryPhoto } from '../../content/ourStory'
 
-export function StoryDate({ date }: { date: { label: string; iso?: string } }) {
-  return date.iso ? <time dateTime={date.iso}>{date.label}</time> : <>{date.label}</>
+function DatePoint({ label, iso }: { label: string; iso?: string }) {
+  return iso ? <time dateTime={iso}>{label}</time> : <>{label}</>
+}
+
+export function StoryDate({ date }: { date: StoryDateValue }) {
+  return (
+    <>
+      <DatePoint {...date} />
+      {date.end && <> – <DatePoint {...date.end} /></>}
+    </>
+  )
 }
 
 export function StoryPicture({ photo }: { photo: StoryPhoto }) {

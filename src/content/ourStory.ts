@@ -1,4 +1,5 @@
 import portrait from '../assets/engagement.jpg'
+import { herProposalParagraphs, hisProposalParagraphs } from './proposalStory'
 
 export type StoryPhoto = {
   src: string
@@ -9,7 +10,8 @@ export type StoryPhoto = {
   shape?: 'portrait' | 'landscape' | 'square'
 }
 
-export type StoryDateValue = { label: string; iso?: string }
+type StoryDatePoint = { label: string; iso?: string }
+export type StoryDateValue = StoryDatePoint & { end?: StoryDatePoint }
 
 type Publication = 'draft' | 'published'
 
@@ -110,7 +112,7 @@ export const ourStory: {
         memory({
           id: 'a-familiar-name', title: 'A Familiar Name', order: 20,
           date: { label: 'October 13, 2024', iso: '2024-10-13' },
-          paragraphs: ['The day after her prayer, the name and face of Mi-key Sims began to appear in her prayers for God to be the director of her steps.'],
+          paragraphs: ['The day after her prayer, the name and face Mi-key Sims began to appear in her prayers for God to be the director of her steps.'],
         }),
         memory({
           id: 'patience-and-trust', title: 'Patience and Trust', order: 30,
@@ -123,7 +125,7 @@ export const ourStory: {
         }),
         memory({
           id: 'the-next-step', title: 'The Next Step', order: 50,
-          paragraphs: ["Larissa talked to Bro. & Sis. Price about the flowers and said she'd be delighted to get to know him better."],
+          paragraphs: ["Larissa went and talked to Bro. & Sis. Price about the flowers and said she'd be delighted to get to know him better."],
         }),
       ],
     },
@@ -148,12 +150,12 @@ export const ourStory: {
         memory({
           id: 'his-excitement', title: 'His Excitement', order: 10, type: 'dialogue',
           date: { label: 'July 28, 2025', iso: '2025-07-28' },
-          paragraphs: ['Mi-key and Larissa called for the first time in their relationship. He was excited and elated, so much so that Mi-key screamed within the first few seconds of the call.'],
+          paragraphs: ['Mi-key and Larissa called for the first time of their relationship. He was excited and elated, so much so that Mi-key screamed within the first few seconds of the call.'],
           quotes: [{ speaker: 'Mi-key', text: 'RISSSSSSSSSSSSSSSSS!!!' }],
         }),
         memory({
           id: 'her-surprise', title: 'Her Surprise', order: 20,
-          paragraphs: ["She was hesitant because she didn't like talking on the phone. Yet, she wanted to move on to the next step. After the phone call, she was pleasantly surprised and enjoyed every minute of the call."],
+          paragraphs: ["She was hesitant because she didn't like talking on the phone. Yet, she wanted to move on to the next step, and after the phone call, she was pleasantly surprised and enjoyed every minute of the call."],
         }),
       ],
     },
@@ -167,6 +169,10 @@ export const ourStory: {
           paragraphs: ['The two went on their first official date at Firebirds in Tysons Corner, Virginia.'],
         }),
       ],
+    },
+    {
+      id: 'memories-together', title: 'Memories Together', order: 55, status: 'published', type: 'gallery', background: 'seafoam',
+      photos: [{ ...engagementPhoto, caption: 'Engagement portrait' }],
     },
     {
       id: 'growing-together', title: 'Growing Together', order: 60, status: 'published', type: 'timeline',
@@ -185,21 +191,24 @@ export const ourStory: {
       ],
     },
     {
-      id: 'with-god-at-the-center', title: 'With God at the Center', order: 70, status: 'draft', type: 'faith',
+      id: 'more-memories', title: 'More Memories Together', order: 65, status: 'draft', type: 'gallery', background: 'seafoam',
+      photos: [],
     },
     {
-      id: 'the-beginning-of-forever', title: 'The Beginning of Forever', order: 80, status: 'draft', type: 'proposal',
+      id: 'the-beginning-of-forever', title: 'Proposal', order: 70, status: 'published', type: 'proposal',
+      date: { label: 'October 24, 2026', iso: '2026-10-24' },
+      location: 'Wetland Spur Trail, Highbanks Metro Park',
+      photos: [],
       perspectives: {
-        his: { title: 'His Perspective', status: 'draft' },
-        her: { title: 'Her Perspective', status: 'draft' },
+        his: { title: 'His Perspective', status: 'published', paragraphs: hisProposalParagraphs },
+        her: { title: 'Her Perspective', status: 'published', paragraphs: herProposalParagraphs },
       },
     },
     {
-      id: 'memories-together', title: 'Memories Together', order: 90, status: 'published', type: 'gallery', background: 'seafoam',
-      photos: [{ ...engagementPhoto, caption: 'Engagement portrait' }],
+      id: 'with-god-at-the-center', title: 'With God at the Center', order: 80, status: 'draft', type: 'faith',
     },
     {
-      id: 'our-next-chapter', title: 'Our Next Chapter', order: 100, status: 'published', type: 'closing',
+      id: 'our-next-chapter', title: 'Our Next Chapter', order: 90, status: 'draft', type: 'closing',
       photo: engagementPhoto,
       message: 'Our story doesn’t end here. It’s only just beginning.',
     },

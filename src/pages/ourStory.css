@@ -72,7 +72,9 @@
 
 .story-hero p { color: var(--seafoam); }
 .our-story .story-monogram { margin: 0 0 .4rem; color: var(--seafoam); font: clamp(1.9rem, 4vw, 3rem) var(--font-script); }
-.story-hero .story-divider { margin-top: 1.1rem; color: var(--seafoam); }
+.story-hero .story-heading .story-kicker { margin-inline: auto; }
+
+.story-divider { margin-top: 1.1rem; color: var(--seafoam); }
 
 .our-story .story-kicker {
   margin: 0 0 .65rem;
@@ -337,6 +339,7 @@
 .story-scripture figcaption { margin-top: .6rem; color: var(--seafoam); }
 
 .story-proposal-photo { max-width: 48rem; margin: 1.4rem auto 0; }
+.story-proposal-photo > :first-child { grid-column: 1 / -1; width: 100%; }
 .story-proposal-photo img { object-position: center 38%; }
 .story-dark .story-feature-photos figcaption { color: var(--seafoam); }
 
