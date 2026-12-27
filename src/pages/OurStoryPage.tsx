@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { StoryChapterHeading } from '../components/story/StoryChapterHeading'
 import { StoryGallery } from '../components/story/StoryGallery'
+import { StoryProposalPerspectives } from '../components/story/StoryProposalPerspectives'
 import { StoryQuotation } from '../components/story/StoryMemoryCard'
 import { StoryDate, StoryPicture } from '../components/story/StoryPicture'
 import { StoryTimeline } from '../components/story/StoryTimeline'
 import type { NumberedTimelineChapter } from '../components/story/StoryTimeline'
-import { ourStory, showPerspective, storySections } from '../content/ourStory'
+import { ourStory, storySections } from '../content/ourStory'
 import { wedding } from '../content/wedding'
 import { useScrollReveal } from '../lib/useScrollReveal'
 import './ourStory.css'
@@ -72,20 +73,7 @@ function StoryFeature({ section, preview }: { section: FeatureSection; preview: 
               {section.photos.map((photo, index) => <StoryPicture photo={photo} key={index} />)}
             </div>
           )}
-          <div className="story-perspectives">
-            {(['his', 'her'] as const).map((side) => {
-              const perspective = section.perspectives[side]
-              if (!perspective || !showPerspective(perspective, preview)) return null
-              return (
-                <article key={side} data-perspective={side} data-story-reveal>
-                  <h3>{perspective.title}</h3>
-                  {perspective.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-                  {perspective.photos?.map((photo, index) => <StoryPicture photo={photo} key={index} />)}
-                  {perspective.signature && <p className="story-signature">{perspective.signature}</p>}
-                </article>
-              )
-            })}
-          </div>
+          <StoryProposalPerspectives perspectives={section.perspectives} preview={preview} />
         </section>
       )
     case 'gallery':
