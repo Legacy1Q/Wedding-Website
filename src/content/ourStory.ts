@@ -50,6 +50,9 @@ export type TimelineChapter = ChapterDetails & {
 
 export type ProposalPerspective = {
   title: string
+  name: string
+  portrait?: StoryPhoto
+  excerpt?: string
   status: Publication
   paragraphs?: readonly string[]
   photos?: readonly StoryPhoto[]
@@ -200,8 +203,20 @@ export const ourStory: {
       location: 'Wetland Spur Trail, Highbanks Metro Park',
       photos: [],
       perspectives: {
-        his: { title: 'His Perspective', status: 'published', paragraphs: hisProposalParagraphs },
-        her: { title: 'Her Perspective', status: 'published', paragraphs: herProposalParagraphs },
+        his: {
+          title: 'His Perspective',
+          name: 'Mi-key',
+          status: 'published',
+          excerpt: 'I knew I wanted to marry Riss sometime around March or April, and by the end of August, I had made up my mind that the next time I went up to see her, I was going to propose.',
+          paragraphs: hisProposalParagraphs,
+        },
+        her: {
+          title: 'Her Perspective',
+          name: 'Larissa',
+          status: 'published',
+          excerpt: 'Late Saturday Morning, I met Mi-key in Marysville, and together we went to Columbus to explore and see a couple of waterfalls.',
+          paragraphs: herProposalParagraphs,
+        },
       },
     },
     {
