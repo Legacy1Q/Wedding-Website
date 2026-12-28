@@ -180,6 +180,15 @@
   background: var(--chapter-surface);
 }
 
+.story-chapter-photos {
+  position: relative;
+  z-index: 2;
+  max-width: 66rem;
+  margin-inline: auto;
+  padding-top: .6rem;
+  background: var(--chapter-surface);
+}
+
 .story-memories {
   position: relative;
   z-index: 2;
@@ -289,6 +298,12 @@
 .story-milestone-card[data-memory-type='letter'] img {
   aspect-ratio: 4 / 5;
   background: #fffdf7;
+  object-fit: contain;
+}
+
+.our-story .story-picture[data-original-framing] img {
+  aspect-ratio: auto;
+  max-height: min(80vh, 38rem);
   object-fit: contain;
 }
 

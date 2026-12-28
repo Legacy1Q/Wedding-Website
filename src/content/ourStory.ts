@@ -1,5 +1,6 @@
 import portrait from '../assets/engagement.jpg'
 import { herProposalParagraphs, hisProposalParagraphs } from './proposalStory'
+import { attachStoryPhotos } from './storyPhotoUploads'
 
 export type StoryPhoto = {
   src: string
@@ -8,6 +9,7 @@ export type StoryPhoto = {
   date?: string
   location?: string
   shape?: 'portrait' | 'landscape' | 'square'
+  originalFraming?: boolean
 }
 
 type StoryDatePoint = { label: string; iso?: string }
@@ -45,6 +47,7 @@ type ChapterDetails = {
 
 export type TimelineChapter = ChapterDetails & {
   type: 'timeline'
+  chapterPhotos?: readonly StoryPhoto[]
   memories: readonly StoryMemory[]
 }
 
@@ -254,7 +257,7 @@ function romanNumeral(value: number) {
 
 function hasContent(section: StorySection, preview: boolean) {
   switch (section.type) {
-    case 'timeline': return section.memories.length > 0
+    case 'timeline': return section.memories.length > 0 || !!section.chapterPhotos?.length
     case 'gallery': return section.photos.length > 0
     case 'closing': return !!section.message.trim()
     case 'faith': return hasStoryText(section.paragraphs) || hasStoryText(section.introduction)
@@ -265,9 +268,15 @@ function hasContent(section: StorySection, preview: boolean) {
   }
 }
 
+const uploadedPhotos = import.meta.glob<string>('../assets/our-story/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
+
 export function storySections(sections: readonly StorySection[], preview = false) {
   let chapter = 0
-  return [...sections].sort((left, right) => left.order - right.order).map((section) => {
+  const numbered = [...sections].sort((left, right) => left.order - right.order).map((section) => {
     // Draft chapters retain their place in the story's numbering.
     const number = section.type === 'gallery' ? '' : romanNumeral(++chapter)
     if (section.type !== 'timeline') return { ...section, number }
@@ -278,5 +287,7 @@ export function storySections(sections: readonly StorySection[], preview = false
       ))
       .sort((left, right) => left.order - right.order)
     return { ...section, number, memories }
-  }).filter((section) => preview || (section.status === 'published' && hasContent(section, preview)))
+  })
+  return attachStoryPhotos(numbered, uploadedPhotos)
+    .filter((section) => preview || (section.status === 'published' && hasContent(section, preview)))
 }
