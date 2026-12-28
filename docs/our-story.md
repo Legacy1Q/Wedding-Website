@@ -22,6 +22,8 @@ Use an ISO date such as `2025-03-21` for an exact date. The `label` can stand on
 
 ## Add a photograph
 
+For titled uploads, add a JPG, PNG, WebP, or AVIF to `src/assets/our-story`. For example, `Chapter III - First Letter.jpg` goes on the existing Her First Letter card and shows “First Letter” below the photo. An optional ` -- ` separates the card title from a different caption, as in `Chapter III - First Letter -- Our keepsake.jpg`. Files with a chapter number and no matching card appear as captioned photos after the existing memories in that chapter. A uniquely matching title can omit the chapter prefix. Other photos without a chapter go into More Memories Together. Save HEIF images as JPG or WebP before uploading them to this folder.
+
 Place a JPG or WebP in `src/assets` and import it at the top of `src/content/ourStory.ts`. Add it to a `photos` array on a memory, the gallery, the faith section, the proposal, or an individual proposal perspective:
 
 ```ts

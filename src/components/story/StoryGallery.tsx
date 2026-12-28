@@ -33,7 +33,7 @@ export function StoryGallery({ photos }: { photos: readonly StoryPhoto[] }) {
           <li key={index} data-story-reveal>
             <figure>
               <button type="button" className="story-gallery-trigger" aria-label={`Enlarge photo: ${item.alt}`}
-                data-shape={item.shape ?? 'landscape'}
+                data-shape={item.shape ?? (item.originalFraming ? 'square' : 'landscape')}
                 onClick={(event) => { trigger.current = event.currentTarget; setActive(index) }}>
                 <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
               </button>

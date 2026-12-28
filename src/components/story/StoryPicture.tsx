@@ -15,7 +15,7 @@ export function StoryDate({ date }: { date: StoryDateValue }) {
 
 export function StoryPicture({ photo }: { photo: StoryPhoto }) {
   return (
-    <figure className="story-picture" data-shape={photo.shape}>
+    <figure className="story-picture" data-shape={photo.shape} data-original-framing={photo.originalFraming ? true : undefined}>
       <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
       {photo.caption && <figcaption>{photo.caption}</figcaption>}
     </figure>
