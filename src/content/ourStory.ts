@@ -1,6 +1,8 @@
 import portrait from '../assets/engagement.jpg'
 import { herProposalParagraphs, hisProposalParagraphs } from './proposalStory'
 import { attachStoryPhotos } from './storyPhotoUploads'
+import { growingTogetherPhotos } from './growingTogether'
+import type { StoryPhotoMilestone } from './growingTogether'
 
 export type StoryPhoto = {
   src: string
@@ -63,6 +65,7 @@ export type ProposalPerspective = {
 }
 
 export type StoryChapter = TimelineChapter | (ChapterDetails & (
+  | { type: 'photo-timeline'; photos: readonly StoryPhotoMilestone[] }
   | { type: 'faith'; paragraphs?: readonly string[]; scriptures?: readonly StoryQuote[]; photos?: readonly StoryPhoto[]; backdrop?: StoryPhoto }
   | { type: 'proposal'; date?: StoryDateValue; location?: string; photos?: readonly StoryPhoto[];
       perspectives: Readonly<Partial<Record<'his' | 'her', ProposalPerspective>>> }
@@ -181,20 +184,8 @@ export const ourStory: {
       photos: [{ ...engagementPhoto, caption: 'Engagement portrait' }],
     },
     {
-      id: 'growing-together', title: 'Growing Together', order: 60, status: 'published', type: 'timeline',
-      memories: [
-        memory({
-          id: 'first-valentines-together', title: "Our First Valentine's Day Together", order: 10,
-          date: { label: 'February 14, 2026', iso: '2026-02-14' },
-          paragraphs: ["Mi-key and Larissa enjoyed their first Valentine's Day together at White Castle."],
-        }),
-        memory({
-          id: 'three-special-words', title: 'Three Special Words', order: 20, type: 'dialogue',
-          date: { label: 'May 22, 2026', iso: '2026-05-22' },
-          paragraphs: ['Mi-key and Larissa said "I Love You" together.'],
-          quotes: [{ text: 'I Love You' }],
-        }),
-      ],
+      id: 'growing-together', title: 'Growing Together', order: 60, status: 'published',
+      type: 'photo-timeline', background: 'seafoam', photos: growingTogetherPhotos,
     },
     {
       id: 'more-memories', title: 'More Memories Together', order: 65, status: 'draft', type: 'gallery', background: 'seafoam',
@@ -258,6 +249,7 @@ function romanNumeral(value: number) {
 function hasContent(section: StorySection, preview: boolean) {
   switch (section.type) {
     case 'timeline': return section.memories.length > 0 || !!section.chapterPhotos?.length
+    case 'photo-timeline':
     case 'gallery': return section.photos.length > 0
     case 'closing': return !!section.message.trim()
     case 'faith': return hasStoryText(section.paragraphs) || hasStoryText(section.introduction)

@@ -1,8 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
+import type { KeyboardEvent, ReactNode } from 'react'
 import type { StoryPhoto } from '../../content/ourStory'
 
-export function StoryGallery({ photos }: { photos: readonly StoryPhoto[] }) {
+type OpenPhoto = (index: number, button: HTMLButtonElement) => void
+
+export function StoryGallery({ photos, renderPhotos, lightboxClass }: {
+  photos: readonly StoryPhoto[]
+  renderPhotos?: (openPhoto: OpenPhoto) => ReactNode
+  lightboxClass?: string
+}) {
   const [active, setActive] = useState<number | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -11,6 +17,11 @@ export function StoryGallery({ photos }: { photos: readonly StoryPhoto[] }) {
   useEffect(() => {
     if (photo && !dialog.current?.open) dialog.current?.showModal()
   }, [photo])
+
+  function openPhoto(index: number, button: HTMLButtonElement) {
+    trigger.current = button
+    setActive(index)
+  }
 
   function move(direction: number) {
     setActive((index) => index === null ? null : (index + direction + photos.length) % photos.length)
@@ -28,21 +39,22 @@ export function StoryGallery({ photos }: { photos: readonly StoryPhoto[] }) {
 
   return (
     <>
-      <ul className="story-gallery">
+      {renderPhotos ? renderPhotos(openPhoto) : <ul className="story-gallery">
         {photos.map((item, index) => (
           <li key={index} data-story-reveal>
             <figure>
               <button type="button" className="story-gallery-trigger" aria-label={`Enlarge photo: ${item.alt}`}
                 data-shape={item.shape ?? (item.originalFraming ? 'square' : 'landscape')}
-                onClick={(event) => { trigger.current = event.currentTarget; setActive(index) }}>
+                onClick={(event) => openPhoto(index, event.currentTarget)}>
                 <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
               </button>
               {item.caption && <figcaption>{item.caption}</figcaption>}
             </figure>
           </li>
         ))}
-      </ul>
-      <dialog className="story-lightbox" aria-label="Photo gallery" ref={dialog}
+      </ul>}
+      <dialog className={lightboxClass ? 'story-lightbox ' + lightboxClass : 'story-lightbox'}
+        data-shape={photo?.shape} aria-label="Photo gallery" ref={dialog}
         onKeyDown={onKeyDown}
         onClose={() => { setActive(null); trigger.current?.focus({ preventScroll: true }) }}>
         <button type="button" className="story-lightbox-close" onClick={() => dialog.current?.close()} autoFocus>Close</button>

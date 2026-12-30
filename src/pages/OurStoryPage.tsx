@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { StoryChapterHeading } from '../components/story/StoryChapterHeading'
 import { StoryGallery } from '../components/story/StoryGallery'
+import { StoryPhotoTimeline } from '../components/story/StoryPhotoTimeline'
 import { StoryProposalPerspectives } from '../components/story/StoryProposalPerspectives'
 import { StoryQuotation } from '../components/story/StoryMemoryCard'
 import { StoryDate, StoryPicture } from '../components/story/StoryPicture'
@@ -40,6 +41,13 @@ function StoryFeature({ section, preview }: { section: FeatureSection; preview: 
   const surface = background === 'seafoam' ? ' story-seafoam' : ''
 
   switch (section.type) {
+    case 'photo-timeline':
+      return (
+        <section className={`story-section chapter-vi${surface}`} aria-labelledby={id}>
+          {heading}
+          <StoryPhotoTimeline photos={section.photos} />
+        </section>
+      )
     case 'faith':
       return (
         <section className="story-section story-dark" aria-labelledby={id}>
