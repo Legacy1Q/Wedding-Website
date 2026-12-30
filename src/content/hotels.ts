@@ -17,7 +17,7 @@ export const recommendedHotels: readonly Hotel[] = [
     address: '260 Northview, Bellefontaine, OH 43311',
     photo: comfortInnPhoto,
     directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=260+Northview%2C+Bellefontaine%2C+OH+43311',
-    website: 'https://www.choicehotels.com/ohio/bellefontaine/comfort-inn-hotels/oh087',
+    website: 'https://be.synxis.com/?adult=1&arrive=2027-03-19&chain=7721&child=0&currency=USD&depart=2027-03-21&group=SIMSWED&hotel=46080&level=hotel&locale=en-US&productcurrency=USD&rooms=1',
   },
   {
     name: 'Cobblestone Hotel & Suites - Russells Point at Indian Lake',
