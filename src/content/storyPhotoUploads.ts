@@ -25,7 +25,7 @@ export function attachStoryPhotos(sections: readonly NumberedSection[], files: R
     const numberedChapter = /^\d+$/.test(chapterNumber ?? '')
       ? chapters[Number(chapterNumber) - 1]
       : chapters.find(({ number }) => number === chapterNumber)
-    const chapter = numberedChapter?.status === 'published' && numberedChapter.type !== 'closing' ? numberedChapter : undefined
+    const chapter = numberedChapter?.status === 'published' && numberedChapter.type !== 'closing' && numberedChapter.type !== 'photo-timeline' ? numberedChapter : undefined
     const candidates = chapterPrefix ? (chapter ? [chapter] : []) : visibleChapters
     const matches = candidates.flatMap((section) => section.type === 'timeline'
       ? section.memories
