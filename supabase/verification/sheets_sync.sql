@@ -37,6 +37,8 @@ begin
 
   rsvp := public.submit_wedding_rsvp(gen_random_uuid(), payload, repeat('a', 64));
   assert (select matching_status from wedding_private.rsvp_submissions where id = rsvp) = 'unmatched';
+  assert (public.export_sheet_rsvps(null)->0->'adults') @>
+    '[{"submitted_name":"Fictional Before","guest_id":null},{"submitted_name":"Sample Missing","guest_id":null}]'::jsonb;
 
   result := public.sync_sheet_invitations(jsonb_build_array(g1, counts, g2));
   assert (result->>'rsvps_rechecked')::int = 1;
@@ -52,6 +54,8 @@ begin
   assert (select last_name from wedding_private.invited_adults where id = adult) = 'Corrected';
   assert exists (select 1 from wedding_private.rsvp_adult_responses
     where submission_id = rsvp and matched_guest_id = adult and last_name = 'Before');
+  assert (public.export_sheet_rsvps(null)->0->'adults') @>
+    jsonb_build_array(jsonb_build_object('submitted_name', 'Fictional Before', 'guest_id', adult));
 
   -- A private approval is reflected in export, and a later sheet sync leaves it intact.
   select updated_at into previous_update from wedding_private.rsvp_submissions where id = rsvp;
@@ -75,6 +79,7 @@ begin
   assert result->'conflicts'->0->>'code' = 'shared_adult_names_across_households';
 
   assert not has_function_privilege('anon', 'public.sync_sheet_invitations(jsonb)', 'execute');
+  assert not has_function_privilege('anon', 'public.export_sheet_rsvps(uuid)', 'execute');
   assert not has_function_privilege('authenticated', 'public.export_sheet_rsvps(uuid)', 'execute');
   assert has_function_privilege('service_role', 'public.export_sheet_rsvps(uuid)', 'execute');
   assert not has_table_privilege('service_role', 'wedding_private.sheet_invitation_rows', 'select');

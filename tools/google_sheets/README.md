@@ -20,7 +20,9 @@ Both inspected workbooks contain **Dashboard**, **Guest List**, and **Categories
 
 An Adult row can include additional people in its Invited Count. The sync leaves the adult/child allowance split unknown. Add a named RSVP adult as a separate Adult row and adjust existing count-only allowances if those people were already counted. Keep household labels, category/subcategory, and invitation status consistent across grouped rows. Names may recur in different households. The log flags that ambiguity, and the RSVP matcher handles it at submission time.
 
-**RSVP Responses** contains a summary row per submission and individual adult rows. Household rows carry submitted counts, approved total when approved, child dietary details, submitted contact, and update time. Adult rows carry submitted attendance, dietary restrictions, and the matched guest UUID if available. Repeat or reviewed submissions remain separate records. **Sync Log** records outcomes, counts, and conflict codes.
+**RSVP Responses** contains a summary row per submission and individual adult rows. Household rows carry submitted counts, approved total when approved, child dietary details, submitted contact, and update time. Adult rows carry submitted attendance, dietary restrictions, the submitted guest name, and the matched guest UUID if available. The submitted name appears even when the response has no match. Repeat or reviewed submissions remain separate records. **Sync Log** records outcomes, counts, and conflict codes.
+
+For an existing tracker, apply `20261231000000_sheet_rsvp_submitted_guest_names.sql` to the linked Supabase project, replace the Apps Script code with the updated `Code.js`, then run `syncTracker`. It appends **Submitted Guest Name** and backfills existing adult rows by their sync keys. Keep the existing Script properties, trigger, and response headers. The existing Edge Functions use the updated export automatically.
 
 ## Supabase setup
 
