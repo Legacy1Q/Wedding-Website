@@ -199,7 +199,7 @@ export function RsvpForm() {
               <div className="rsvp-detail-card rsvp-confirmation-note">
                 {receipt ? (
                   <>
-                    <p>Your response was received and is pending review. Receipt: <strong>{receipt}</strong></p>
+                    <p>Your response was received and is pending review.</p>
                     <p>Please contact Michael or Larissa if you need to make a change.</p>
                   </>
                 ) : (
