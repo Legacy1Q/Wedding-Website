@@ -5,6 +5,7 @@ const RESPONSE_HEADERS = [
   'Adults Attending', 'Children Attending', 'Approved Total', 'Dietary Restrictions',
   'Submitted Contact', 'Review Status', 'Matching Status', 'Last RSVP Update',
 ]
+const SUBMITTED_NAME_HEADER = 'Submitted Guest Name'
 const LOG_HEADERS = ['Time (UTC)', 'Result', 'Households Processed', 'Missing Tracker Rows',
   'RSVPs Rechecked', 'Response Rows', 'Details']
 const INVITATION_HEADERS = ['First Name', 'Category', 'Subcategory', 'Invited Count',
@@ -83,6 +84,7 @@ function setupTracker() {
       guestSheet.getRange(1, headers.length + 1, 1, newHeaders.length).setValues([newHeaders])
     }
     const responses = ownedSheet(book, 'RSVP Responses', RESPONSE_HEADERS)
+    ensureSubmittedNameColumn(responses)
     ownedSheet(book, 'Sync Log', LOG_HEADERS)
     const colors = {
       Accepted: '#d9ead3', Declined: '#f4cccc', Pending: '#fff2cc',
@@ -119,6 +121,20 @@ function rawWrites(spreadsheetId, data) {
       valueInputOption: 'RAW', data: data.slice(index, index + 100),
     }, spreadsheetId)
   }
+}
+
+function ensureSubmittedNameColumn(sheet) {
+  const lastColumn = sheet.getLastColumn()
+  const extraColumns = lastColumn - RESPONSE_HEADERS.length
+  if (extraColumns > 0) {
+    const [headers] = sheet.getRange(1, RESPONSE_HEADERS.length + 1, 1, extraColumns).getValues()
+    const offset = headers.indexOf(SUBMITTED_NAME_HEADER)
+    if (offset !== -1) return RESPONSE_HEADERS.length + 1 + offset
+  }
+  const column = lastColumn + 1
+  if (column > sheet.getMaxColumns()) sheet.insertColumnsAfter(lastColumn, 1)
+  sheet.getRange(1, column).setValue(SUBMITTED_NAME_HEADER)
+  return column
 }
 
 function planInvitations(values, newId) {
@@ -215,31 +231,36 @@ function responseRows(response) {
   const detail = [response.review_status, response.matching_status, response.updated_at]
   return [
     [response.id, response.id, response.household_id || '', '', 'Household', status, accepted,
-      response.attending_children, approved, response.children_dietary || '', response.contact || '', ...detail],
+      response.attending_children, approved, response.children_dietary || '', response.contact || '', ...detail, ''],
     ...response.adults.map(adult => [
       adult.id, response.id, response.household_id || '', adult.guest_id || '', 'Adult',
       adult.attendance === 'accepted' ? 'Accepted' : 'Declined', '', '', '',
-      adult.dietary || '', '', ...detail,
+      adult.dietary || '', '', ...detail, adult.submitted_name ?? '',
     ]),
   ]
 }
 
 function writeResponses(settings, sheet, rows) {
-  const range = sheet.getDataRange()
-  const existing = range.getValues()
+  const nameColumn = ensureSubmittedNameColumn(sheet)
+  const nameColumnLabel = columnLabel(nameColumn - 1)
+  const existing = sheet.getDataRange().getValues()
   const byId = new Map()
   existing.slice(1).forEach((values, index) => {
-    const id = values[0]
-    if (!id && !values.slice(1).some(value => value !== '')) return
+    const ownedValues = [...values.slice(0, RESPONSE_HEADERS.length), values[nameColumn - 1] ?? '']
+    const id = ownedValues[0]
+    if (!id && !ownedValues.slice(1).some(value => value !== '')) return
     if (!UUID_PATTERN.test(String(id)) || byId.has(id)) throw new Error('invalid_or_duplicate_response_key')
-    byId.set(id, { number: index + 2, values: values.slice(0, RESPONSE_HEADERS.length) })
+    byId.set(id, { number: index + 2, values: ownedValues })
   })
   let next = existing.length + 1
   const data = rows.flatMap(values => {
     const current = byId.get(values[0])
     if (current && JSON.stringify(current.values) === JSON.stringify(values)) return []
     const number = current ? current.number : next++
-    return [{ range: "'RSVP Responses'!A" + number + ':N' + number, values: [values] }]
+    return [
+      { range: "'RSVP Responses'!A" + number + ':N' + number, values: [values.slice(0, RESPONSE_HEADERS.length)] },
+      { range: "'RSVP Responses'!" + nameColumnLabel + number, values: [[values[RESPONSE_HEADERS.length]]] },
+    ]
   })
   if (next - 1 > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), next - 1 - sheet.getMaxRows())
   rawWrites(settings.spreadsheetId, data)
