@@ -4,6 +4,8 @@ export type LabeledPartPhotoDetails = {
   alt: string
   width: number
   height: number
+  caption?: string
+  collectionId?: string
   lettering?: Partial<NonNullable<EditorialPhoto['lettering']>>
 }
 
@@ -16,6 +18,7 @@ export function attachLabeledPartPhotos(
   details: Readonly<Record<string, LabeledPartPhotoDetails>> = {},
 ): NumberedStoryPart[] {
   const byPart = new Map<string, StoryPhoto[]>()
+  const byCollection = new Map<string, StoryPhoto[]>()
   const order = new Intl.Collator('en', { numeric: true })
   const labeled = Object.entries(files).map(([path, src]) => ({ path: withoutExtension(path), src }))
     .sort((left, right) => order.compare(left.path, right.path))
@@ -32,24 +35,32 @@ export function attachLabeledPartPhotos(
       : parts.find(({ number }) => number === partNumber)
     if (!part) continue
 
+    const { alt, width, height, lettering, caption: approvedCaption, collectionId } = details[stem] ?? {}
     // Keep four-digit years in labels such as October 2025.
-    const caption = stem.slice(label?.[0].length ?? 0).trim()
+    const caption = approvedCaption ?? stem.slice(label?.[0].length ?? 0).trim()
       .replace(/(?:\s*\(\d{1,3}\)|[\s–—_-]+\d{1,3})$/, '').trim()
     if (!caption) continue
 
     const fontSize = Math.min(15, 60 / Math.sqrt(caption.length))
-    const { alt, width, height, lettering } = details[stem] ?? {}
-    const photos = byPart.get(part.id) ?? []
+    const collection = part.memories.find((memory) => memory.type === 'gallery' && memory.id === collectionId)
+    const groups = collection ? byCollection : byPart
+    const key = collection ? part.id + '/' + collection.id : part.id
+    const photos = groups.get(key) ?? []
     photos.push({
       src, caption, alt: alt ?? caption, originalFraming: true,
       editorial: { width, height, lettering: { lines: [caption.toUpperCase()], size: fontSize + 'cqw', wrap: true, ...lettering } },
     })
-    byPart.set(part.id, photos)
+    groups.set(key, photos)
   }
 
   return parts.map((part) => {
     const photos = byPart.get(part.id)
-    return photos ? { ...part, photos: [...(part.photos ?? []), ...photos] } : part
+    const memories = part.memories.map((memory) => {
+      if (memory.type !== 'gallery') return memory
+      const uploads = byCollection.get(part.id + '/' + memory.id)
+      return uploads ? { ...memory, photos: [...memory.photos, ...uploads] } : memory
+    })
+    return { ...part, memories, photos: photos ? [...(part.photos ?? []), ...photos] : part.photos }
   })
 }
 

@@ -276,7 +276,7 @@ export const ourStory: {
               paragraphs: ['Mi-key and Larissa said "I Love You" together.'],
               photos: [storyPhotoAssets.iLoveYou],
             },
-            gallery('memorial-day', 'Memorial Day', 70),
+            gallery('memorial-day', 'Memorial Weekend', 70),
             gallery('summer', 'Summer', 80),
             gallery('more-memories', 'More Memories Together', 90),
           ],

@@ -42,7 +42,71 @@ export const labeledStoryPhotoDetails = {
     lettering: { lines: ['FALL', 'PICNIC'], anchor: 'right', size: '11.5cqw' },
   },
   'Part VI - Easter Weekend': {
+    collectionId: 'easter-weekend',
     width: 1600, height: 1200, alt: 'Mi-key and Larissa smiling beside a field on a cloudy day',
     lettering: { lines: ['EASTER', 'WEEKEND'], anchor: 'right', size: '12cqw' },
+  },
+  'Part VI - ICE': {
+    width: 1600, height: 1200, alt: 'Mi-key and Larissa smiling in winter coats in a courtyard with string lights',
+    lettering: { size: '15cqw' },
+  },
+  'Part VI - ICE 2': {
+    width: 1080, height: 1440, alt: 'Mi-key and Larissa bundled up beside blue-lit ice sculptures',
+    lettering: { size: '15cqw', anchor: 'right' },
+  },
+  'Part VI - Memorial Weekend': {
+    collectionId: 'memorial-day',
+    width: 1200, height: 1600, alt: 'Mi-key and Larissa standing together on a stone arch bridge',
+    lettering: { lines: ['MEMORIAL', 'WEEKEND'], size: '12cqw', top: '34%' },
+  },
+  'Part VI - Memorial Weekend 2': {
+    collectionId: 'memorial-day',
+    width: 1200, height: 1600, alt: 'Mi-key and Larissa taking a selfie on a path beside trees and tall grass',
+    lettering: { lines: ['MEMORIAL', 'WEEKEND'], size: '12cqw' },
+  },
+  'Part VI - Memorial Weekend 3': {
+    collectionId: 'memorial-day',
+    width: 1200, height: 1600, alt: 'Mi-key and Larissa standing on a rocky jetty beneath a clear blue sky',
+    lettering: { lines: ['MEMORIAL', 'WEEKEND'], size: '12cqw' },
+  },
+  'Part VI - Memorial Weekend 4': {
+    collectionId: 'memorial-day',
+    width: 1200, height: 1600, alt: 'Mi-key and Larissa sitting on rocks by the lake',
+    lettering: { lines: ['MEMORIAL', 'WEEKEND'], size: '12cqw' },
+  },
+  'Part VI - New Years': {
+    caption: "New Year's", collectionId: 'new-years',
+    width: 1200, height: 1600, alt: 'Mi-key and Larissa smiling in dress clothes against a brick wall',
+    lettering: { lines: ['NEW', "YEAR'S"], size: '14cqw' },
+  },
+  'Part VI - New Years 2': {
+    caption: "New Year's", collectionId: 'new-years',
+    width: 1200, height: 1600, alt: 'Mi-key and Larissa posing for a full-length portrait in front of a brick wall',
+    lettering: { lines: ["NEW YEAR'S"], size: '12cqw' },
+  },
+  'Part VI - Summer': {
+    collectionId: 'summer',
+    width: 1200, height: 1600, alt: 'Mi-key and Larissa smiling at a restaurant table set for dinner',
+    lettering: { size: '13cqw', top: '4%' },
+  },
+  'Part VI - Summer 2': {
+    collectionId: 'summer',
+    width: 1200, height: 1600, alt: 'Mi-key and Larissa standing by a wooden railing with a waterfall behind them',
+    lettering: { size: '15cqw' },
+  },
+  'Part VI - Summer 3': {
+    collectionId: 'summer',
+    width: 1600, height: 1200, alt: 'Mi-key and Larissa smiling on a bridge with a waterfall in the background',
+    lettering: { size: '15cqw' },
+  },
+  'Part VI - Valentines': {
+    caption: "Valentine's Day", collectionId: 'valentines-day',
+    width: 1600, height: 1200, alt: 'Mi-key and Larissa sharing a meal at White Castle with heart decorations around them',
+    lettering: { lines: ["VALENTINE'S", 'DAY'], anchor: 'right', size: '10.5cqw' },
+  },
+  'Part VI - Valentines Day 2': {
+    caption: "Valentine's Day", collectionId: 'valentines-day',
+    width: 1200, height: 1600, alt: 'Mi-key and Larissa standing next to a frozen lake',
+    lettering: { lines: ["VALENTINE'S", 'DAY'], size: '12cqw' },
   },
 } satisfies Record<string, LabeledPartPhotoDetails>
