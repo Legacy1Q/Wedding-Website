@@ -240,9 +240,10 @@ export const ourStory: {
               paragraphs: ['The two went on their first official date at Firebirds in Tysons Corner, Virginia.'],
             }),
             {
-              id: 'october-2025', title: 'October 2025', order: 20, type: 'editorial-photo', status: 'published',
-              photos: [storyPhotoAssets.october],
+              id: 'october-2025', title: 'Fall Picnic', order: 20, type: 'editorial-photo', status: 'published',
+              photos: [storyPhotoAssets.fallPicnic],
             },
+            gallery('fall-picnic', 'Fall Picnic', 25),
             {
               id: 'november-walmart', title: 'November Walmart 2025', order: 30, type: 'editorial-photo', status: 'published',
               photos: [storyPhotoAssets.walmart],

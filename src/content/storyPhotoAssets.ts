@@ -1,6 +1,6 @@
 import firstText from '../assets/story/growing-together/first-phone-call-text.webp'
 import firstCall from '../assets/story/growing-together/first-phone-call-redacted.webp'
-import october from '../assets/story/growing-together/october-2025.webp'
+import fallPicnic from '../assets/story/growing-together/october-2025.webp'
 import walmart from '../assets/story/growing-together/november-walmart-2025.webp'
 import birthday from '../assets/story/growing-together/larissa-birthday-2025.webp'
 import disneyPark from '../assets/story/growing-together/disney-2025-park.webp'
@@ -29,13 +29,13 @@ export const storyPhotoAssets = {
       screenshot: true,
     },
   },
-  october: {
-    src: october,
-    caption: 'OCTOBER 2025', shape: 'landscape',
+  fallPicnic: {
+    src: fallPicnic,
+    caption: 'Fall Picnic', shape: 'landscape',
     alt: 'Mi-key and Larissa making wide-eyed faces together in a field',
     editorial: {
       width: 960, height: 720,
-      lettering: { lines: ['OCTOBER', '2025'], size: '16cqw' },
+      lettering: { lines: ['FALL', 'PICNIC'], size: '16cqw' },
     },
   },
   walmart: {

@@ -6,6 +6,7 @@ export type LabeledPartPhotoDetails = {
   height: number
   caption?: string
   collectionId?: string
+  order?: number
   lettering?: Partial<NonNullable<EditorialPhoto['lettering']>>
 }
 
@@ -19,11 +20,15 @@ export function attachLabeledPartPhotos(
 ): NumberedStoryPart[] {
   const byPart = new Map<string, StoryPhoto[]>()
   const byCollection = new Map<string, StoryPhoto[]>()
-  const order = new Intl.Collator('en', { numeric: true })
-  const labeled = Object.entries(files).map(([path, src]) => ({ path: withoutExtension(path), src }))
-    .sort((left, right) => order.compare(left.path, right.path))
+  const filenames = new Intl.Collator('en', { numeric: true })
+  const labeled = Object.entries(files).map(([filename, src]) => {
+    const path = withoutExtension(filename)
+    const detailsForPhoto = details[path.slice(path.lastIndexOf('/') + 1)]
+    return { path, src, detailsForPhoto }
+  }).sort((left, right) => (left.detailsForPhoto?.order ?? 0) - (right.detailsForPhoto?.order ?? 0)
+    || filenames.compare(left.path, right.path))
 
-  for (const { path, src } of labeled) {
+  for (const { path, src, detailsForPhoto } of labeled) {
     const segments = path.split('/')
     const stem = segments.pop() ?? ''
     const label = /^Part\s+(\d+|[IVXLCDM]+)\s*[-–—_]\s*/i.exec(stem)
@@ -35,7 +40,7 @@ export function attachLabeledPartPhotos(
       : parts.find(({ number }) => number === partNumber)
     if (!part) continue
 
-    const { alt, width, height, lettering, caption: approvedCaption, collectionId } = details[stem] ?? {}
+    const { alt, width, height, lettering, caption: approvedCaption, collectionId } = detailsForPhoto ?? {}
     // Keep four-digit years in labels such as October 2025.
     const caption = approvedCaption ?? stem.slice(label?.[0].length ?? 0).trim()
       .replace(/(?:\s*\(\d{1,3}\)|[\s–—_-]+\d{1,3})$/, '').trim()
