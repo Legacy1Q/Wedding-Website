@@ -6,7 +6,7 @@ import flowersPhoto from '../assets/story/waiting-stage/Chapter II - Valentines 
 import { labeledStoryPhotoDetails } from './labeledStoryPhotoDetails'
 import { herProposalParagraphs, hisProposalParagraphs } from './proposalStory'
 import { attachLabeledPartPhotos, attachStoryPhotos } from './storyPhotoUploads'
-import { proposalPhotos, storyPhotoAssets } from './storyPhotoAssets'
+import { proposalLeadPhoto, proposalMemorialPhoto, proposalPhotos, storyPhotoAssets } from './storyPhotoAssets'
 
 export type EditorialPhoto = {
   width?: number
@@ -84,6 +84,7 @@ export type ProposalPerspective = {
 export type StoryProposalMemory = MemoryDetails & {
   type: 'proposal'
   photos?: readonly StoryPhoto[]
+  closingPhoto?: StoryPhoto
   perspectives: Readonly<Partial<Record<'his' | 'her', ProposalPerspective>>>
 }
 
@@ -289,7 +290,8 @@ export const ourStory: {
               id: 'proposal-perspectives', title: 'Proposal Perspectives', order: 10, status: 'published', type: 'proposal',
               date: { label: 'October 24, 2026', iso: '2026-10-24' },
               location: 'Highbanks Metro Park, at the wetlands dock',
-              photos: [{ ...engagementPhoto, caption: 'Engagement portrait' }, ...proposalPhotos],
+              photos: [proposalLeadPhoto, { ...engagementPhoto, caption: 'Engagement portrait' }, ...proposalPhotos],
+              closingPhoto: proposalMemorialPhoto,
               perspectives: {
                 his: {
                   title: 'His Perspective',
@@ -350,7 +352,7 @@ function hasContent(memory: StoryItem, preview: boolean) {
   if (memory.photos?.length) return true
   if (memory.type === 'gallery' || memory.type === 'editorial-photo' || memory.type === 'featured') return false
   if (memory.type === 'proposal') {
-    return Object.values(memory.perspectives).some((perspective) => showPerspective(perspective, preview))
+    return !!memory.closingPhoto || Object.values(memory.perspectives).some((perspective) => showPerspective(perspective, preview))
   }
   return hasStoryText(memory.paragraphs) || !!memory.quotes?.some(({ text }) => text.trim())
 }

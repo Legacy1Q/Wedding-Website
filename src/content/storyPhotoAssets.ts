@@ -98,14 +98,15 @@ export const storyPhotoAssets = {
   },
 } satisfies Record<string, StoryPhoto>
 
+export const proposalLeadPhoto = {
+  src: theProposal, caption: 'The proposal', shape: 'portrait',
+  alt: 'Mi-key kneeling and holding out an open box to Larissa on the wetlands dock',
+} satisfies StoryPhoto
+
 export const proposalPhotos = [
   {
     src: wetlandsOverlook, caption: 'At the wetlands overlook', shape: 'landscape',
     alt: 'Mi-key and Larissa smiling on the wooden overlook beside the wetland and fall trees',
-  },
-  {
-    src: theProposal, caption: 'The proposal', shape: 'portrait',
-    alt: 'Mi-key kneeling and holding out an open box to Larissa on the wetlands dock',
   },
   {
     src: theWatch, caption: 'The watch', shape: 'portrait',
@@ -131,8 +132,9 @@ export const proposalPhotos = [
     src: canoeUnderTheBridge, caption: 'Under the bridge lights', shape: 'landscape',
     alt: 'A black-and-white photo of the couple in a canoe beneath a lit bridge',
   },
-  {
-    src: familyRemembrance, caption: 'Remembering family', shape: 'portrait',
-    alt: 'Mi-key and Larissa standing beside flowers and a framed portrait at a memorial service',
-  },
 ] satisfies readonly StoryPhoto[]
+
+export const proposalMemorialPhoto = {
+  src: familyRemembrance, caption: 'In Remembrance of Mama Kit Seeley', shape: 'portrait',
+  alt: 'Mi-key and Larissa standing beside flowers and a framed portrait at a memorial service',
+} satisfies StoryPhoto
