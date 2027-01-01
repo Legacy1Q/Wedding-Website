@@ -26,18 +26,22 @@ export const labeledStoryPhotoDetails = {
     lettering: { lines: ['TOP GOLF'], anchor: 'right', size: '13cqw' },
   },
   'Part V - Disney 2025': {
+    collectionId: 'disney-2025',
     width: 1600, height: 1200, alt: 'Mi-key and Larissa watching a fireworks show with a crowd',
     lettering: { lines: ['DISNEY', '2025'], size: '14cqw' },
   },
   'Part V - Fall Picnic': {
+    collectionId: 'fall-picnic',
     width: 1080, height: 1440, alt: 'Mi-key and Larissa with cups of ice cream in a car',
     lettering: { lines: ['FALL', 'PICNIC'], anchor: 'right', size: '13cqw' },
   },
   'Part V - Fall Picnic 2': {
+    collectionId: 'fall-picnic',
     width: 1600, height: 1200, alt: 'Mi-key and Larissa taking a selfie in a field under a cloudy sky',
     lettering: { lines: ['FALL', 'PICNIC'], anchor: 'right', size: '13cqw' },
   },
   'Part V - Fall Picnic 3': {
+    collectionId: 'fall-picnic',
     width: 994, height: 752, alt: 'Mi-key and Larissa seated below a Sunday school picnic sign',
     lettering: { lines: ['FALL', 'PICNIC'], anchor: 'right', size: '11.5cqw' },
   },
@@ -47,12 +51,14 @@ export const labeledStoryPhotoDetails = {
     lettering: { lines: ['EASTER', 'WEEKEND'], anchor: 'right', size: '12cqw' },
   },
   'Part VI - ICE': {
+    caption: 'ICE! Gaylord Event', collectionId: 'new-years', order: 1,
     width: 1600, height: 1200, alt: 'Mi-key and Larissa smiling in winter coats in a courtyard with string lights',
-    lettering: { size: '15cqw' },
+    lettering: { lines: ['ICE!', 'GAYLORD EVENT'], size: '10cqw', inset: '5%', top: '4%' },
   },
   'Part VI - ICE 2': {
+    caption: 'ICE! Gaylord Event', collectionId: 'new-years', order: 1,
     width: 1080, height: 1440, alt: 'Mi-key and Larissa bundled up beside blue-lit ice sculptures',
-    lettering: { size: '15cqw', anchor: 'right' },
+    lettering: { lines: ['ICE!', 'GAYLORD EVENT'], size: '10cqw', anchor: 'right', inset: '5%', top: '4%' },
   },
   'Part VI - Memorial Weekend': {
     collectionId: 'memorial-day',
