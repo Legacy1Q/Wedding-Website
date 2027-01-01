@@ -19,10 +19,21 @@ export function TravelAccommodations() {
                 <h3>{name}</h3>
                 <p>{address}</p>
                 {distance && <p>{distance} from the venue</p>}
-                {roomBlock && <p>{roomBlock}</p>}
+                {roomBlock && (
+                  <>
+                    <p>A wedding block of {roomBlock.rooms} rooms is available for {roomBlock.stayDates}.</p>
+                    <p>Book by <strong><time dateTime={roomBlock.deadline.iso}>{roomBlock.deadline.label}</time></strong> with group code <strong>{roomBlock.groupCode}</strong>.</p>
+                  </>
+                )}
                 <div className="hotel-actions">
-                  <a className="hotel-booking home-card-action" href={website} aria-label={`View hotel: ${name}`}>
-                    View hotel <span className="home-arrow" aria-hidden="true">↗</span>
+                  {roomBlock && (
+                    <a className="hotel-booking home-card-action" href={roomBlock.reservationUrl}
+                      aria-label={`Book the wedding room block at ${name}`}>
+                      Book the wedding room block <span className="home-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  <a className={roomBlock ? undefined : 'hotel-booking home-card-action'} href={website} aria-label={`View hotel: ${name}`}>
+                    View hotel {!roomBlock && <span className="home-arrow" aria-hidden="true">↗</span>}
                   </a>
                   {directionsUrl && <a href={directionsUrl} aria-label={`Directions to ${name}`}>Directions</a>}
                 </div>

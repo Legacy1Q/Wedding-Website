@@ -2,7 +2,7 @@ import { wedding } from '../content/wedding'
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" id="wedding-contacts">
       <span className="footer-heart" aria-hidden="true">♡</span>
       <p className="footer-names">{wedding.groom} &amp; {wedding.bride}</p>
       <div className="footer-contacts">

@@ -5,13 +5,15 @@ import { RsvpProgress } from '../components/RsvpProgress'
 import { rsvpIsClosed, prepareRsvpSubmission } from './submission'
 import type { Adult, RsvpDraft } from './submission'
 import { RsvpSummary } from './RsvpSummary'
-import { liveRsvpEnabled, submitLiveRsvp } from './liveSubmission'
+import { liveRsvpEnabled, liveRsvpIsConfigured, submitLiveRsvp } from './liveSubmission'
 import { TurnstileChallenge } from './TurnstileChallenge'
 
 const emptyAdult: Adult = { firstName: '', lastName: '', attendance: '', dietary: '' }
 const headings = ['Guest Information', 'Children', 'Contact Information', 'Review RSVP', 'Thank you for responding'] as const
+const previewRsvp = import.meta.env.DEV && !liveRsvpEnabled
 
 export function RsvpForm() {
+  const [available] = useState(() => previewRsvp || (liveRsvpEnabled && liveRsvpIsConfigured()))
   const [step, setStep] = useState(0)
   const [draft, setDraft] = useState<RsvpDraft>({
     adults: [emptyAdult],
@@ -173,7 +175,16 @@ export function RsvpForm() {
     return (
       <section className="rsvp-panel rsvp-invitation" aria-labelledby="rsvp-closed">
         <h2 id="rsvp-closed" ref={heading} tabIndex={-1}>RSVPs are closed</h2>
-        <p>Please contact Michael or Larissa using the details in the footer if you need help.</p>
+        <p>Please <a href="#wedding-contacts">contact Michael or Larissa</a> if you need help.</p>
+      </section>
+    )
+  }
+
+  if (!available) {
+    return (
+      <section className="rsvp-panel rsvp-invitation" aria-labelledby="rsvp-unavailable">
+        <h2 id="rsvp-unavailable">Online RSVPs are currently unavailable</h2>
+        <p>Please <a href="#wedding-contacts">contact Michael or Larissa</a> to send your response.</p>
       </section>
     )
   }
@@ -187,11 +198,13 @@ export function RsvpForm() {
             <span className={`rsvp-confirmation-mark${response.adults.some((adult) => adult.attendance === 'accepted') || response.attendingChildren > 0 ? ' rsvp-confirmation-mark--attending' : ''}`} aria-hidden="true">✓</span>
           )}
           <h2 id="rsvp-step-title" ref={heading} tabIndex={-1}>{headings[step]}</h2>
-          <p className="rsvp-demo">
-            {liveRsvpEnabled
-              ? 'Development test. Use fictional guest information.'
-              : 'Preview only. Use sample information. Responses and emails are simulated.'}
-          </p>
+          {import.meta.env.DEV && (
+            <p className="rsvp-demo">
+              {previewRsvp
+                ? 'Preview only. Use sample information. Responses and emails are simulated.'
+                : 'Development test. Use fictional guest information.'}
+            </p>
+          )}
 
           {step === 4 && response ? (
             <>
@@ -199,8 +212,8 @@ export function RsvpForm() {
               <div className="rsvp-detail-card rsvp-confirmation-note">
                 {receipt ? (
                   <>
-                    <p>Your response was received and is pending review.</p>
-                    <p>Please contact Michael or Larissa if you need to make a change.</p>
+                    <p>We received your RSVP.</p>
+                    <p>Please <a href="#wedding-contacts">contact Michael or Larissa</a> if you need to make a change.</p>
                   </>
                 ) : (
                   <>

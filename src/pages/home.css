@@ -122,6 +122,40 @@
 
 .wedding-countdown dd span { display: block; }
 
+.wedding-events {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+  max-width: 56rem;
+  margin: 1rem auto 0;
+}
+
+.wedding-event {
+  flex: 1 1 17rem;
+  max-width: 26rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--home-border);
+  border-radius: .9rem;
+  background: var(--home-paper);
+}
+
+.wedding-event h3 { margin: 0; font: 500 1.35rem/1.25 var(--font-heading); }
+.wedding-event a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: .65rem;
+  padding: .45rem .8rem;
+  border-radius: .45rem;
+  background: var(--navy);
+  color: var(--white);
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.wedding-event a:is(:hover, :focus-visible) { background: var(--home-teal); }
+
 .guest-links,
 .travel {
   padding: var(--home-section-padding);
