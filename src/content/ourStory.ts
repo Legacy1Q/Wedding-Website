@@ -6,7 +6,7 @@ import flowersPhoto from '../assets/story/waiting-stage/Chapter II - Valentines 
 import { labeledStoryPhotoDetails } from './labeledStoryPhotoDetails'
 import { herProposalParagraphs, hisProposalParagraphs } from './proposalStory'
 import { attachLabeledPartPhotos, attachStoryPhotos } from './storyPhotoUploads'
-import { storyPhotoAssets } from './storyPhotoAssets'
+import { proposalPhotos, storyPhotoAssets } from './storyPhotoAssets'
 
 export type EditorialPhoto = {
   width?: number
@@ -289,7 +289,7 @@ export const ourStory: {
               id: 'proposal-perspectives', title: 'Proposal Perspectives', order: 10, status: 'published', type: 'proposal',
               date: { label: 'October 24, 2026', iso: '2026-10-24' },
               location: 'Highbanks Metro Park, at the wetlands dock',
-              photos: [{ ...engagementPhoto, caption: 'Engagement portrait' }],
+              photos: [{ ...engagementPhoto, caption: 'Engagement portrait' }, ...proposalPhotos],
               perspectives: {
                 his: {
                   title: 'His Perspective',
