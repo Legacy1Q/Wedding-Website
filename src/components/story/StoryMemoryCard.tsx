@@ -18,7 +18,7 @@ export function StoryMemoryCard({ memory }: { memory: StoryMemory }) {
   return (
     <article className="story-milestone-card" data-memory-type={type}>
       {date && <p className="story-kicker"><StoryDate date={date} /></p>}
-      <h3>{title}</h3>
+      <h4>{title}</h4>
       {location && <p className="story-location">{location}</p>}
       {memory.status === 'draft' && <p className="story-kicker story-draft-status">Draft memory</p>}
       {paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}

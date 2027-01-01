@@ -1,10 +1,12 @@
 # Editing Our Story
 
-Edit `src/content/ourStory.ts` and run `npm run dev`. Open `/our-story` to see the public layout, or `/our-story?preview` in Vite development to view draft chapters and memories.
+Edit `src/content/ourStory.ts` and run `npm run dev`. Open `/our-story` for the public layout or `/our-story?preview` in Vite development to see draft content.
 
-## Add a memory
+## Add a year, part, or memory
 
-Find the timeline chapter's `memories` array and add one entry. Use a new stable ID and assign an `order` between the surrounding entries. Ordering follows the numbers, and dates are displayed as written.
+Add a year with a stable `id`, a display `label`, an `order`, and a `parts` array. Each part has its own stable `id`, `title`, `order`, `status`, and `memories`. Parts can include an `introduction` and an ivory or seafoam `background`. The page derives continuous Roman numerals across years and alternates ordinary cards across the timeline. Gallery, featured, and proposal items span both columns. On mobile the cards follow the same reading order along the left timeline.
+
+Give each memory a unique ID and use an `order` between neighboring items. Dates appear as written and do not control the order.
 
 ```ts
 {
@@ -18,26 +20,22 @@ Find the timeline chapter's `memories` array and add one entry. Use a new stable
 }
 ```
 
-Use an ISO date such as `2025-03-21` for an exact date. The `label` can stand on its own for a partial date or phrase. For a date range, add `end: { label, iso }` to the date object. Optional fields include `location`, `quotes` and `photos`. A quote has `text` and can include `speaker` and `reference`. Choose `standard`, `prayer`, `photo`, `letter`, or `dialogue` for the card's treatment. Change `status` to `published` once it is ready. The timeline extends, places the milestone, and alternates the card automatically.
+Use `date.end: { label, iso }` for a date range. Other fields include `location`, `quotes` with optional speaker or scripture references, and `photos`. Card treatments include `standard`, `prayer`, `photo`, `letter`, `dialogue`, and `editorial-photo`. Use `gallery` for a standalone collection or `featured` for a full-width milestone. Publish the memory when it is ready. Empty collections stay hidden until they have photos.
 
-## Add a photograph
+## Add photographs
 
-For titled uploads, add a JPG, PNG, WebP, or AVIF to `src/assets/our-story`. For example, `Chapter III - First Letter.jpg` goes on the existing Her First Letter card and shows “First Letter” below the photo. An optional ` -- ` separates the card title from a different caption, as in `Chapter III - First Letter -- Our keepsake.jpg`. Files with a chapter number and no matching card appear as captioned photos after the existing memories in that chapter. A uniquely matching title can omit the chapter prefix. Other photos without a chapter go into More Memories Together. Save HEIF images as JPG or WebP before uploading them to this folder.
-
-Place a JPG or WebP in `src/assets` and import it at the top of `src/content/ourStory.ts`. Add it to a `photos` array on a memory, the gallery, the faith section, the proposal, or an individual proposal perspective:
+Enter web-ready photos in the relevant memory's `photos` array. Import each file from `src/assets` and give it meaningful alt text. For example:
 
 ```ts
 photos: [{ src: firstVisitPhoto, alt: 'Describe what is in the photo', caption: 'Optional caption', shape: 'landscape' }]
 ```
 
-Choose `portrait`, `landscape`, or `square`. Gallery photos also support optional `date` and `location`. Set a photo as the faith chapter's `backdrop` when you want it behind the testimony. A letter photo is fitted inside its frame to keep the whole page visible.
+Photos support `portrait`, `landscape`, or `square` framing, plus optional `date` and `location` in the gallery. Use `originalFraming: true` to keep the whole image visible. Letter cards use the stationery frame. The approved title overlays, aspect ratios, and foreground cutout live in `src/content/storyPhotoAssets.ts`. An `editorial` photo can specify width, height, crop, caption lines, anchor, font size, and an aligned transparent WebP foreground. Set `screenshot: true` within `editorial` to put the caption above an uncropped image.
 
-## Add a Chapter VI photo
+Titled uploads in `src/assets/our-story` can use names like `Part III - First Letter -- Our keepsake.jpg`. The part prefix targets the part, the title attaches to an existing memory or gallery, and the optional text after ` -- ` supplies the caption. Legacy `Chapter III` prefixes still work. Unmatched titled uploads appear as a gallery inside the relevant part. Unassigned photos go into **More Memories Together**. Use JPG, PNG, WebP, or AVIF and keep private originals outside `src/assets`. Permanently redact sensitive pixels and strip metadata before adding a screenshot.
 
-Put a web-ready image in `src/assets/story/growing-together` and import it in `src/content/growingTogether.ts`. Add an entry in `growingTogetherPhotos` with a unique `id`, numeric `order`, `src`, `caption`, `alt`, and the image's `width` and `height`. The desktop layout alternates sides by order and keeps the `featured` I LOVE YOU photo last. For a caption inside the image, use `lettering` to set the line breaks, anchor, and size. An optional `framing` sets the crop and `lettering.foreground` accepts a transparent WebP aligned to the source photo. Use `screenshot: true` for a full-height screenshot with its caption above. Strip metadata and permanently cover any private information in the image pixels before adding a screenshot to the site. Chapter VI filenames in the general upload folder appear in More Memories Together.
+## Edit the proposal or closing sections
 
-## Add or publish a chapter
+The proposal is a memory in Part VII. Its first photo appears above the perspective cards. Add approved proposal-day photographs to the `photos` array and keep captions accurate. Edit the story paragraphs independently in `src/content/proposalStory.ts`. The perspective records in `ourStory.ts` support an optional portrait, excerpt, photographs, and signature. Each perspective can be published independently.
 
-Add a section with its own `id`, `title`, `order`, `status`, and `type`. Use `type: 'timeline'` with a `memories` array to extend the neighboring timeline. An optional `introduction` holds paragraphs, and `background` can set ivory or seafoam. The page generates Roman numerals by sorted order, skips the gallery, and reserves chapter numbers for drafts. The first gallery follows Chapter V. The second gallery slot follows Chapter VI and is a draft until more photos are available.
-
-For the faith chapter, add approved `paragraphs`, `scriptures` (quotes with references), and any photos. The proposal chapter supports its own `date`, `location` and `photos`. The first proposal photo leads the section above both perspectives. Edit Michael’s and Larissa’s paragraphs separately in `src/content/proposalStory.ts`. Edit each preview’s `name`, `excerpt`, and optional `portrait` in `perspectives.his` or `perspectives.her`. Its `photos` and optional `signature` appear in the shared reader when that story is open. The first story paragraph is the default excerpt when `excerpt` is omitted. Each perspective has its own publication status. Publish the proposal chapter when it is ready. The production page hides drafts and empty entries. Content in this file is repository content, so keep private working drafts in a separate private document.
+The faith and closing sections are in `closingSections`. Use the faith section for approved paragraphs, scripture references, and photos. It also supports a backdrop. Publish these sections when the content is ready.
