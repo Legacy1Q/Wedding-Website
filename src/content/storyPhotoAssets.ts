@@ -1,0 +1,90 @@
+import firstText from '../assets/story/growing-together/first-phone-call-text.webp'
+import firstCall from '../assets/story/growing-together/first-phone-call-redacted.webp'
+import october from '../assets/story/growing-together/october-2025.webp'
+import walmart from '../assets/story/growing-together/november-walmart-2025.webp'
+import birthday from '../assets/story/growing-together/larissa-birthday-2025.webp'
+import disneyPark from '../assets/story/growing-together/disney-2025-park.webp'
+import disneyRide from '../assets/story/growing-together/disney-2025-ride.webp'
+import iLoveYou from '../assets/story/growing-together/i-love-you.webp'
+import iLoveYouSmall from '../assets/story/growing-together/i-love-you-small.webp'
+import iLoveYouForeground from '../assets/story/growing-together/i-love-you-foreground.webp'
+import type { StoryPhoto } from './ourStory'
+
+export const storyPhotoAssets = {
+  firstText: {
+    src: firstText,
+    caption: 'FIRST PHONE CALL (TEXT)', shape: 'portrait',
+    alt: 'A screenshot of their first text exchange, starting with “Guess who??”',
+    editorial: {
+      width: 946, height: 2048,
+      screenshot: true,
+    },
+  },
+  firstCall: {
+    src: firstCall,
+    caption: 'FIRST PHONE CALL', shape: 'portrait',
+    alt: 'The first phone call screen with the call duration visible and the phone number covered',
+    editorial: {
+      width: 921, height: 2048,
+      screenshot: true,
+    },
+  },
+  october: {
+    src: october,
+    caption: 'OCTOBER 2025', shape: 'landscape',
+    alt: 'Mi-key and Larissa making wide-eyed faces together in a field',
+    editorial: {
+      width: 960, height: 720,
+      lettering: { lines: ['OCTOBER', '2025'], size: '16cqw' },
+    },
+  },
+  walmart: {
+    src: walmart,
+    caption: 'NOVEMBER WALMART 2025', shape: 'portrait',
+    alt: 'Mi-key and Larissa smiling together in a Walmart aisle',
+    editorial: {
+      width: 960, height: 1280,
+      framing: { ratio: '1 / 1', position: 'center 52%' },
+      lettering: { lines: ['NOVEMBER', 'WALMART', '2025'], anchor: 'right', inset: '5%', size: '12.5cqw' },
+    },
+  },
+  birthday: {
+    src: birthday,
+    caption: "LARISSA'S B-DAY 2025", shape: 'landscape',
+    alt: 'Mi-key and Larissa standing in winter coats outside on Larissa’s birthday',
+    editorial: {
+      width: 960, height: 720,
+      lettering: { lines: ["LARISSA'S", 'B-DAY', '2025'], size: '12cqw', top: '5%' },
+    },
+  },
+  disneyPark: {
+    src: disneyPark,
+    caption: 'DISNEY 2025', shape: 'portrait',
+    alt: 'Mi-key and Larissa in matching Disney shirts in front of a blue-roofed pavilion',
+    editorial: {
+      width: 960, height: 1280,
+      framing: { ratio: '4 / 3', position: 'center 48%' },
+      lettering: { lines: ['DISNEY', '2025'], size: '15cqw' },
+    },
+  },
+  disneyRide: {
+    src: disneyRide,
+    caption: 'DISNEY 2025', shape: 'portrait',
+    alt: 'Mi-key and Larissa wearing matching yellow glasses on a Disney ride',
+    editorial: {
+      width: 720, height: 1280,
+      framing: { ratio: '4 / 3', position: 'center 43%' },
+      lettering: { lines: ['DISNEY', '2025'], size: '14.5cqw' },
+    },
+  },
+  iLoveYou: {
+    src: iLoveYou,
+    caption: 'I LOVE YOU', shape: 'landscape',
+    alt: 'Mi-key and Larissa smiling across a restaurant table',
+    date: 'May 22, 2026',
+    editorial: {
+      width: 1600, height: 720, smallSource: iLoveYouSmall,
+      lettering: { lines: ['I LOVE YOU'], anchor: 'center', top: '4%', size: '12.5cqw', foreground: iLoveYouForeground },
+    },
+  },
+} satisfies Record<string, StoryPhoto>

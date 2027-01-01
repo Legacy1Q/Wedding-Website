@@ -20,8 +20,11 @@ export function useStoryTimelineProgress<T extends HTMLElement>() {
 
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
+    const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(schedule)
+    resize?.observe(journey)
     schedule()
     return () => {
+      resize?.disconnect()
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       window.cancelAnimationFrame(frame)

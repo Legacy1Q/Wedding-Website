@@ -1,10 +1,10 @@
 import { useId, useRef, useState } from 'react'
-import type { StoryChapter } from '../../content/ourStory'
+import type { StoryProposalMemory } from '../../content/ourStory'
 import { showPerspective } from '../../content/ourStory'
 import { StoryPicture } from './StoryPicture'
 
 type Side = 'his' | 'her'
-type Perspectives = Extract<StoryChapter, { type: 'proposal' }>['perspectives']
+type Perspectives = StoryProposalMemory['perspectives']
 type Selection = { side: Side; open: boolean }
 
 export function StoryProposalPerspectives({ perspectives, preview }: { perspectives: Perspectives; preview: boolean }) {
@@ -47,7 +47,7 @@ export function StoryProposalPerspectives({ perspectives, preview }: { perspecti
 
           return (
             <article key={side} className="story-perspective-preview" data-perspective={side} data-story-reveal>
-              <h3>{perspective.title}</h3>
+              <h4>{perspective.title}</h4>
               <p className="story-perspective-name">{perspective.name}</p>
               {perspective.portrait && (
                 <div className="story-perspective-portrait"><StoryPicture photo={perspective.portrait} /></div>
@@ -69,7 +69,7 @@ export function StoryProposalPerspectives({ perspectives, preview }: { perspecti
           {selected && (
             <article className="story-perspective-reader" data-perspective={selected.side}>
               <div className="story-perspective-reader-copy" key={selected.side}>
-                <h3 id={headingId}>{selected.perspective.name}’s Proposal Story</h3>
+                <h4 id={headingId}>{selected.perspective.name}’s Proposal Story</h4>
                 {selected.perspective.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
                 {!!selected.perspective.photos?.length && (
                   <div className="story-feature-photos">

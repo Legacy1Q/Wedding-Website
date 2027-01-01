@@ -4,9 +4,10 @@ import type { StoryPhoto } from '../../content/ourStory'
 
 type OpenPhoto = (index: number, button: HTMLButtonElement) => void
 
-export function StoryGallery({ photos, renderPhotos, lightboxClass }: {
+export function StoryGallery({ photos, renderPhotos, className, lightboxClass }: {
   photos: readonly StoryPhoto[]
   renderPhotos?: (openPhoto: OpenPhoto) => ReactNode
+  className?: string
   lightboxClass?: string
 }) {
   const [active, setActive] = useState<number | null>(null)
@@ -39,7 +40,7 @@ export function StoryGallery({ photos, renderPhotos, lightboxClass }: {
 
   return (
     <>
-      {renderPhotos ? renderPhotos(openPhoto) : <ul className="story-gallery">
+      {renderPhotos ? renderPhotos(openPhoto) : <ul className={className ? 'story-gallery ' + className : 'story-gallery'}>
         {photos.map((item, index) => (
           <li key={index} data-story-reveal>
             <figure>

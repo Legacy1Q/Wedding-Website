@@ -1,33 +1,92 @@
+import type { NumberedStoryPart, StoryItem, StoryYear } from '../../content/ourStory'
 import { useStoryTimelineProgress } from '../../lib/useStoryTimelineProgress'
-import type { TimelineChapter } from '../../content/ourStory'
-import { StoryChapterHeading } from './StoryChapterHeading'
 import { StoryGallery } from './StoryGallery'
-import { StoryMemoryCard } from './StoryMemoryCard'
+import { StoryHeading } from './StoryHeading'
+import { StoryMemoryCard, StoryQuotation } from './StoryMemoryCard'
+import { StoryFeaturedPhoto, StoryMemoryPhotos } from './StoryPhotoMemories'
+import { StoryDate } from './StoryPicture'
+import { StoryProposalPerspectives } from './StoryProposalPerspectives'
 
-export type NumberedTimelineChapter = TimelineChapter & { number: string }
+function StoryTimelineItem({ memory, preview }: { memory: StoryItem; preview: boolean }) {
+  switch (memory.type) {
+    case 'editorial-photo':
+      return (
+        <div className="story-milestone-card story-photo-milestone">
+          <StoryMemoryPhotos photos={memory.photos} />
+          {memory.date && <p className="story-kicker"><StoryDate date={memory.date} /></p>}
+          {memory.location && <p className="story-location">{memory.location}</p>}
+          {memory.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+        </div>
+      )
+    case 'gallery':
+      return (
+        <div className="story-timeline-gallery">
+          <h4>{memory.title}</h4>
+          {memory.date && <p className="story-kicker"><StoryDate date={memory.date} /></p>}
+          {memory.location && <p className="story-location">{memory.location}</p>}
+          {memory.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          {memory.quotes?.map((quote, index) => <StoryQuotation quote={quote} key={index} className="story-memory-quote" />)}
+          <StoryMemoryPhotos photos={memory.photos} />
+        </div>
+      )
+    case 'featured':
+      return <StoryFeaturedPhoto memory={memory} />
+    case 'proposal':
+      return (
+        <div className="story-timeline-proposal">
+          {(memory.date || memory.location) && (
+            <p className="story-location">
+              {memory.date && <StoryDate date={memory.date} />}
+              {memory.date && memory.location && ' · '}{memory.location}
+            </p>
+          )}
+          {memory.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          {!!memory.photos?.length && <StoryGallery photos={memory.photos} className="story-proposal-photo" />}
+          <StoryProposalPerspectives perspectives={memory.perspectives} preview={preview} />
+        </div>
+      )
+    default:
+      return <StoryMemoryCard memory={memory} />
+  }
+}
 
-export function StoryTimeline({ chapters, startIndex }: { chapters: readonly NumberedTimelineChapter[]; startIndex: number }) {
+type VisibleYear = Omit<StoryYear, 'parts'> & { parts: readonly NumberedStoryPart[] }
+
+export function StoryTimeline({ years, preview }: { years: readonly VisibleYear[]; preview: boolean }) {
   const timeline = useStoryTimelineProgress<HTMLDivElement>()
-  const memoryPositions = new Map(chapters.flatMap(({ id, memories }) =>
-    memories.map((memory) => `${id}:${memory.id}`)).map((key, index) => [key, startIndex + index]))
+  let ordinaryIndex = 0
+  let partIndex = 0
 
   return (
     <div className="story-timeline" ref={timeline}>
-      {chapters.map(({ id, number, title, background, introduction, memories, chapterPhotos, status }, index) => (
-        <section key={id} className="story-timeline-chapter story-section"
-          data-surface={background ?? (index % 2 === 0 ? 'ivory' : 'seafoam')} aria-labelledby={id}>
-          <StoryChapterHeading id={id} number={number} title={title} introduction={introduction} draft={status === 'draft'} />
-          <ol className="story-memories" role="list">
-            {memories.map((memory) => (
-              <li className="story-milestone" data-side={(memoryPositions.get(`${id}:${memory.id}`) ?? 0) % 2 ? 'right' : 'left'}
-                key={memory.id} data-story-reveal>
-                <StoryMemoryCard memory={memory} />
-              </li>
-            ))}
-          </ol>
-          {!!chapterPhotos?.length && (
-            <div className="story-chapter-photos"><StoryGallery photos={chapterPhotos} /></div>
-          )}
+      {years.map((year) => (
+        <section key={year.id} className="story-year" aria-labelledby={year.id}>
+          <div className="story-year-heading story-section">
+            <StoryHeading id={year.id} title={year.label} />
+          </div>
+          {year.parts.map((part) => {
+            const defaultSurface = partIndex++ % 2 === 0 ? 'ivory' : 'seafoam'
+            return (
+              <section key={part.id} className="story-timeline-part story-section"
+                data-surface={part.background ?? defaultSurface} aria-labelledby={part.id}>
+                <StoryHeading id={part.id} title={part.title} number={part.number}
+                  introduction={part.introduction} draft={part.status === 'draft'} />
+                <ol className="story-memories" role="list">
+                  {part.memories.map((memory) => {
+                    const wide = memory.type === 'gallery' || memory.type === 'featured' || memory.type === 'proposal'
+                    const side = wide ? undefined : (ordinaryIndex++ % 2 ? 'right' : 'left')
+                    return (
+                      <li key={memory.id} id={memory.id} className="story-milestone"
+                        data-side={side} data-layout={wide ? memory.type : undefined}
+                        data-editorial={memory.type === 'editorial-photo' || undefined} data-story-reveal>
+                        <StoryTimelineItem memory={memory} preview={preview} />
+                      </li>
+                    )
+                  })}
+                </ol>
+              </section>
+            )
+          })}
         </section>
       ))}
     </div>
