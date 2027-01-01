@@ -392,7 +392,11 @@
 .story-scripture figcaption { margin-top: .6rem; color: var(--seafoam); }
 
 .story-proposal-photo.story-gallery { max-width: 48rem; margin: 1.4rem auto 0; }
-.story-proposal-photo.story-gallery > li:first-child { grid-column: 1 / -1; width: 100%; }
+.story-proposal-photo.story-gallery > li:first-child {
+  grid-column: 1 / -1;
+  width: min(100%, 33rem);
+  margin-inline: auto;
+}
 .story-proposal-photo.story-gallery:has(> li:only-child) { grid-template-columns: minmax(0, 33rem); }
 .story-proposal-photo img { object-position: center 38%; }
 .story-dark .story-feature-photos figcaption { color: var(--seafoam); }
