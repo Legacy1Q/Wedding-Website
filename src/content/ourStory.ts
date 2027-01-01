@@ -3,13 +3,14 @@ import firstVisitPhoto from '../assets/story/first-visit-and-letter/Chapter III 
 import firstLetterPhoto from '../assets/story/first-visit-and-letter/Chapter III - First Letter.jpg'
 import firstWalkPhoto from '../assets/story/first-visit-and-letter/Chapter III - First walk.jpg'
 import flowersPhoto from '../assets/story/waiting-stage/Chapter II - Valentines flowers .jpg'
+import { labeledStoryPhotoDetails } from './labeledStoryPhotoDetails'
 import { herProposalParagraphs, hisProposalParagraphs } from './proposalStory'
-import { attachStoryPhotos } from './storyPhotoUploads'
+import { attachLabeledPartPhotos, attachStoryPhotos } from './storyPhotoUploads'
 import { storyPhotoAssets } from './storyPhotoAssets'
 
 export type EditorialPhoto = {
-  width: number
-  height: number
+  width?: number
+  height?: number
   screenshot?: boolean
   smallSource?: string
   framing?: { ratio: string; position: string }
@@ -19,6 +20,7 @@ export type EditorialPhoto = {
     inset?: string
     top?: string
     size: string
+    wrap?: boolean
     foreground?: string
   }
 }
@@ -92,6 +94,7 @@ export type StoryPart = StoryEntry & {
   introduction?: readonly string[]
   background?: 'ivory' | 'seafoam'
   memories: readonly StoryItem[]
+  photos?: readonly StoryPhoto[]
 }
 
 export type NumberedStoryPart = StoryPart & { number: string }
@@ -273,7 +276,7 @@ export const ourStory: {
               paragraphs: ['Mi-key and Larissa said "I Love You" together.'],
               photos: [storyPhotoAssets.iLoveYou],
             },
-            gallery('memorial-day', 'Memorial Day', 70),
+            gallery('memorial-day', 'Memorial Weekend', 70),
             gallery('summer', 'Summer', 80),
             gallery('more-memories', 'More Memories Together', 90),
           ],
@@ -357,6 +360,12 @@ const uploadedPhotos = import.meta.glob<string>('../assets/our-story/**/*.{jpg,j
   query: '?url',
 })
 
+const labeledPartPhotos = import.meta.glob<string>('../assets/story/part-photos/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
+
 export function storyYears(years: readonly StoryYear[], preview = false) {
   let partNumber = 0
   const numbered = [...years].sort((left, right) => left.order - right.order).map((year) => ({
@@ -365,7 +374,9 @@ export function storyYears(years: readonly StoryYear[], preview = false) {
       ...part, number: romanNumeral(++partNumber),
     })),
   }))
-  const parts = attachStoryPhotos(numbered.flatMap((year) => year.parts), uploadedPhotos)
+  const parts = attachLabeledPartPhotos(
+    attachStoryPhotos(numbered.flatMap((year) => year.parts), uploadedPhotos), labeledPartPhotos, labeledStoryPhotoDetails,
+  )
   const partsById = new Map(parts.map((part) => [part.id, part]))
 
   return numbered.map((year) => ({
@@ -378,7 +389,7 @@ export function storyYears(years: readonly StoryYear[], preview = false) {
           .filter((memory) => (preview || memory.status === 'published') && hasContent(memory, preview))
           .sort((left, right) => left.order - right.order),
       }
-    }).filter((part) => (preview || part.status === 'published') && part.memories.length > 0),
+    }).filter((part) => (preview || part.status === 'published') && (part.memories.length > 0 || !!part.photos?.length)),
   })).filter((year) => year.parts.length > 0)
 }
 

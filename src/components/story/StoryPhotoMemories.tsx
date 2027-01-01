@@ -16,10 +16,12 @@ function PhotoButton({ photo, onOpen }: {
     '--story-photo-letter-top': lettering?.top ?? '6%',
     '--story-photo-letter-size': lettering?.size ?? '12cqw',
   } as CSSProperties
+  const label = photo.caption && photo.caption !== photo.alt ? photo.caption + ' — ' + photo.alt : photo.alt
 
   return (
     <button type="button" className="story-photo-button" style={frameStyle}
-      aria-label={'Enlarge photo: ' + (photo.caption ? photo.caption + ' — ' : '') + photo.alt}
+      data-natural-framing={photo.originalFraming && !framing || undefined}
+      aria-label={'Enlarge photo: ' + label}
       onClick={(event) => onOpen(event.currentTarget)}>
       <img src={photo.src} alt={photo.alt} width={width} height={height}
         srcSet={smallSource ? smallSource + ' 800w, ' + photo.src + ' ' + width + 'w' : undefined}
@@ -27,7 +29,8 @@ function PhotoButton({ photo, onOpen }: {
         loading="lazy" decoding="async" />
       {lettering && (
         <>
-          <span className="story-photo-lettering" data-anchor={lettering.anchor ?? 'left'} aria-hidden="true">
+          <span className="story-photo-lettering" data-anchor={lettering.anchor ?? 'left'}
+            data-wrap={lettering.wrap || undefined} aria-hidden="true">
             {lettering.lines.map((line) => <span key={line}>{line}</span>)}
           </span>
           {lettering.foreground && (

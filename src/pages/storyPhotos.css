@@ -90,6 +90,7 @@
 }
 
 .story-photo-button:focus-visible { outline-color: var(--story-teal); }
+.story-photo-button[data-natural-framing] { aspect-ratio: auto; }
 
 .story-photo-button img,
 .story-photo-foreground {
@@ -104,6 +105,11 @@
 }
 
 .story-photo-collection [data-screenshot] img { object-fit: contain; }
+
+.story-photo-button[data-natural-framing] img {
+  position: static;
+  height: auto;
+}
 
 .story-photo-button:has(.story-photo-lettering)::after {
   position: absolute;
@@ -130,6 +136,11 @@
 }
 
 .story-photo-lettering span { display: block; }
+.story-photo-lettering[data-wrap] {
+  max-width: 108%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
 .story-photo-lettering[data-anchor='right'] {
   right: var(--story-photo-letter-inset);
   left: auto;
