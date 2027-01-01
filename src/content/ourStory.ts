@@ -3,6 +3,7 @@ import firstVisitPhoto from '../assets/story/first-visit-and-letter/Chapter III 
 import firstLetterPhoto from '../assets/story/first-visit-and-letter/Chapter III - First Letter.jpg'
 import firstWalkPhoto from '../assets/story/first-visit-and-letter/Chapter III - First walk.jpg'
 import flowersPhoto from '../assets/story/waiting-stage/Chapter II - Valentines flowers .jpg'
+import { labeledStoryPhotoDetails } from './labeledStoryPhotoDetails'
 import { herProposalParagraphs, hisProposalParagraphs } from './proposalStory'
 import { attachLabeledPartPhotos, attachStoryPhotos } from './storyPhotoUploads'
 import { storyPhotoAssets } from './storyPhotoAssets'
@@ -374,7 +375,7 @@ export function storyYears(years: readonly StoryYear[], preview = false) {
     })),
   }))
   const parts = attachLabeledPartPhotos(
-    attachStoryPhotos(numbered.flatMap((year) => year.parts), uploadedPhotos), labeledPartPhotos,
+    attachStoryPhotos(numbered.flatMap((year) => year.parts), uploadedPhotos), labeledPartPhotos, labeledStoryPhotoDetails,
   )
   const partsById = new Map(parts.map((part) => [part.id, part]))
 

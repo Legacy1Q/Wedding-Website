@@ -1,10 +1,20 @@
-import type { NumberedStoryPart, StoryPhoto } from './ourStory'
+import type { EditorialPhoto, NumberedStoryPart, StoryPhoto } from './ourStory'
+
+export type LabeledPartPhotoDetails = {
+  alt: string
+  width: number
+  height: number
+  lettering?: Partial<NonNullable<EditorialPhoto['lettering']>>
+}
 
 function withoutExtension(path: string) {
   return path.replace(/\.[^/.]+$/, '')
 }
 
-export function attachLabeledPartPhotos(parts: readonly NumberedStoryPart[], files: Record<string, string>): NumberedStoryPart[] {
+export function attachLabeledPartPhotos(
+  parts: readonly NumberedStoryPart[], files: Record<string, string>,
+  details: Readonly<Record<string, LabeledPartPhotoDetails>> = {},
+): NumberedStoryPart[] {
   const byPart = new Map<string, StoryPhoto[]>()
   const order = new Intl.Collator('en', { numeric: true })
   const labeled = Object.entries(files).map(([path, src]) => ({ path: withoutExtension(path), src }))
@@ -28,10 +38,11 @@ export function attachLabeledPartPhotos(parts: readonly NumberedStoryPart[], fil
     if (!caption) continue
 
     const fontSize = Math.min(15, 60 / Math.sqrt(caption.length))
+    const { alt, width, height, lettering } = details[stem] ?? {}
     const photos = byPart.get(part.id) ?? []
     photos.push({
-      src, caption, alt: caption, originalFraming: true,
-      editorial: { lettering: { lines: [caption.toUpperCase()], size: fontSize + 'cqw', wrap: true } },
+      src, caption, alt: alt ?? caption, originalFraming: true,
+      editorial: { width, height, lettering: { lines: [caption.toUpperCase()], size: fontSize + 'cqw', wrap: true, ...lettering } },
     })
     byPart.set(part.id, photos)
   }
