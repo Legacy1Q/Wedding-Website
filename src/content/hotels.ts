@@ -8,7 +8,13 @@ type Hotel = {
   distance?: string
   photo?: string
   directionsUrl?: string
-  roomBlock?: string
+  roomBlock?: {
+    rooms: number
+    stayDates: string
+    deadline: { iso: string; label: string }
+    groupCode: string
+    reservationUrl: string
+  }
 }
 
 export const recommendedHotels: readonly Hotel[] = [
@@ -24,6 +30,13 @@ export const recommendedHotels: readonly Hotel[] = [
     address: '211 Lincoln Blvd, Russells Point, OH 43348',
     photo: cobblestonePhoto,
     directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=211+Lincoln+Blvd%2C+Russells+Point%2C+OH+43348',
-    website: 'https://be.synxis.com/?Hotel=46080&Chain=7721&arrive=2027-03-19&depart=2027-03-21&adult=1&child=0&group=SIMSWED',
+    website: 'https://staycobblestone.com/oh/indian-lake/',
+    roomBlock: {
+      rooms: 20,
+      stayDates: 'March 19–21, 2027',
+      deadline: { iso: '2027-02-19', label: 'February 19, 2027' },
+      groupCode: 'SIMSWED',
+      reservationUrl: 'https://be.synxis.com/?adult=1&arrive=2027-03-19&chain=7721&child=0&currency=USD&depart=2027-03-21&group=SIMSWED&hotel=46080&level=hotel&locale=en-US&productcurrency=USD&rooms=1',
+    },
   },
 ]

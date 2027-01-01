@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { wedding } from '../content/wedding'
+import { wedding, weddingEvents } from '../content/wedding'
 
 const engagementPhotos = import.meta.glob<string>(
   '../assets/engagement.{jpg,jpeg,png,webp}',
@@ -8,7 +8,7 @@ const engagementPhotos = import.meta.glob<string>(
 const engagementPhoto = Object.values(engagementPhotos)[0]
 
 export function WeddingAnnouncement() {
-  const { groom, bride, date, venue } = wedding
+  const { groom, bride, date } = wedding
   const photoRef = useRef<HTMLImageElement>(null)
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export function WeddingAnnouncement() {
   }, [])
 
   return (
-    <section className="announcement" aria-labelledby="announcement-date">
+    <section className="announcement" aria-labelledby="wedding-day-heading">
       <div className="announcement-frame">
         {engagementPhoto && (
           <img
@@ -44,10 +44,24 @@ export function WeddingAnnouncement() {
         )}
       </div>
       <div className="announcement-details">
-        <h2 id="announcement-date">
-          <time dateTime={date.iso}>{date.label}</time>
-        </h2>
-        <p>{venue}</p>
+        <h2 id="wedding-day-heading">Wedding Day</h2>
+        <p><time dateTime={date.iso}>{date.label}</time></p>
+        <div className="wedding-events">
+          {weddingEvents.map(({ title, venue, address, time, musicStarts }) => (
+            <div className="wedding-event" key={title}>
+              <h3>{title}</h3>
+              {time && <p><strong><time dateTime={time.iso}>{time.label}</time></strong></p>}
+              {musicStarts && <p>Please arrive at <time dateTime={musicStarts.iso}>{musicStarts.label}</time> for music.</p>}
+              <p>{venue}{address && <><br />{address}</>}</p>
+              {address && (
+                <a href={'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(venue + ', ' + address)}
+                  aria-label={`Get directions to ${venue}`}>
+                  Get directions
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )

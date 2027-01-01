@@ -126,7 +126,7 @@ Confirm that the terminal targets your development project and lists `2026121300
 
 Add `VITE_ENABLE_LIVE_RSVP=true` to `.env.local`, then restart Vite with `npm.cmd run dev`. Open `/rsvp`, use a fictional name and an address such as `guest@example.test`, and submit. The page should show a receipt. In **Table Editor → wedding_private**, find that receipt in `rsvp_submissions.id` and check the linked `rsvp_adult_responses` rows. For a new response, both matching and review status should be `pending`.
 
-This deployment is for development testing. The origin list is a browser CORS setting and does not authenticate callers. Before production, add abuse controls and review the public endpoint. Secure RSVP edits, guest matching, email, and Excel sync are later phases. Leave `VITE_ENABLE_LIVE_RSVP` unset or false to use the existing simulation.
+This deployment is for development testing. The origin list is a browser CORS setting and does not authenticate callers. Leave `VITE_ENABLE_LIVE_RSVP` unset or false to simulate RSVPs in the Vite development server.
 
 Run local Edge handler tests with `node --test supabase/verification/submit-rsvp.test.mjs`.
 
@@ -164,3 +164,9 @@ The rollback-only fixture test is in `supabase/verification/rsvp_matching.sql`. 
 5. Open `/rsvp`, use a fictional household, and complete the bot check at Review. Verify that the receipt appears in `wedding_private.rsvp_submissions`. Each attempt uses a fresh challenge. Retrying an unchanged request after a lost response keeps its original receipt and does not use another quota slot.
 
 The database allows four new submissions per normalized contact per UTC hour and 120 new submissions sitewide per UTC minute. Quota rows contain keyed contact hashes and counts. A database administrator can periodically purge expired rows with `delete from wedding_private.rsvp_rate_windows where expires_at <= now();`.
+
+## Enable RSVPs on the published website
+
+1. Set `VITE_ENABLE_LIVE_RSVP=true`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_TURNSTILE_SITE_KEY` in the hosting provider before building. The production page offers the couple’s contact details if RSVP intake is disabled or its configuration is incomplete.
+2. Add the published site’s exact origin to `RSVP_ALLOWED_ORIGINS` and its hostname to the matching Turnstile widget. Use the widget’s secret in Supabase.
+3. Open `/rsvp` on the published site. Submit one fictional RSVP and confirm it appears in Supabase and then in the private Google Sheets **RSVP Responses** tab after a sync. Check the scheduled trigger under [Google Sheets synchronization](../tools/google_sheets/README.md).
