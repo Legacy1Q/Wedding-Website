@@ -31,7 +31,10 @@ function StoryTimelineItem({ memory, preview }: { memory: StoryItem; preview: bo
       )
     case 'featured':
       return <StoryFeaturedPhoto memory={memory} />
-    case 'proposal':
+    case 'proposal': {
+      const photos = memory.photos ?? []
+      const galleryPhotos = memory.closingPhoto ? [...photos, memory.closingPhoto] : photos
+      const galleryClass = memory.closingPhoto ? 'story-proposal-photo story-proposal-photo-with-finale' : 'story-proposal-photo'
       return (
         <div className="story-timeline-proposal">
           {(memory.date || memory.location) && (
@@ -41,10 +44,11 @@ function StoryTimelineItem({ memory, preview }: { memory: StoryItem; preview: bo
             </p>
           )}
           {memory.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-          {!!memory.photos?.length && <StoryGallery photos={memory.photos} className="story-proposal-photo" />}
+          {!!galleryPhotos.length && <StoryGallery photos={galleryPhotos} className={galleryClass} />}
           <StoryProposalPerspectives perspectives={memory.perspectives} preview={preview} />
         </div>
       )
+    }
     default:
       return <StoryMemoryCard memory={memory} />
   }

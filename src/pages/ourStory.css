@@ -391,14 +391,36 @@
 
 .story-scripture figcaption { margin-top: .6rem; color: var(--seafoam); }
 
-.story-proposal-photo.story-gallery { max-width: 48rem; margin: 1.4rem auto 0; }
-.story-proposal-photo.story-gallery > li:first-child {
+.story-proposal-photo.story-gallery {
+  --proposal-photo-glow: 0 0 1.15rem rgb(187 144 63 / 24%), 0 .65rem 1.7rem rgb(16 38 63 / 10%);
+  --proposal-photo-glow-bright: 0 0 1.6rem rgb(187 144 63 / 58%), 0 .65rem 1.7rem rgb(16 38 63 / 10%);
+  max-width: 48rem;
+  margin: 1.4rem auto 0;
+}
+
+.story-proposal-photo.story-gallery > li:first-child,
+.story-proposal-photo-with-finale.story-gallery > li:last-child {
   grid-column: 1 / -1;
-  width: min(100%, 33rem);
+  width: min(100%, 23rem);
   margin-inline: auto;
 }
-.story-proposal-photo.story-gallery:has(> li:only-child) { grid-template-columns: minmax(0, 33rem); }
-.story-proposal-photo img { object-position: center 38%; }
+
+.story-proposal-photo.story-gallery > li:first-child img { aspect-ratio: auto; }
+.story-proposal-photo-with-finale > li:last-child { margin-top: .9rem; }
+
+.story-proposal-photo-with-finale > li:last-child figcaption {
+  margin-top: .85rem;
+  font: 500 clamp(1.1rem, 3vw, 1.4rem)/1.4 var(--font-heading);
+}
+
+.story-proposal-photo .story-gallery-trigger { box-shadow: var(--proposal-photo-glow); }
+.story-proposal-photo .story-gallery-trigger:is(:hover, :focus-visible) { box-shadow: var(--proposal-photo-glow-bright); }
+
+.story-proposal-photo .story-gallery-trigger:focus-visible {
+  outline: 2px solid var(--story-teal);
+  outline-offset: 4px;
+}
+
 .story-dark .story-feature-photos figcaption { color: var(--seafoam); }
 
 .story-perspectives {
@@ -533,6 +555,11 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
+@keyframes proposal-photo-glow {
+  0%, 100% { box-shadow: var(--proposal-photo-glow); }
+  52% { box-shadow: var(--proposal-photo-glow-bright); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .story-hero .story-background { animation: story-photo-start 1.15s var(--story-ease) both; }
   .story-closing .story-background.story-revealed { animation: story-photo-start 800ms var(--story-ease) both; }
@@ -570,6 +597,10 @@
 
   .story-milestone::before { transition: background-color 240ms ease; }
   .story-gallery-trigger img { transition: transform 400ms var(--story-ease); }
+  .story-proposal-photo .story-gallery-trigger { transition: box-shadow 280ms var(--story-ease); }
+  .story-proposal-photo .story-revealed .story-gallery-trigger:not(:hover, :focus-visible) {
+    animation: proposal-photo-glow 1.7s 180ms ease-in-out;
+  }
   .story-lightbox[open],
   .story-lightbox img { animation: invitation-enter 280ms var(--story-ease) both; }
   .story-actions a { transition: background-color 220ms ease, color 220ms ease; }
