@@ -1,5 +1,47 @@
 import type { NumberedStoryPart, StoryPhoto } from './ourStory'
 
+function withoutExtension(path: string) {
+  return path.replace(/\.[^/.]+$/, '')
+}
+
+export function attachLabeledPartPhotos(parts: readonly NumberedStoryPart[], files: Record<string, string>): NumberedStoryPart[] {
+  const byPart = new Map<string, StoryPhoto[]>()
+  const order = new Intl.Collator('en', { numeric: true })
+  const labeled = Object.entries(files).map(([path, src]) => ({ path: withoutExtension(path), src }))
+    .sort((left, right) => order.compare(left.path, right.path))
+
+  for (const { path, src } of labeled) {
+    const segments = path.split('/')
+    const stem = segments.pop() ?? ''
+    const label = /^Part\s+(\d+|[IVXLCDM]+)\s*[-–—_]\s*/i.exec(stem)
+    const folder = segments.reverse().map((segment) => /^Part\s+(\d+|[IVXLCDM]+)(?:$|\s*[-–—_])/i.exec(segment)).find(Boolean)
+    const partNumber = (label?.[1] ?? folder?.[1])?.toUpperCase()
+    if (!partNumber) continue
+
+    const part = /^\d+$/.test(partNumber) ? parts[Number(partNumber) - 1]
+      : parts.find(({ number }) => number === partNumber)
+    if (!part) continue
+
+    // Keep four-digit years in labels such as October 2025.
+    const caption = stem.slice(label?.[0].length ?? 0).trim()
+      .replace(/(?:\s*\(\d{1,3}\)|[\s–—_-]+\d{1,3})$/, '').trim()
+    if (!caption) continue
+
+    const fontSize = Math.min(15, 60 / Math.sqrt(caption.length))
+    const photos = byPart.get(part.id) ?? []
+    photos.push({
+      src, caption, alt: caption, originalFraming: true,
+      editorial: { lettering: { lines: [caption.toUpperCase()], size: fontSize + 'cqw', wrap: true } },
+    })
+    byPart.set(part.id, photos)
+  }
+
+  return parts.map((part) => {
+    const photos = byPart.get(part.id)
+    return photos ? { ...part, photos: [...(part.photos ?? []), ...photos] } : part
+  })
+}
+
 function titleKey(value: string) {
   return value.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ')
     .trim().replace(/^(?:the|our|his|her) /, '')
@@ -14,7 +56,7 @@ export function attachStoryPhotos(parts: readonly NumberedStoryPart[], files: Re
     memories.filter((memory) => memory.id === 'more-memories').map((memory) => id + '/' + memory.id))[0]
 
   for (const [path, src] of Object.entries(files).sort(([left], [right]) => left.localeCompare(right))) {
-    const filename = path.slice(path.lastIndexOf('/') + 1).replace(/\.[^.]+$/, '')
+    const filename = withoutExtension(path.slice(path.lastIndexOf('/') + 1))
     const prefix = /^(Part|Chapter)\s+(\d+|[IVXLCDM]+)\s*[-–—]\s*/i.exec(filename)
     const legacy = prefix?.[1].toLowerCase() === 'chapter'
     const prefixNumber = prefix?.[2].toUpperCase() ?? ''

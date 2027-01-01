@@ -34,6 +34,8 @@ Photos support `portrait`, `landscape`, or `square` framing, plus optional `date
 
 Titled uploads in `src/assets/our-story` can use names like `Part III - First Letter -- Our keepsake.jpg`. The part prefix targets the part, the title attaches to an existing memory or gallery, and the optional text after ` -- ` supplies the caption. Legacy `Chapter III` prefixes still work. Unmatched titled uploads appear as a gallery inside the relevant part. Unassigned photos go into **More Memories Together**. Use JPG, PNG, WebP, or AVIF and keep private originals outside `src/assets`. Permanently redact sensitive pixels and strip metadata before adding a screenshot.
 
+For photo-only entries, use `src/assets/story/part-photos`. Name a file `Part VI - ICE 2.jpg` or put `ICE 2.jpg` in a `Part VI` subfolder. That photo appears in the part's standalone gallery with **ICE** over the image. The number remains in the filename for ordering photos, and years such as **2025** stay visible in the title.
+
 ## Edit the proposal or closing sections
 
 The proposal is a memory in Part VII. Its first photo appears above the perspective cards. Add approved proposal-day photographs to the `photos` array and keep captions accurate. Edit the story paragraphs independently in `src/content/proposalStory.ts`. The perspective records in `ourStory.ts` support an optional portrait, excerpt, photographs, and signature. Each perspective can be published independently.

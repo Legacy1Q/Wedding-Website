@@ -83,6 +83,13 @@ export function StoryTimeline({ years, preview }: { years: readonly VisibleYear[
                       </li>
                     )
                   })}
+                  {!!part.photos?.length && (
+                    <li className="story-milestone" data-layout="gallery" data-story-reveal>
+                      <div className="story-timeline-gallery" role="group" aria-label={part.title + ' photos'}>
+                        <StoryMemoryPhotos photos={part.photos} />
+                      </div>
+                    </li>
+                  )}
                 </ol>
               </section>
             )
