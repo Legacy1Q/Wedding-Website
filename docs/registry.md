@@ -4,7 +4,7 @@ Edit `src/content/registry.ts` to manage the Registry page. Run `npm run dev` an
 
 ## Add or reorder featured gifts
 
-Place your product photos in `src/assets/registry` and import each image at the top of `src/content/registry.ts`. Add an entry to the retailer's `featuredItems` array:
+Add an entry to the retailer's `featuredItems` array. If you have a product photo, put it in `src/assets/registry`, import it in `src/content/registry.ts`, and set `image` and `imageAlt`.
 
 ```ts
 {
@@ -27,7 +27,3 @@ Set `registryItemUrl` to a verified HTTPS guest link for this item within your w
 ## Enable a retailer
 
 Set `isActive: true` and add the store's full HTTPS wedding registry URL as `registryUrl`. The section and its quick-navigation link appear together, in `displayOrder`. A retailer can appear before its featured gifts are ready.
-
-## Replace the Amazon photos
-
-The Amazon gifts use `gift 1.jpg` through `gift 4.jpg` in `src/assets/registry`, in the same order as the Amazon gifts. Replace those JPEG files to update the photos above the View Gift buttons.
