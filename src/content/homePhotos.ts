@@ -1,4 +1,4 @@
-import storyPhoto from '../assets/engagement.jpg'
+import storyPhoto from '../assets/story/first-visit-and-letter/Chapter III - First walk.jpg'
 import rsvpPhoto from '../assets/rsvp-stationery.webp'
 import registryPhoto from '../assets/registry/gift-table.webp'
 import churchPhoto from '../assets/countdown-church.webp'

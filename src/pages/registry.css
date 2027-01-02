@@ -291,7 +291,7 @@
   border: 1px solid var(--seafoam);
   border-radius: .9rem;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: center bottom;
 }
 
 .registry-closing h2 { margin-top: .6rem; }

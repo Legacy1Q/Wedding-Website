@@ -40,6 +40,7 @@
   object-position: center 33%;
 }
 
+.story-hero .story-background { object-position: center 24%; }
 .story-closing .story-background { object-position: center 54%; }
 
 .story-hero::before,

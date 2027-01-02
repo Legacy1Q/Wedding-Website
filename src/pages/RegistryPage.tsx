@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import gifts from '../assets/registry/gift-table.webp'
-import engagement from '../assets/engagement.jpg'
+import jumpingForJoy from '../assets/story/proposal/jumping-for-joy.webp'
 import { RegistrySection, retailerAnchor } from '../components/RegistrySection'
 import { registryCopy, registryLink, retailers } from '../content/registry'
 import { wedding } from '../content/wedding'
@@ -12,10 +12,13 @@ const photoFiles = import.meta.glob<string>(
   { eager: true, import: 'default', query: '?url' },
 )
 
-// Registry-specific uploads override the default hero and engagement portrait.
+// Registry-specific uploads override the default photos.
 const photos = Object.entries(photoFiles)
 const heroPhoto = photos.find(([path]) => path.includes('/registry-hero.'))?.[1] ?? gifts
-const closingPhoto = photos.find(([path]) => path.includes('/registry-closing.'))?.[1] ?? engagement
+const closingPhoto = photos.find(([path]) => path.includes('/registry-closing.'))?.[1] ?? jumpingForJoy
+const closingPhotoAlt = closingPhoto === jumpingForJoy
+  ? 'Larissa holding a heart-shaped sign as Michael jumps beside her'
+  : `${wedding.groom} and ${wedding.bride} together`
 const activeRetailers = retailers
   .filter(({ isActive }) => isActive)
   .flatMap((retailer) => {
@@ -68,7 +71,7 @@ export function RegistryPage() {
 
       <section className="registry-closing" aria-labelledby="registry-closing-title">
         <div className="registry-closing-inner">
-          <img src={closingPhoto} alt={`${wedding.groom} and ${wedding.bride} together`} loading="lazy" decoding="async" data-registry-reveal />
+          <img src={closingPhoto} alt={closingPhotoAlt} loading="lazy" decoding="async" data-registry-reveal />
           <div className="registry-closing-copy" data-registry-reveal>
             <span className="registry-divider" aria-hidden="true">◇</span>
             <h2 id="registry-closing-title">{registryCopy.closingHeading}</h2>
