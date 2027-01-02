@@ -122,6 +122,25 @@
 
 .wedding-countdown dd span { display: block; }
 
+.wedding-day {
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+  background: var(--white);
+  color: var(--navy);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.wedding-day h2 {
+  margin: 0;
+  font: 400 clamp(1.5rem, 3vw, 2.15rem)/1.2 var(--font-heading);
+}
+
+.wedding-day p {
+  margin: .5rem 0 0;
+  color: #316e6c;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+}
+
 .wedding-events {
   display: flex;
   flex-wrap: wrap;

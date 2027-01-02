@@ -271,24 +271,6 @@ main:focus { outline: none; }
   }
 }
 
-.announcement-details {
-  padding: 1rem .75rem .5rem;
-  color: var(--navy);
-  overflow-wrap: anywhere;
-}
-
-.announcement h2 {
-  margin: 0;
-  font: 400 clamp(1.5rem, 3vw, 2.15rem)/1.2 var(--font-heading);
-}
-
-.announcement-details p {
-  margin: .5rem 0 0;
-  color: #316e6c;
-  font-size: clamp(1rem, 2vw, 1.125rem);
-}
-
-
 @media (max-width: 34rem) {
   .announcement-frame { aspect-ratio: 2 / 3; }
 }
