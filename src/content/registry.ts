@@ -1,4 +1,9 @@
 import amazonQuilt from '../assets/registry/gift 1.jpg'
+import amazonCookware from '../assets/registry/amazon-cuisinart-77-13.webp'
+import targetGiftCard from '../assets/registry/target-wedding-gift-card.webp'
+import targetDoormat from '../assets/registry/target-oh-hello-doormat.webp'
+import targetBathTowel from '../assets/registry/target-total-fresh-bath-towel.webp'
+import targetPillow from '../assets/registry/target-standard-queen-pillow.webp'
 import targetPhoto from '../assets/registry/target-lifestyle.webp'
 import amazonPhoto from '../assets/registry/amazon-lifestyle.webp'
 import amazon from '../assets/registry/amazon.svg'
@@ -57,6 +62,8 @@ const amazonFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'amazon-b0drwcnr4h',
     name: 'Cuisinart Chef’s Classic 13-Piece Stainless Steel Cookware Set',
+    image: amazonCookware,
+    imageAlt: 'Stainless steel pots and pans, glass lids, and a steamer insert',
     description: 'Model 77-13. Induction compatible and oven safe.',
     registryItemUrl: 'https://www.amazon.com/dp/B0DRWCNR4H?colid=1MNYTJAXW2I6M&coliid=I2KM7VN9319KNN&ref_=wr_ov_pt',
     isMostWanted: true,
@@ -80,6 +87,8 @@ const targetFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'target-91616500',
     name: 'Wedding Ampersand Target GiftCard',
+    image: targetGiftCard,
+    imageAlt: 'Green gift card with flowers and the words “forever & always”',
     productUrl: 'https://www.target.com/p/wedding-ampersand-target-giftcard-10/-/A-91616500?preselect=91616500',
     isMostWanted: true,
     displayOrder: 1,
@@ -88,6 +97,8 @@ const targetFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'target-82253410',
     name: 'Threshold “Oh Hello” Doormat, Black',
+    image: targetDoormat,
+    imageAlt: 'Black rectangular doormat with “Oh, hello.” written in white script',
     description: '18 × 30 in.',
     registryItemUrl: 'https://www.target.com/p/1-39-6-34-x2-39-6-34-oh-hello-doormat-black-threshold-8482/-/A-82253410?regMode=REGST&registryId=98f53fa0-f116-11f1-a328-41e5a8cf2f4b&lnk=reg_items_view&pageFrom=myitems&backLinkUrl=%2Fgift-registry%2Fmy-registry%3FregistryType%3DWEDDING%26type%3DWEDDING%26registryId%3D98f53fa0-f116-11f1-a328-41e5a8cf2f4b%26lnk%3Dreg_mode_plp&backLinkName=my+registry&registryTitle=Mike+%26+Larissa%27s+Wedding+Registry&reg_type=wedding&registryType=wedding&itemLineNum=bfc8fc00-0153-11f2-8d70-cf51f58dd069',
     isMostWanted: true,
@@ -97,6 +108,8 @@ const targetFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'target-81781595',
     name: 'Threshold Total Fresh Antimicrobial Bath Towel, Dark Gray',
+    image: targetBathTowel,
+    imageAlt: 'Folded dark gray bath towel with a ribbed border',
     registryItemUrl: 'https://www.target.com/p/total-fresh-antimicrobial-bath-towel-dark-gray-threshold-8482/-/A-81781595?regMode=REGST&registryId=98f53fa0-f116-11f1-a328-41e5a8cf2f4b&lnk=reg_items_view&pageFrom=myitems&backLinkUrl=%2Fgift-registry%2Fmy-registry%3FregistryType%3DWEDDING%26type%3DWEDDING%26registryId%3D98f53fa0-f116-11f1-a328-41e5a8cf2f4b%26lnk%3Dreg_mode_plp&backLinkName=my+registry&registryTitle=Mike+%26+Larissa%27s+Wedding+Registry&reg_type=wedding&registryType=wedding&itemLineNum=08047590-0153-11f2-8d70-cf51f58dd069',
     isMostWanted: true,
     displayOrder: 3,
@@ -105,6 +118,8 @@ const targetFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'target-13970482',
     name: 'Room Essentials Standard/Queen Plush Pillow, White',
+    image: targetPillow,
+    imageAlt: 'White rectangular pillow with a subtle dotted pattern',
     description: 'Soft and machine washable.',
     registryItemUrl: 'https://www.target.com/p/standard-queen-soft-machine-washable-plush-pillow-white-room-essentials-8482/-/A-13970482?regMode=REGST&registryId=98f53fa0-f116-11f1-a328-41e5a8cf2f4b&lnk=reg_items_view&pageFrom=myitems&backLinkUrl=%2Fgift-registry%2Fmy-registry%3FregistryType%3DWEDDING%26type%3DWEDDING%26registryId%3D98f53fa0-f116-11f1-a328-41e5a8cf2f4b%26lnk%3Dreg_mode_plp&backLinkName=my+registry&registryTitle=Mike+%26+Larissa%27s+Wedding+Registry&reg_type=wedding&registryType=wedding&itemLineNum=8510ad50-0154-11f2-a726-8f85d83ee8ad',
     isMostWanted: true,
