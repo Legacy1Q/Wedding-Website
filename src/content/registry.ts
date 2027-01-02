@@ -1,5 +1,7 @@
 import amazonQuilt from '../assets/registry/gift 1.jpg'
 import amazonCookware from '../assets/registry/amazon-cuisinart-77-13.webp'
+import amazonClothesline from '../assets/registry/amazon-retractable-clothesline.webp'
+import amazonWallDecal from '../assets/registry/amazon-best-things-wall-decal.webp'
 import targetGiftCard from '../assets/registry/target-wedding-gift-card.webp'
 import targetDoormat from '../assets/registry/target-oh-hello-doormat.webp'
 import targetBathTowel from '../assets/registry/target-total-fresh-bath-towel.webp'
@@ -44,6 +46,8 @@ const amazonFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'amazon-b0h9k7lhn3',
     name: 'Retractable Double Clothesline',
+    image: amazonClothesline,
+    imageAlt: 'Gray retractable clothesline with two cords and wall mounting hardware',
     description: 'Gray wall-mounted stainless steel clothesline, 16.7 ft.',
     registryItemUrl: 'https://www.amazon.com/dp/B0H9K7LHN3?colid=1MNYTJAXW2I6M&coliid=I3359W7G7WLPV9&ref_=wr_ov_pt',
     isMostWanted: true,
@@ -53,6 +57,8 @@ const amazonFeaturedItems: readonly FeaturedGift[] = [
   {
     id: 'amazon-b09317nmdf',
     name: '“The Best Things in Life” Vinyl Wall Decal',
+    image: amazonWallDecal,
+    imageAlt: 'Wall decal reading “The best things in life are the people we love… The places we’ve been & the memories we’ve made along the way.”',
     description: 'The people we love, the places we’ve been, and the memories.',
     registryItemUrl: 'https://www.amazon.com/dp/B09317NMDF?colid=1MNYTJAXW2I6M&coliid=I1TIXN1KWESPLF&ref_=wr_ov_pt',
     isMostWanted: true,
