@@ -3,6 +3,7 @@ import firstVisitPhoto from '../assets/story/first-visit-and-letter/Chapter III 
 import firstLetterPhoto from '../assets/story/first-visit-and-letter/Chapter III - First Letter.jpg'
 import firstWalkPhoto from '../assets/story/first-visit-and-letter/Chapter III - First walk.jpg'
 import flowersPhoto from '../assets/story/waiting-stage/Chapter II - Valentines flowers .jpg'
+import engagementToast from '../assets/story/proposal/engagement-toast.webp'
 import { labeledStoryPhotoDetails } from './labeledStoryPhotoDetails'
 import { herProposalParagraphs, hisProposalParagraphs } from './proposalStory'
 import { attachLabeledPartPhotos, attachStoryPhotos } from './storyPhotoUploads'
@@ -133,7 +134,10 @@ export const ourStory: {
   years: readonly StoryYear[]
   closingSections: readonly StoryClosingSection[]
 } = {
-  hero: { photo: engagementPhoto, names: 'Mi-key & Larissa', subtitle: 'Two Hearts. One Journey. With God.' },
+  hero: {
+    photo: { src: engagementToast, alt: 'Two coffee cups labeled “Bride to be” and “Groom to be”' },
+    names: 'Mi-key & Larissa', subtitle: 'Two Hearts. One Journey. With God.',
+  },
   years: [
     {
       id: 'story-2024', label: '2024', order: 2024,
